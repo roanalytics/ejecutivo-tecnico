@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delfos · Arquitectura</title>
+  
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #ffffff;
+      --color-ink:     #18181b;
+      --color-muted:   #52525b;
+      --color-accent:  #c2410c;
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Geist', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1200px; width: 100%; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    svg { width: 100%; min-width: 900px; display: block; }
+  </style>
+<style>
+@font-face{font-family:"Geist";font-weight:100 900;font-display:swap;src:url("../fonts/geist.woff2") format("woff2")}
+</style><style>
+.eyebrow{display:none!important}
+html,body{min-height:0!important;height:auto!important}
+body{display:block!important;padding:8px 4px 16px!important}
+.frame{margin:0 auto}
+h1{display:none!important}
+</style><style>
+h1{font-family:"Geist",system-ui,sans-serif!important;font-weight:600!important;letter-spacing:-0.025em!important}
+</style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Architecture · Diagram Design</p>
+    <h1>Delfos: de tu pedido a los workers</h1>
+
+    <svg viewBox="0 0 1000 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="architecture-title architecture-desc">
+      <title id="architecture-title">Delfos: de tu pedido a los workers</title>
+      <desc id="architecture-desc">Diagrama de Delfos con contenido de ejemplo.</desc>
+        <defs>
+          <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+            <circle cx="1" cy="1" r="0.9" fill="rgba(24,24,27,0.10)"/>
+          </pattern>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#52525b"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#c2410c"/></marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2563eb"/></marker>
+        </defs>
+
+        <rect width="100%" height="100%" fill="#ffffff"/>
+        <rect width="100%" height="100%" fill="url(#dots)" opacity="0.55"/>
+
+        <!-- Zone: Content services (drawn before arrows and nodes) -->
+        <rect x="616" y="128" width="164" height="272" rx="8"
+              fill="rgba(24,24,27,0.02)" stroke="rgba(24,24,27,0.10)" stroke-width="0.8"/>
+        <rect x="672" y="132" width="52" height="12" rx="2" fill="#ffffff"/>
+        <text x="698" y="141" fill="rgba(24,24,27,0.40)" font-size="7" font-family="'Geist Mono', monospace"
+              text-anchor="middle" letter-spacing="0.14em">MISIÓN</text>
+
+        <!-- Arrows first (behind boxes) -->
+        <line x1="168" y1="272" x2="220" y2="272" stroke="#2563eb" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+        <line x1="364" y1="272" x2="416" y2="272" stroke="#c2410c" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+        <!-- Two fanned ports on Astro's right edge, each turning once into MDX bottom / CMS top -->
+        <path d="M 576,260 H 692 Q 700,260 700,252 V 224"
+              fill="none" stroke="#52525b" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 576,284 H 692 Q 700,284 700,292 V 320"
+              fill="none" stroke="#52525b" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+        <!-- Dashed return: Cloudflare→Reader (cached HTML — same orthogonal rules as solid) -->
+        <path d="M 220,288 H 168" fill="none" stroke="#52525b" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+
+        <!-- Arrow labels -->
+        <rect x="172" y="252" width="48" height="12" rx="2" fill="#ffffff"/>
+        <text x="196" y="262" fill="#2563eb" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">PIDE</text>
+
+        <rect x="172" y="278" width="40" height="12" rx="2" fill="#ffffff"/>
+        <text x="192" y="287" fill="#52525b" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">AVISA</text>
+
+        <rect x="368" y="252" width="48" height="12" rx="2" fill="#ffffff"/>
+        <text x="392" y="262" fill="#c2410c" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">MISIÓN</text>
+
+        <rect x="632" y="240" width="60" height="12" rx="2" fill="#ffffff"/>
+        <text x="662" y="249" fill="#52525b" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">PLANEA</text>
+
+        <rect x="632" y="292" width="44" height="12" rx="2" fill="#ffffff"/>
+        <text x="654" y="301" fill="#52525b" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">DELEGA</text>
+
+        <!-- Node: Reader -->
+        <rect x="40" y="240" width="128" height="64" rx="6" fill="#ffffff"/>
+        <rect x="40" y="240" width="128" height="64" rx="6" fill="rgba(82,82,91,0.10)" stroke="#71717a" stroke-width="1"/>
+        <rect x="48" y="248" width="28" height="12" rx="2" fill="transparent" stroke="rgba(113,113,122,0.40)" stroke-width="0.8"/>
+        <text x="62" y="257" fill="#71717a" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">OP</text>
+        <text x="104" y="276" fill="#18181b" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Tú</text>
+        <text x="104" y="292" fill="#52525b" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">operador</text>
+
+        <!-- Node: Cloudflare -->
+        <rect x="220" y="240" width="144" height="64" rx="6" fill="#ffffff"/>
+        <rect x="220" y="240" width="144" height="64" rx="6" fill="rgba(24,24,27,0.03)" stroke="rgba(24,24,27,0.30)" stroke-width="1"/>
+        <rect x="228" y="248" width="32" height="12" rx="2" fill="transparent" stroke="rgba(24,24,27,0.22)" stroke-width="0.8"/>
+        <text x="244" y="257" fill="#71717a" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">HOST</text>
+        <text x="356" y="300" fill="rgba(24,24,27,0.06)" font-size="32" font-weight="600" font-family="'Geist Mono', monospace" text-anchor="end">01</text>
+        <text x="292" y="276" fill="#18181b" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Orquestador</text>
+        <text x="292" y="292" fill="#52525b" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">extension/ · TUI</text>
+
+        <!-- Node: Astro (focal coral) -->
+        <rect x="416" y="240" width="160" height="64" rx="6" fill="#ffffff"/>
+        <rect x="416" y="240" width="160" height="64" rx="6" fill="rgba(194,65,12,0.08)" stroke="#c2410c" stroke-width="1"/>
+        <rect x="424" y="248" width="32" height="12" rx="2" fill="transparent" stroke="rgba(194,65,12,0.50)" stroke-width="0.8"/>
+        <text x="440" y="257" fill="#c2410c" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">CORE</text>
+        <text x="568" y="300" fill="rgba(194,65,12,0.10)" font-size="32" font-weight="600" font-family="'Geist Mono', monospace" text-anchor="end">02</text>
+        <text x="496" y="276" fill="#18181b" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Núcleo</text>
+        <text x="496" y="292" fill="#52525b" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">src/core · misiones</text>
+
+        <!-- Node: MDX Bundle -->
+        <rect x="628" y="160" width="144" height="64" rx="6" fill="#ffffff"/>
+        <rect x="628" y="160" width="144" height="64" rx="6" fill="#ffffff" stroke="#18181b" stroke-width="1"/>
+        <rect x="636" y="168" width="32" height="12" rx="2" fill="transparent" stroke="rgba(24,24,27,0.40)" stroke-width="0.8"/>
+        <text x="652" y="177" fill="#18181b" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">PLAN</text>
+        <text x="700" y="196" fill="#18181b" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Planeación</text>
+        <text x="700" y="212" fill="#52525b" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">src/plan · specs</text>
+
+        <!-- Node: Content CMS -->
+        <rect x="628" y="320" width="144" height="64" rx="6" fill="#ffffff"/>
+        <rect x="628" y="320" width="144" height="64" rx="6" fill="rgba(24,24,27,0.05)" stroke="#52525b" stroke-width="1"/>
+        <rect x="636" y="328" width="28" height="12" rx="2" fill="transparent" stroke="rgba(82,82,91,0.50)" stroke-width="0.8"/>
+        <text x="650" y="337" fill="#52525b" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">RUN</text>
+        <text x="700" y="356" fill="#18181b" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Workers</text>
+        <text x="700" y="372" fill="#52525b" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">Claude · Codex · Pi</text>
+
+        <!-- Legend strip -->
+        <line x1="40" y1="404" x2="960" y2="404" stroke="rgba(24,24,27,0.10)" stroke-width="0.8"/>
+        <text x="40" y="420" fill="#52525b" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LEYENDA</text>
+
+        <rect x="40" y="436" width="14" height="10" rx="2" fill="rgba(194,65,12,0.08)" stroke="#c2410c" stroke-width="1"/>
+        <text x="60" y="444" fill="#52525b" font-size="8.5" font-family="'Geist', sans-serif">Foco</text>
+
+        <rect x="180" y="436" width="14" height="10" rx="2" fill="#ffffff" stroke="#18181b" stroke-width="1"/>
+        <text x="200" y="444" fill="#52525b" font-size="8.5" font-family="'Geist', sans-serif">Servicio</text>
+
+        <rect x="340" y="436" width="14" height="10" rx="2" fill="rgba(24,24,27,0.05)" stroke="#52525b" stroke-width="1"/>
+        <text x="360" y="444" fill="#52525b" font-size="8.5" font-family="'Geist', sans-serif">Ejecución</text>
+
+        <rect x="436" y="436" width="14" height="10" rx="2" fill="rgba(24,24,27,0.03)" stroke="rgba(24,24,27,0.30)" stroke-width="1"/>
+        <text x="456" y="444" fill="#52525b" font-size="8.5" font-family="'Geist', sans-serif">Entrada</text>
+
+        <rect x="528" y="436" width="14" height="10" rx="2" fill="rgba(82,82,91,0.10)" stroke="#71717a" stroke-width="1"/>
+        <text x="548" y="444" fill="#52525b" font-size="8.5" font-family="'Geist', sans-serif">Externo</text>
+
+        <line x1="636" y1="442" x2="664" y2="442" stroke="#2563eb" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+        <text x="672" y="444" fill="#52525b" font-size="8.5" font-family="'Geist', sans-serif">Pedido</text>
+
+        <line x1="784" y1="442" x2="812" y2="442" stroke="#c2410c" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+        <text x="820" y="444" fill="#52525b" font-size="8.5" font-family="'Geist', sans-serif">Flujo principal</text>
+
+        <line x1="900" y1="442" x2="928" y2="442" stroke="#52525b" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+        <text x="936" y="444" fill="#52525b" font-size="8.5" font-family="'Geist', sans-serif">Respuesta</text>
+      </svg>
+  </div>
+</body>
+</html>

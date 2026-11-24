@@ -1,0 +1,51 @@
+# Ejecutivo-Técnico
+
+A way for coding agents to explain work to a technical executive:
+- real names, recommendation first;
+- the decisions the agent needs are marked as required up front;
+- progress reports measured from the session transcript, not estimated;
+- visual pages for anything with flows or architecture.
+
+Replies are in Mexican Spanish ("tú"). Code and documentation stay in English.
+
+## What is inside
+
+| Path | What it is |
+|---|---|
+| `output-styles/ejecutivo-tecnico.md` | Claude Code output style: tone, level, shape of replies, decisions, progress. |
+| `skills/explicar/` | Agent skill: chat explanations, progress reports and visual pages. |
+| `skills/explicar/scripts/tiempo.py` | Time and tokens per operator prompt from a Claude Code transcript. It excludes idle time and the wait for answers, and counts subagent tokens. |
+| `skills/explicar/scripts/serve.py` | Local server for a page's **Enviar** button: same-origin `POST /enviar`, prints the JSON and exits. |
+| `skills/explicar/assets/plantilla.html` | Worked example page in the Neutro moderno system: index map, walkthrough, architecture diagram with a zoom drawer, time by phase, required answers and optional comments. |
+| `skills/explicar/references/` | Page system, diagram rules and the progress-report format. |
+| `codex/` | The same tone for Codex, applied to the persona block of `~/.codex/AGENTS.md`. |
+
+## Install
+
+```sh
+./install.sh
+```
+
+The script installs three things:
+- **Claude Code:** `~/.claude/skills/explicar` and `~/.claude/output-styles/ejecutivo-tecnico.md` become symlinks to this repo.
+- **Codex:** it gets a copy of the skill. Re-run the script after changes.
+- **Codex persona:** the sections Personality, Language, Tone and Behavior of the persona block in its `AGENTS.md` are replaced, after a backup. Every other section is kept.
+
+To make the style the default, set `"outputStyle": "Ejecutivo-Técnico"` in Claude Code's `settings.json`. If gentle-ai manages your persona, switch it to `custom` first so its sync does not put its own style back.
+
+Set `CLAUDE_DIR` or `CODEX_DIR` to install somewhere other than the defaults.
+
+## Requirements
+
+Python 3 (standard library only) and a browser. Pages are self-contained HTML with a bundled font and no network calls.
+
+## Credits
+
+- Diagram rules and the reference compositions in `skills/explicar/assets/diagramas/` are adapted from [diagram-design](https://github.com/cathrynlavery/diagram-design) by Cathryn Lavery (MIT). Its license is in `skills/explicar/references/LICENSE-diagram-design.txt`.
+- The Geist typeface is by The Geist Project Authors, under the SIL Open Font License 1.1 (`skills/explicar/assets/fonts/OFL.txt`).
+
+See [THIRD_PARTY.md](THIRD_PARTY.md).
+
+## License
+
+MIT, see [LICENSE](LICENSE). Third-party parts keep their own licenses.
