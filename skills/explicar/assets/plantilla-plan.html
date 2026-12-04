@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plan: plantillas nuevas para explicar · explicar</title>
+<link rel="stylesheet" href="assets/figuras.css">
+<link rel="stylesheet" href="assets/complementos.css">
+</head>
+<body class="ex" data-pagina="plan-explicar">
+<svg class="pilot-symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><symbol id="px-plus" viewBox="0 0 16 16"><path fill="currentColor" d="M7 4h2v1h-2zM7 5h2v1h-2zM7 6h2v1h-2zM4 7h8v1h-8zM4 8h8v1h-8zM7 9h2v1h-2zM7 10h2v1h-2zM7 11h2v1h-2z"/></symbol><symbol id="px-close" viewBox="0 0 16 16"><path fill="currentColor" d="M4 3h2v1h-2zM10 3h2v1h-2zM5 4h2v1h-2zM9 4h2v1h-2zM6 5h4v1h-4zM7 6h2v1h-2zM6 7h4v1h-4zM5 8h2v1h-2zM9 8h2v1h-2zM4 9h2v1h-2zM10 9h2v1h-2z"/></symbol><symbol id="px-note" viewBox="0 0 16 16"><path fill="currentColor" d="M2 2h10v1h-10zM2 3h1v1h-1zM11 3h1v1h-1zM2 4h1v1h-1zM5 4h4v1h-4zM11 4h1v1h-1zM2 5h1v1h-1zM11 5h1v1h-1zM2 6h1v1h-1zM5 6h5v1h-5zM11 6h1v1h-1zM2 7h1v1h-1zM11 7h1v1h-1zM2 8h1v1h-1zM5 8h3v1h-3zM11 8h1v1h-1zM2 9h1v1h-1zM11 9h1v1h-1zM2 10h10v1h-10z"/></symbol><symbol id="px-send" viewBox="0 0 16 16"><path fill="currentColor" d="M9 4h1v1h-1zM9 5h2v1h-2zM9 6h3v1h-3zM2 7h11v1h-11zM2 8h11v1h-11zM9 9h3v1h-3zM9 10h2v1h-2zM9 11h1v1h-1z"/></symbol><symbol id="px-question" viewBox="0 0 16 16"><path fill="currentColor" d="M5 1h6v2H5zM3 3h2v3H3zM11 3h2v4h-2zM9 7h2v2H9zM7 9h2v2H7zM7 13h2v2H7z"/></symbol><symbol id="px-flag" viewBox="0 0 16 16"><path fill="currentColor" d="M2 1h11v1h-11zM2 2h1v1h-1zM12 2h1v1h-1zM2 3h1v1h-1zM12 3h1v1h-1zM2 4h1v1h-1zM12 4h1v1h-1zM2 5h11v1h-11zM2 6h1v1h-1zM2 7h1v1h-1zM2 8h1v1h-1zM2 9h1v1h-1zM2 10h1v1h-1zM2 11h1v1h-1zM2 12h1v1h-1zM1 13h3v1h-3z"/></symbol><symbol id="px-search" viewBox="0 0 16 16"><path fill="currentColor" d="M3 1h6v1H3zM2 2h1v1H2zM9 2h1v1H9zM1 3h1v6H1zM10 3h1v6h-1zM2 9h1v1H2zM9 9h1v1H9zM3 10h6v1H3zM10 10h2v2h-2zM12 12h2v2h-2z"/></symbol><symbol id="px-layers" viewBox="0 0 16 16"><path fill="currentColor" d="M7 1h2v1h-2zM5 2h2v1h-2zM9 2h2v1h-2zM3 3h2v1h-2zM11 3h2v1h-2zM1 4h2v1h-2zM13 4h2v1h-2zM3 5h2v1h-2zM11 5h2v1h-2zM5 6h2v1h-2zM9 6h2v1h-2zM1 7h2v1h-2zM7 7h2v1h-2zM13 7h2v1h-2zM3 8h2v1h-2zM11 8h2v1h-2zM5 9h2v1h-2zM9 9h2v1h-2zM1 10h2v1h-2zM7 10h2v1h-2zM13 10h2v1h-2zM3 11h2v1h-2zM11 11h2v1h-2zM5 12h2v1h-2zM9 12h2v1h-2zM7 13h2v1h-2z"/></symbol><symbol id="px-check" viewBox="0 0 16 16"><path fill="currentColor" d="M12 4h2v1h-2zM11 5h2v1h-2zM10 6h2v1h-2zM3 7h2v1h-2zM9 7h2v1h-2zM4 8h2v1h-2zM8 8h2v1h-2zM5 9h4v1h-4zM6 10h2v1h-2z"/></symbol><symbol id="px-clock" viewBox="0 0 16 16"><path fill="currentColor" d="M3 1h10v2h2v10h-2v2H3v-2H1V3h2zm1 3v8h8V4zm3 1h2v3h2v2H7z"/></symbol><symbol id="px-lock" viewBox="0 0 16 16"><path fill="currentColor" d="M5 1h6v1h-6zM4 2h1v1h-1zM11 2h1v1h-1zM4 3h1v1h-1zM11 3h1v1h-1zM4 4h1v1h-1zM11 4h1v1h-1zM2 5h12v1h-12zM2 6h1v1h-1zM13 6h1v1h-1zM2 7h1v1h-1zM7 7h2v1h-2zM13 7h1v1h-1zM2 8h1v1h-1zM7 8h2v1h-2zM13 8h1v1h-1zM2 9h1v1h-1zM8 9h1v1h-1zM13 9h1v1h-1zM2 10h1v1h-1zM13 10h1v1h-1zM2 11h1v1h-1zM13 11h1v1h-1zM2 12h12v1h-12z"/></symbol><symbol id="px-shield" viewBox="0 0 16 16"><path fill="currentColor" d="M7 1h2v1h-2zM5 2h2v1h-2zM9 2h2v1h-2zM3 3h2v1h-2zM11 3h2v1h-2zM2 4h1v1h-1zM13 4h1v1h-1zM2 5h1v1h-1zM13 5h1v1h-1zM2 6h1v1h-1zM10 6h1v1h-1zM13 6h1v1h-1zM2 7h1v1h-1zM9 7h1v1h-1zM13 7h1v1h-1zM2 8h1v1h-1zM4 8h1v1h-1zM8 8h1v1h-1zM13 8h1v1h-1zM2 9h1v1h-1zM5 9h1v1h-1zM7 9h1v1h-1zM13 9h1v1h-1zM3 10h1v1h-1zM6 10h1v1h-1zM12 10h1v1h-1zM4 11h1v1h-1zM11 11h1v1h-1zM5 12h2v1h-2zM9 12h2v1h-2zM7 13h2v1h-2z"/></symbol><symbol id="px-core" viewBox="0 0 16 16"><path fill="currentColor" d="M5 1h6v2h3v3h2v4h-2v3h-3v2H5v-2H2v-3H0V6h2V3h3zm0 4v6h6V5z"/></symbol><symbol id="px-plan" viewBox="0 0 16 16"><path fill="currentColor" d="M5 1h6v1h-6zM2 2h3v1h-3zM11 2h3v1h-3zM2 3h1v1h-1zM5 3h6v1h-6zM13 3h1v1h-1zM2 4h1v1h-1zM13 4h1v1h-1zM2 5h1v1h-1zM4 5h1v1h-1zM7 5h5v1h-5zM13 5h1v1h-1zM2 6h1v1h-1zM13 6h1v1h-1zM2 7h1v1h-1zM4 7h1v1h-1zM7 7h5v1h-5zM13 7h1v1h-1zM2 8h1v1h-1zM13 8h1v1h-1zM2 9h1v1h-1zM4 9h1v1h-1zM7 9h3v1h-3zM13 9h1v1h-1zM2 10h1v1h-1zM13 10h1v1h-1zM2 11h1v1h-1zM13 11h1v1h-1zM3 12h10v1h-10z"/></symbol><symbol id="px-write" viewBox="0 0 16 16"><path fill="currentColor" d="M11 1h2v1h-2zM10 2h1v1h-1zM13 2h1v1h-1zM9 3h1v1h-1zM12 3h1v1h-1zM8 4h1v1h-1zM11 4h1v1h-1zM7 5h1v1h-1zM10 5h1v1h-1zM6 6h1v1h-1zM9 6h1v1h-1zM5 7h1v1h-1zM8 7h1v1h-1zM4 8h1v1h-1zM7 8h1v1h-1zM3 9h1v1h-1zM6 9h1v1h-1zM2 10h2v1h-2zM5 10h1v1h-1zM2 11h1v1h-1zM4 11h1v1h-1zM2 12h2v1h-2zM8 12h6v1h-6z"/></symbol><symbol id="px-accept" viewBox="0 0 16 16"><path fill="currentColor" d="M5 1h6v1h-6zM3 2h2v1h-2zM11 2h2v1h-2zM2 3h1v1h-1zM13 3h1v1h-1zM2 4h1v1h-1zM10 4h1v1h-1zM13 4h1v1h-1zM1 5h1v1h-1zM9 5h1v1h-1zM14 5h1v1h-1zM1 6h1v1h-1zM8 6h1v1h-1zM14 6h1v1h-1zM1 7h1v1h-1zM4 7h1v1h-1zM7 7h1v1h-1zM14 7h1v1h-1zM1 8h1v1h-1zM5 8h2v1h-2zM14 8h1v1h-1zM1 9h1v1h-1zM14 9h1v1h-1zM2 10h1v1h-1zM13 10h1v1h-1zM2 11h1v1h-1zM13 11h1v1h-1zM3 12h2v1h-2zM11 12h2v1h-2zM5 13h6v1h-6z"/></symbol><symbol id="px-engine" viewBox="0 0 16 16"><path fill="currentColor" d="M4 1h1v1h-1zM7 1h1v1h-1zM10 1h1v1h-1zM4 2h1v1h-1zM7 2h1v1h-1zM10 2h1v1h-1zM2 3h11v1h-11zM2 4h1v1h-1zM12 4h1v1h-1zM0 5h3v1h-3zM5 5h5v1h-5zM12 5h3v1h-3zM2 6h1v1h-1zM5 6h1v1h-1zM9 6h1v1h-1zM12 6h1v1h-1zM2 7h1v1h-1zM5 7h1v1h-1zM9 7h1v1h-1zM12 7h1v1h-1zM0 8h3v1h-3zM5 8h1v1h-1zM9 8h1v1h-1zM12 8h3v1h-3zM2 9h1v1h-1zM5 9h5v1h-5zM12 9h1v1h-1zM2 10h1v1h-1zM12 10h1v1h-1zM2 11h11v1h-11zM4 12h1v1h-1zM7 12h1v1h-1zM10 12h1v1h-1zM4 13h1v1h-1zM7 13h1v1h-1zM10 13h1v1h-1z"/></symbol><symbol id="px-person" viewBox="0 0 16 16"><path fill="currentColor" d="M5 1h6v6H5zm-2 8h10v6h-3v-4H6v4H3z"/></symbol><symbol id="px-node" viewBox="0 0 16 16"><path fill="currentColor" d="M2 2h12v12H2zm2 2v8h8V4z"/></symbol><symbol id="px-right" viewBox="0 0 16 16"><path fill="currentColor" d="M6 3h2v1h-2zM7 4h2v1h-2zM8 5h2v1h-2zM9 6h2v1h-2zM8 7h2v1h-2zM7 8h2v1h-2zM6 9h2v1h-2z"/></symbol><symbol id="px-left" viewBox="0 0 16 16"><path fill="currentColor" d="M9 3h2v1h-2zM8 4h2v1h-2zM7 5h2v1h-2zM6 6h2v1h-2zM7 7h2v1h-2zM8 8h2v1h-2zM9 9h2v1h-2z"/></symbol><symbol id="px-folder" viewBox="0 0 16 16"><path fill="currentColor" d="M1 2h6v1h-6zM1 3h1v1h-1zM6 3h1v1h-1zM1 4h1v1h-1zM7 4h8v1h-8zM1 5h1v1h-1zM14 5h1v1h-1zM1 6h14v1h-14zM1 7h1v1h-1zM14 7h1v1h-1zM1 8h1v1h-1zM14 8h1v1h-1zM1 9h1v1h-1zM14 9h1v1h-1zM1 10h1v1h-1zM14 10h1v1h-1zM1 11h1v1h-1zM14 11h1v1h-1zM1 12h14v1h-14z"/></symbol><symbol id="px-branch" viewBox="0 0 16 16"><path fill="currentColor" d="M1 1h3v1h-3zM11 1h3v1h-3zM1 2h1v1h-1zM3 2h1v1h-1zM11 2h1v1h-1zM13 2h1v1h-1zM1 3h3v1h-3zM11 3h3v1h-3zM2 4h1v1h-1zM12 4h1v1h-1zM2 5h1v1h-1zM12 5h1v1h-1zM2 6h1v1h-1zM11 6h1v1h-1zM2 7h1v1h-1zM10 7h1v1h-1zM2 8h1v1h-1zM8 8h2v1h-2zM2 9h1v1h-1zM6 9h2v1h-2zM2 10h1v1h-1zM5 10h1v1h-1zM2 11h1v1h-1zM4 11h1v1h-1zM1 12h3v1h-3zM1 13h1v1h-1zM3 13h1v1h-1zM1 14h3v1h-3z"/></symbol></svg>
+<a class="ex-skip" href="#contenido">Saltar al contenido</a>
+
+<header class="ex-bar">
+<a class="ex-brand" href="#inicio"><svg class="ic" aria-hidden="true"><use href="#px-plan"/></svg><span>Plan: plantillas nuevas</span></a>
+<div class="ex-depth"><span class="ex-depth-label" id="nivel-t">Nivel de detalle</span>
+<div class="ex-seg" role="radiogroup" aria-labelledby="nivel-t">
+<button type="button" data-nivel-set="1">Resumen <kbd>1</kbd></button>
+<button type="button" data-nivel-set="2">Cómo funciona <kbd>2</kbd></button>
+<button type="button" data-nivel-set="3">Técnico <kbd>3</kbd></button>
+</div></div>
+<button type="button" class="ex-btn" data-ex-open="buscar"><svg class="ic" aria-hidden="true"><use href="#px-search"/></svg><span class="ex-lbl">Ir a</span><kbd>/</kbd></button>
+<button type="button" class="ex-btn" data-ex-open="terminos">Términos</button>
+<button type="button" class="ex-btn" data-ex-open="comentarios"><svg class="ic" aria-hidden="true"><use href="#px-note"/></svg><span class="ex-count" data-ex-count>0</span><span class="ex-lbl">comentarios</span></button>
+<button type="button" class="ex-btn primary" data-ex-send>Enviar</button>
+</header>
+
+<div class="ex-shell">
+<nav class="ex-index" aria-label="Preguntas de esta página">
+<p class="ex-index-h"><span>Preguntas</span><span data-ex-pos></span></p>
+<ol></ol>
+<div class="ex-index-foot">
+<div><i class="ex-mouse l"><i></i><i></i></i>Clic en <svg class="ic" style="color:var(--accent)" aria-hidden="true"><use href="#px-plus"/></svg>: ver más</div>
+<div><i class="ex-mouse r"><i></i><i></i></i>Clic derecho en cualquier cosa: comentarla</div>
+<div><kbd>J</kbd><kbd>K</kbd> preguntas <kbd>/</kbd> ir a <button type="button" class="ex-btn quiet" data-ex-open="atajos">Atajos <kbd>?</kbd></button></div>
+</div>
+</nav>
+
+<main id="contenido" class="ex-main">
+<header class="ex-head" id="inicio">
+<h1>Plan: plantillas nuevas para explicar</h1>
+<p class="lede">Queremos que la skill explicar tenga una plantilla para cada propósito, con más diagramas y comentarios fáciles, sin salir del estilo Neutro moderno. Este es el plan de esa mejora: qué cubre, en qué fases va, qué depende de qué y qué necesito que decidas.</p>
+<p class="ex-meta"><span><svg class="ic" aria-hidden="true"><use href="#px-flag"/></svg>Caso real: el plan de esta misma mejora, 8 tareas y 11 requisitos</span><span><svg class="ic" aria-hidden="true"><use href="#px-clock"/></svg>Estado al 4 de diciembre de 2026, con el prototipo a prueba</span><span><svg class="ic" aria-hidden="true"><use href="#px-layers"/></svg>6 preguntas, 3 niveles de detalle</span></p>
+</header>
+
+<section class="ex-key" aria-labelledby="clave-t" style="--keys:4">
+<h2 id="clave-t"><svg class="ic" aria-hidden="true"><use href="#px-flag"/></svg>Lo importante</h2>
+<ol>
+<li>Sabremos que funcionó con siete criterios; cuatro ya se vieron funcionando en el prototipo. <a class="ex-see" href="#k-criterios">Ver dónde</a></li>
+<li>Tres de las ocho tareas están hechas, una está en curso y cuatro esperan. <a class="ex-see" href="#k-avance">Ver dónde</a></li>
+<li>Lo que más destraba es tu comentario al prototipo: sin él no arranca la tarea de las plantillas. <a class="ex-see" href="#k-ruta">Ver dónde</a></li>
+<li>Necesito una decisión tuya: cómo llegan los comentarios al chat. <a class="ex-see" href="#k-decision">Ver dónde</a></li>
+</ol>
+</section>
+
+<section class="ex-q" id="objetivo" data-resumen="Siete criterios, cuatro ya cumplidos" aria-labelledby="objetivo-t">
+<h2 id="objetivo-t">¿Qué queremos lograr y cómo sabremos que funcionó?</h2>
+<p class="ex-a">Queremos una plantilla por propósito (plan, concepto, flujo) dentro del estilo Neutro moderno. Funcionó cuando se cumplan siete criterios; <span class="ex-mark" id="k-criterios">cuatro ya se vieron funcionando<sup>1</sup></span> en el prototipo.</p>
+<div class="ex-fig">
+<ol class="ex-criteria">
+<li><span><span class="ex-sr">Pendiente. </span>Hay una plantilla por propósito: plan, concepto y flujo<small>Requisito S1. El concepto ya existe como prototipo; flujo y plan llegan con T6.</small></span></li>
+<li><span><span class="ex-sr">Pendiente. </span>Hay más tipos de diagrama y una guía de cuándo usar cada uno<small>Requisito S3. Lo cubre T5.</small></span></li>
+<li class="met"><span><span class="ex-sr">Cumplido. </span>El clic izquierdo abre el detalle y el derecho abre el comentario<small>Requisito S10a. Comprobado en el navegador sobre el prototipo.</small></span></li>
+<li class="met"><span><span class="ex-sr">Cumplido. </span>Cada comentario nombra lo que tocaste y llega al chat<small>Requisitos S8 y S11. El envío incluye el nombre de la pieza y la pregunta donde está.</small></span></li>
+<li class="met"><span><span class="ex-sr">Cumplido. </span>Se puede profundizar por niveles y saltar rápido entre preguntas<small>Requisitos S6 y S7. «Ver dónde» sube el nivel que haga falta y la paleta encuentra piezas y términos.</small></span></li>
+<li class="met"><span><span class="ex-sr">Cumplido. </span>Sin errores en consola ni desbordes a 1440 y a 390 px<small>Requisito S5, medido en el prototipo: 0 px de desborde en ambos anchos.</small></span></li>
+<li><span><span class="ex-sr">Pendiente. </span>Todo sigue dentro de Neutro moderno y pasa la revisión final<small>Requisito S2. Lo cierra T8.</small></span></li>
+</ol>
+<p class="ex-cap"><b>Cuatro de siete criterios ya se vieron funcionando.</b> Los tres abiertos dependen de T5, T6 y T8.</p>
+</div>
+<p data-nivel="2"><span class="ex-lv" data-l="2"><i></i>Cómo funciona</span>Cada criterio sale de algo que pediste y se comprueba viéndolo funcionar, no afirmándolo. Los cuatro cumplidos se probaron en un navegador automatizado sobre el prototipo; los tres pendientes solo se pueden comprobar cuando existan sus tareas.</p>
+<p data-nivel="3"><span class="ex-lv" data-l="3"><i></i>Técnico</span>No hay pruebas automáticas: la página es HTML estático. La comprobación final de T8 son capturas a 1440 y 390 px, el detector de impeccable, la comprobación de comprensión de <code>estandar.md</code> y una revisión final.</p>
+</section>
+
+<section class="ex-q" id="fases" data-resumen="Diseño listo, componentes en curso" aria-labelledby="fases-t">
+<h2 id="fases-t">¿En qué fases va?</h2>
+<p class="ex-a">Son cuatro fases. Diseño ya terminó y Componentes está en curso: el prototipo está servido y espera tus comentarios. <span class="ex-mark" id="k-avance">Tres de ocho tareas están hechas<sup>2</sup></span>, una está en curso y cuatro esperan.</p>
+<div class="ex-fig">
+<div class="ex-roadmap" style="--phases:4" role="group" aria-label="Fases del plan, con las tareas de cada carril">
+<div></div>
+<div class="ex-rm-h">Diseño<small>T1 a T3</small></div>
+<div class="ex-rm-h">Componentes<small>T4 y T5</small></div>
+<div class="ex-rm-h">Plantillas<small>T6</small></div>
+<div class="ex-rm-h">Documentación y revisión<small>T7 y T8</small></div>
+<div class="ex-rm-lane">Estructura</div>
+<div class="ex-rm-cell"><div class="ex-rm-bar done"><span><strong>T1 · Contexto del producto</strong><br>Diseño · hecha</span></div></div>
+<div class="ex-rm-cell"></div>
+<div class="ex-rm-cell"><div class="ex-rm-bar later"><span><strong>T6 · Plantillas de flujo y plan</strong><br>Plantillas · pendiente</span></div></div>
+<div class="ex-rm-cell"></div>
+<div class="ex-rm-lane">Interacción</div>
+<div class="ex-rm-cell"><div class="ex-rm-bar done"><span><strong>T2 · Bocetos y modelo de clic</strong><br>Diseño · hecha</span></div></div>
+<div class="ex-rm-cell"><div class="ex-rm-bar now"><span><strong>T4 · Componentes y prototipo</strong><br>Componentes · en curso, espera tus comentarios</span></div></div>
+<div class="ex-rm-cell"></div>
+<div class="ex-rm-cell"></div>
+<div class="ex-rm-lane">Contenido</div>
+<div class="ex-rm-cell"></div>
+<div class="ex-rm-cell"><div class="ex-rm-bar later"><span><strong>T5 · Diagramas nuevos y guía de uso</strong><br>Componentes · pendiente</span></div></div>
+<div class="ex-rm-cell"></div>
+<div class="ex-rm-cell"><div class="ex-rm-bar later"><span><strong>T7 · Documentación de la skill</strong><br>Documentación y revisión · pendiente</span></div></div>
+<div class="ex-rm-lane">Calidad</div>
+<div class="ex-rm-cell"><div class="ex-rm-bar done"><span><strong>T3 · Superficie verificada</strong><br>Diseño · hecha</span></div></div>
+<div class="ex-rm-cell"></div>
+<div class="ex-rm-cell"></div>
+<div class="ex-rm-cell"><div class="ex-rm-bar later"><span><strong>T8 · Revisión final</strong><br>Documentación y revisión · pendiente</span></div></div>
+</div>
+<p class="ex-cap"><b>Tres tareas hechas, una en curso y cuatro pendientes.</b> Barra llena: hecha. Borde grueso: en curso. Borde punteado: pendiente. Este plan no tiene tiempos medidos, por eso no muestra ninguno.</p>
+</div>
+<p data-nivel="2"><span class="ex-lv" data-l="2"><i></i>Cómo funciona</span>Diseño fijó el estilo y el modelo de clic. Componentes construye las piezas que se reutilizan: hoja de ruta, matriz de riesgos, criterios, decisiones y comparaciones. Plantillas las usa para armar cada tipo de página. Documentación y revisión deja escrito cómo usarlas y las revisa una vez.</p>
+<p data-nivel="3"><span class="ex-lv" data-l="3"><i></i>Técnico</span>Cada tarea cubre estos requisitos: T1 el S9; T2 S1, S5, S7, S9 y S10; T3 el S9; T4 de S4 a S8, S10 y S11; T5 el S3; T6 S1, S3 y S6; T7 de S1 a S8; T8 todos. T6 se reparte entre dos escritores en paralelo con archivos distintos.</p>
+</section>
+
+<section class="ex-q" id="dependencias" data-resumen="T6 espera tu comentario al prototipo" aria-labelledby="dependencias-t">
+<h2 id="dependencias-t">¿Qué depende de qué?</h2>
+<p class="ex-a">La ruta crítica es T4, T6, T7 y T8, y T5 también alimenta a T7. Por eso <span class="ex-mark" id="k-ruta">lo que más destraba es tu comentario al prototipo<sup>3</sup></span>: la tarea de las plantillas arranca después de recibirlo.</p>
+<figure class="pilot ex-fig" aria-label="Dependencias entre las tareas, con la ruta crítica en oscuro">
+<div class="atlas-graph compact" id="deps-plan" style="--columns:4" data-edges='[["d-dis","d-t4",""],["d-t4","d-t6",""],["d-t6","d-t7",""],["d-t5","d-t7",""],["d-t7","d-t8","","down"]]'>
+<svg class="pilot-wires" aria-hidden="true"></svg>
+<button type="button" class="pilot-node" id="d-dis" data-info="i-dis" style="grid-column:1;grid-row:1"><svg class="px" aria-hidden="true"><use href="#px-accept"/></svg><span><strong>T1 a T3 · Diseño</strong><span class="sub">Hecho</span></span><svg class="plus" aria-hidden="true"><use href="#px-plus"/></svg></button>
+<button type="button" class="pilot-node focal" id="d-t4" data-info="i-t4" style="grid-column:2;grid-row:1"><svg class="px" aria-hidden="true"><use href="#px-layers"/></svg><span><strong>T4 · Componentes</strong><span class="sub">Prototipo servido, espera tus comentarios</span></span><svg class="plus" aria-hidden="true"><use href="#px-plus"/></svg></button>
+<button type="button" class="pilot-node focal" id="d-t6" data-info="i-t6" style="grid-column:3;grid-row:1"><svg class="px" aria-hidden="true"><use href="#px-plan"/></svg><span><strong>T6 · Plantillas</strong><span class="sub">Pendiente</span></span><svg class="plus" aria-hidden="true"><use href="#px-plus"/></svg></button>
+<button type="button" class="pilot-node focal" id="d-t7" data-info="i-t7" style="grid-column:4;grid-row:1"><svg class="px" aria-hidden="true"><use href="#px-write"/></svg><span><strong>T7 · Documentos</strong><span class="sub">Pendiente</span></span><svg class="plus" aria-hidden="true"><use href="#px-plus"/></svg></button>
+<button type="button" class="pilot-node focal" id="d-t5" data-info="i-t5" style="grid-column:3;grid-row:2"><svg class="px" aria-hidden="true"><use href="#px-node"/></svg><span><strong>T5 · Diagramas</strong><span class="sub">Pendiente</span></span><svg class="plus" aria-hidden="true"><use href="#px-plus"/></svg></button>
+<button type="button" class="pilot-node focal" id="d-t8" data-info="i-t8" style="grid-column:4;grid-row:2"><svg class="px" aria-hidden="true"><use href="#px-shield"/></svg><span><strong>T8 · Revisión final</strong><span class="sub">Pendiente</span></span><svg class="plus" aria-hidden="true"><use href="#px-plus"/></svg></button>
+</div>
+<figcaption><b>La ruta crítica encadena cuatro tareas</b> (T4, T6, T7 y T8) y una quinta, T5, la alimenta. Los nodos oscuros son los que, si se atrasan, atrasan todo.</figcaption>
+</figure>
+<p data-nivel="2"><span class="ex-lv" data-l="2"><i></i>Cómo funciona</span>T6 construye las plantillas sobre el contrato de componentes que deja T4, así que no puede empezar antes. T7 documenta todo, incluida la guía de diagramas de T5. T8 revisa el conjunto. T5 no espera a T4 en este plan: solo T7 la espera a ella.</p>
+<p data-nivel="3"><span class="ex-lv" data-l="3"><i></i>Técnico</span>El contrato de componentes está en <code>skills/explicar/references/pagina.md</code>. Las dos plantillas de T6 se escriben en paralelo porque tocan archivos distintos; cada una se comprueba con capturas a 1440 y 390 px y sin errores en consola.</p>
+</section>
+
+<section class="ex-q" id="riesgos" data-resumen="El clic derecho es el riesgo mayor" aria-labelledby="riesgos-t">
+<h2 id="riesgos-t">¿Qué puede salir mal?</h2>
+<p class="ex-a">Hay cuatro riesgos reales. <span class="ex-mark" id="k-riesgo">El más probable es que nadie descubra el clic derecho<sup>4</sup></span>; ya tiene tres salidas: el glifo +, la pulsación larga y las teclas <kbd>c</kbd> e <kbd>i</kbd>.</p>
+<div class="ex-fig">
+<div class="ex-risk" role="group" aria-label="Riesgos por probabilidad e impacto">
+<div class="ex-risk-y">Probabilidad: baja a alta</div>
+<div class="ex-risk-cell" data-heat="2"><small class="ex-sr">Probabilidad alta, impacto bajo</small><button type="button" class="ex-risk-item" data-c="r-niveles" data-c-label="Riesgo: tres niveles por página">Tres niveles por página cuestan más de escribir</button></div>
+<div class="ex-risk-cell" data-heat="3"><small class="ex-sr">Probabilidad alta, impacto medio</small><button type="button" class="ex-risk-item" data-c="r-clic" data-c-label="Riesgo: clic derecho">Clic derecho difícil de descubrir</button></div>
+<div class="ex-risk-cell" data-heat="3"><small class="ex-sr">Probabilidad alta, impacto alto</small></div>
+<div class="ex-risk-cell" data-heat="1"><small class="ex-sr">Probabilidad media, impacto bajo</small></div>
+<div class="ex-risk-cell" data-heat="2"><small class="ex-sr">Probabilidad media, impacto medio</small><button type="button" class="ex-risk-item" data-c="r-copia" data-c-label="Riesgo: copia del atlas">figuras.css y figuras.js se desalinean del atlas de Delfos</button></div>
+<div class="ex-risk-cell" data-heat="3"><small class="ex-sr">Probabilidad media, impacto alto</small><button type="button" class="ex-risk-item" data-c="r-ios" data-c-label="Riesgo: pulsación larga en iOS">Pulsación larga en iOS selecciona texto en vez de comentar</button></div>
+<div class="ex-risk-cell" data-heat="1"><small class="ex-sr">Probabilidad baja, impacto bajo</small></div>
+<div class="ex-risk-cell" data-heat="1"><small class="ex-sr">Probabilidad baja, impacto medio</small></div>
+<div class="ex-risk-cell" data-heat="2"><small class="ex-sr">Probabilidad baja, impacto alto</small></div>
+<div class="ex-risk-x">Impacto: bajo a alto</div>
+</div>
+<p class="ex-cap"><b>Ningún riesgo cae en la esquina de probabilidad e impacto altos,</b> y dos están en la fila más probable. La ubicación es mi estimación; no se midió.</p>
+</div>
+<p data-nivel="2"><span class="ex-lv" data-l="2"><i></i>Cómo funciona</span>Qué hacemos con cada uno:</p>
+<ul data-nivel="2">
+<li><b>Clic derecho difícil de descubrir.</b> No existe en pantallas táctiles ni con teclado. El glifo + abre el detalle con un clic normal, la pulsación larga comenta y las teclas c e i hacen lo mismo desde el teclado. Un aviso al pasar el cursor enseña el modelo las primeras veces.</li>
+<li><b>Desalineación con el atlas.</b> <code>figuras.css</code> y <code>figuras.js</code> son una copia del kit del atlas de Delfos. Los componentes nuevos viven en su propio archivo para que esa copia quede intacta.</li>
+<li><b>Tres niveles por página.</b> Cada pregunta se escribe tres veces: resumen, mecanismo y técnico. El resumen siempre contesta solo, así que la pregunta nunca queda a medias.</li>
+<li><b>Pulsación larga en iOS.</b> Si hay texto seleccionado, no se abre el comentario. Falta probarlo en un iPhone real; hasta entonces no está verificado.</li>
+</ul>
+<p data-nivel="3"><span class="ex-lv" data-l="3"><i></i>Técnico</span>La comprobación de T8 emula 390 px con un navegador de escritorio, así que no reproduce la selección de texto de iOS. Un bloque que no debe comentarse se marca con <code>data-no-c</code>; cualquier otro elemento se vuelve comentable con <code>data-c</code> y <code>data-c-label</code>.</p>
+</section>
+
+<section class="ex-q" id="decisiones" data-resumen="Cómo llegan los comentarios" aria-labelledby="decisiones-t">
+<h2 id="decisiones-t">¿Qué necesito que decidas?</h2>
+<p class="ex-a">Necesito <span class="ex-mark" id="k-decision">una decisión tuya para seguir<sup>5</sup></span> y una opcional para el final. En las dos recomiendo una opción; puedes elegir otra.</p>
+<div class="ex-decide" data-required="d-envio">
+<h3>¿Los comentarios llegan juntos al dar Enviar o uno por uno al chat? <span class="ex-req">Requerida</span></h3>
+<p>Recomiendo juntos: es como funciona hoy y te deja revisar la lista antes de mandarla.</p>
+<div class="ex-options">
+<label class="ex-option"><input type="radio" name="d-envio" value="juntos"><span class="ex-rec">Recomendada</span><b>Juntos al dar Enviar</b><span>Comentas, revisas la lista y mandas todo en un solo envío.</span></label>
+<label class="ex-option"><input type="radio" name="d-envio" value="uno-por-uno"><b>Uno por uno</b><span>Cada comentario llega al chat al guardarlo. No hay lista que revisar antes.</span></label>
+</div>
+</div>
+<div class="ex-decide" data-name="d-subir">
+<h3>¿Subo la skill a GitHub cuando termine?</h3>
+<p>Opcional. Un sí aquí no basta: cada push necesita su propio sí cuando llegue el momento.</p>
+<div class="ex-options">
+<label class="ex-option"><input type="radio" name="d-subir" value="decidir-al-final"><span class="ex-rec">Recomendada</span><b>Decidirlo al terminar</b><span>Con el resultado de la revisión final a la vista.</span></label>
+<label class="ex-option"><input type="radio" name="d-subir" value="si-al-terminar"><b>Sí, al terminar</b><span>Te pido el sí del push cuando acabe T8.</span></label>
+<label class="ex-option"><input type="radio" name="d-subir" value="solo-local"><b>No, solo local</b><span>La rama se integra en local y no se publica.</span></label>
+</div>
+</div>
+<p data-nivel="2"><span class="ex-lv" data-l="2"><i></i>Cómo funciona</span>La primera decisión cambia cómo funciona el envío de comentarios en todas las páginas; por eso la necesito antes de cerrar las plantillas. La segunda no bloquea nada: la rama se integra en local de todos modos.</p>
+<p data-nivel="3"><span class="ex-lv" data-l="3"><i></i>Técnico</span>Hoy Enviar manda un solo POST con <code>version: 2</code> y la lista <code>por_elemento</code>; las respuestas de esta sección viajan en <code>respuestas</code> como <code>d-envio</code> y <code>d-subir</code>. Pasar a «uno por uno» cambiaría ese envío único por uno por comentario.</p>
+</section>
+
+<section class="ex-q" id="sigue" data-resumen="Tu comentario, luego T5 y T6" aria-labelledby="sigue-t">
+<h2 id="sigue-t">¿Qué sigue?</h2>
+<p class="ex-a">Lo siguiente es que pruebes el prototipo y me mandes un comentario; con eso se destraba T6.</p>
+<ol class="ex-next">
+<li><b>Tú: prueba el prototipo.</b> Abre la plantilla de concepto, haz clic en lo que quieras y envía un comentario.</li>
+<li><b>T6: plantillas de flujo y plan.</b> Dos escritores en paralelo, cada uno con su archivo.</li>
+<li><b>T5: diagramas nuevos y la guía de cuándo usar cada uno.</b> Alimenta la documentación.</li>
+<li><b>T7 y T8: documentación y revisión final.</b> Cierran el trabajo.</li>
+</ol>
+<p data-nivel="2"><span class="ex-lv" data-l="2"><i></i>Cómo funciona</span>Al terminar T8 la rama se integra en local. Subirla a GitHub solo ocurre con tu sí.</p>
+<p data-nivel="3"><span class="ex-lv" data-l="3"><i></i>Técnico</span>T8 incluye capturas a 1440 y 390 px, el detector de impeccable, la comprobación de comprensión de <code>estandar.md</code>, una revisión final y el archivo <code>DESIGN.md</code>.</p>
+</section>
+
+<section class="ex-end" aria-labelledby="fin-t">
+<h2 id="fin-t">¿Te sirvió?</h2>
+<fieldset><legend>¿Cómo estuvo el nivel?</legend>
+<div class="ex-chips">
+<label class="ex-chip"><input type="radio" name="ex-nivel-lectura" value="justo">Justo</label>
+<label class="ex-chip"><input type="radio" name="ex-nivel-lectura" value="mas-tecnico">Más técnico</label>
+<label class="ex-chip"><input type="radio" name="ex-nivel-lectura" value="mas-simple">Más simple</label>
+</div></fieldset>
+<div><label class="ex-l" for="ex-cambiarias">¿Qué cambiarías? (opcional)</label><textarea id="ex-cambiarias" placeholder="Lo que sobra, lo que falta o lo que no quedó claro"></textarea></div>
+<div class="ex-end-send"><p>Tienes <b data-ex-count>0</b> comentarios. Se envían al chat con el nombre de lo que comentaste y la pregunta donde está.</p><button type="button" class="ex-btn" data-ex-open="comentarios">Revisar</button><button type="button" class="ex-btn primary" data-ex-send><svg class="ic" aria-hidden="true"><use href="#px-send"/></svg>Enviar</button></div>
+</section>
+</main>
+</div>
+
+<template id="i-dis" data-title="T1 a T3 · Diseño" data-more="fases">
+<p class="ex-role">La fase que fijó el estilo y el modelo de clic. Ya está hecha.</p>
+<p class="ex-in">Por dentro</p>
+<ul><li><b>T1</b>El contexto del producto, escrito a partir de las preguntas iniciales.</li><li><b>T2</b>Tres bocetos; elegiste una fusión.</li><li><b>T3</b>La superficie de la plantilla de concepto, con seis bloques verificados.</li></ul>
+</template>
+<template id="i-t4" data-title="T4 · Componentes y prototipo" data-more="fases">
+<p class="ex-role">Las piezas reutilizables y la plantilla de concepto como prototipo clicable. Está servido y espera tus comentarios.</p>
+<p class="ex-in">Por dentro</p>
+<ul><li><b>Componentes</b>Hoja de ruta, matriz de riesgos, criterios, decisiones, comparaciones y comprobación.</li><li><b>Prototipo</b>La plantilla de concepto, con el modelo de clic y los comentarios.</li></ul>
+<p class="ex-limit"><b>Límite.</b> T6 no arranca hasta que pruebes el prototipo y mandes un comentario.</p>
+</template>
+<template id="i-t5" data-title="T5 · Diagramas nuevos" data-more="dependencias">
+<p class="ex-role">Más tipos de diagrama y la guía de cuándo usar cada uno. Pendiente.</p>
+<p class="ex-in">Por dentro</p>
+<ul><li><b>Tipos nuevos</b>Los que hoy no existen en el kit de figuras.</li><li><b>Guía de uso</b>Qué pregunta responde cada diagrama.</li></ul>
+<p class="ex-limit"><b>Límite.</b> Solo T7 la espera; no frena a las plantillas.</p>
+</template>
+<template id="i-t6" data-title="T6 · Plantillas de flujo y plan" data-more="dependencias">
+<p class="ex-role">Las plantillas de flujo y de plan, construidas sobre el contrato de componentes. Pendiente.</p>
+<p class="ex-in">Por dentro</p>
+<ul><li><b>Flujo</b>Un escritor, su propio archivo.</li><li><b>Plan</b>Otro escritor en paralelo, con otro archivo; esta página es su caso real.</li></ul>
+<p class="ex-limit"><b>Límite.</b> Arranca cuando llegue tu comentario al prototipo.</p>
+</template>
+<template id="i-t7" data-title="T7 · Documentación de la skill" data-more="dependencias">
+<p class="ex-role">Deja escrito cómo usar las plantillas nuevas. Pendiente.</p>
+<p class="ex-in">Por dentro</p>
+<ul><li><b>SKILL.md</b>La versión 1.3.</li><li><b>Referencias</b>estandar.md, pagina.md y diagramas.md.</li><li><b>README</b>Con las plantillas nuevas.</li></ul>
+</template>
+<template id="i-t8" data-title="T8 · Revisión final" data-more="dependencias">
+<p class="ex-role">El cierre: comprueba todos los requisitos y deja el diseño documentado. Pendiente.</p>
+<p class="ex-in">Por dentro</p>
+<ul><li><b>Capturas</b>A 1440 y a 390 px.</li><li><b>Comprobaciones</b>El detector de impeccable y la comprobación de comprensión.</li><li><b>Revisión</b>Una revisión final y el archivo DESIGN.md.</li></ul>
+<p class="ex-limit"><b>Límite.</b> Una revisión y una reparación; no hay tercera ronda.</p>
+</template>
+<template id="ex-terminos">
+<dl>
+<div><dt>Criterio de éxito</dt><dd>Algo que se puede ver funcionando y que dice que el plan cumplió su objetivo.</dd></div>
+<div><dt>Fase</dt><dd>Un tramo del plan que agrupa tareas parecidas.</dd></div>
+<div><dt>Carril</dt><dd>Un tipo de trabajo que cruza las fases: estructura, interacción, contenido o calidad.</dd></div>
+<div><dt>Ruta crítica</dt><dd>La cadena de tareas que, si se atrasa una, atrasa todo el plan.</dd></div>
+<div><dt>Prototipo</dt><dd>Una versión que ya se puede probar pero todavía no es la definitiva.</dd></div>
+<div><dt>Probabilidad e impacto</dt><dd>Qué tan posible es un riesgo y cuánto daña si ocurre.</dd></div>
+<div><dt>Push</dt><dd>Subir los cambios a GitHub. Cada push pide tu sí.</dd></div>
+</dl>
+</template>
+
+<script src="assets/figuras.js"></script>
+<script src="assets/complementos.js"></script>
+</body>
+</html>

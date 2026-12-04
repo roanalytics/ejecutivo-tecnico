@@ -8,7 +8,7 @@ body.ex svg.ic{width:16px;height:16px;min-width:0;flex:none;display:inline-block
 body.ex kbd{font:500 12px/1 Geist,sans-serif;color:var(--muted);border:1px solid var(--rule-strong);border-bottom-width:2px;border-radius:5px;padding:3px 6px;background:var(--paper);display:inline-block;min-width:20px;text-align:center}
 body.ex code{font:inherit;background:var(--paper-2);padding:1px 5px;border-radius:4px}
 body.ex p{max-width:72ch}
-.ex-skip{position:absolute;left:12px;top:-60px;background:var(--ink);color:#fff;padding:10px 14px;border-radius:8px;z-index:60}.ex-skip:focus{top:10px;color:#fff}
+.ex-skip{position:absolute;left:12px;top:-60px;background:var(--ink);color:#fff;padding:10px 14px;border-radius:8px;z-index:60}.ex-skip:focus,.ex-skip:hover{top:10px;color:#fff}
 .ex-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* Top bar */
@@ -33,7 +33,7 @@ body.ex p{max-width:72ch}
 .ex-seg button{font:500 14px/1 Geist,sans-serif;color:var(--ink-2);background:transparent;border:0;border-radius:7px;height:30px;padding:0 12px;cursor:pointer;display:flex;align-items:center;gap:8px;transition:background .15s,color .15s,box-shadow .15s}
 .ex-seg button:hover{color:var(--ink)}
 .ex-seg button[aria-checked=true]{background:var(--paper);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(24,24,27,.10),0 0 0 1px var(--rule-strong)}
-.ex-seg button kbd{border:0;padding:0;min-width:0;background:none;color:var(--line);font-size:12px}
+.ex-seg button kbd{border:0;padding:0;min-width:0;background:none;color:var(--muted);font-size:12px}
 
 /* Shell */
 .ex-shell{display:grid;grid-template-columns:272px minmax(0,1fr);max-width:1480px;margin:0 auto}
@@ -59,6 +59,7 @@ body.ex .atlas-graph{gap:64px 56px}
 .ex-index-foot{margin-top:auto;border-top:1px solid var(--rule);padding-top:16px;font-size:13px;color:var(--muted);display:grid;gap:9px}
 .ex-index-foot div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .ex-index-foot .ex-btn{height:26px;padding:0 8px;font-size:13px}
+.ex-index-foot div:has(>.ex-mouse){flex-wrap:nowrap;align-items:flex-start}.ex-index-foot div>.ex-mouse{margin-top:1px}
 .ex-mouse{display:inline-grid;grid-template-columns:1fr 1fr;width:14px;height:19px;border:1.5px solid var(--ink-2);border-radius:7px 7px 6px 6px;overflow:hidden;vertical-align:-4px;flex:none}
 .ex-mouse i{border-bottom:1.5px solid var(--ink-2);height:8px}.ex-mouse i:first-child{border-right:1.5px solid var(--ink-2)}
 .ex-mouse.l i:first-child,.ex-mouse.r i:last-child{background:var(--ink-2)}
