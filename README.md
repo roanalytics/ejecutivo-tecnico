@@ -17,7 +17,9 @@ Replies are in Mexican Spanish ("tú"). Code and documentation stay in English.
 | `skills/explicar/scripts/tiempo.py` | Time and tokens per operator prompt from a Claude Code transcript. It excludes idle time and the wait for answers, and counts subagent tokens. |
 | `skills/explicar/scripts/serve.py` | Local server for a page's **Enviar** button: same-origin `POST /enviar`, prints the JSON and exits. |
 | `skills/explicar/assets/plantilla.html` | Worked example page in the Neutro moderno system: index map, walkthrough, architecture diagram with a zoom drawer, time by phase, required answers and optional comments. |
-| `skills/explicar/references/` | Page system, diagram rules and the progress-report format. |
+| `skills/explicar/assets/plantilla-datos.html` | Worked example of a data report: pixel block charts, KPI tiles, heatmap with drill-down, thumbnail tooltips and walls, dot pairs, scatter and candidate cards. |
+| `skills/explicar/scripts/thumbs.py` | Downloads only the YouTube thumbnails a page uses, so pages never hotlink. |
+| `skills/explicar/references/` | Page system, data reports, diagram rules and the progress-report format. |
 | `codex/` | The same tone for Codex, applied to the persona block of `~/.codex/AGENTS.md`. |
 
 ## Install
