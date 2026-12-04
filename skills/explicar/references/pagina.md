@@ -6,6 +6,8 @@ The chosen system (2026-11-24) is modern, airy and neutral. Two earlier looks we
 
 `assets/plantilla.html` is the worked example: Delfos explained with every component in use. Copy it and replace the content.
 
+To explain a system or a flow in depth, use `assets/plantilla-recorrido.html` instead. It follows one real mission end to end with the declarative figure kit (`assets/figuras.css`, `assets/figuras.js`), which uses the same tokens and type. Its drawer is a native `<dialog>` fed by `<template>` elements, and it has no Send contract. When the page also needs answers, add a «Te toca responder» section from `plantilla.html`, or ask in the chat. The page spine and figure choice are in [estandar.md](estandar.md).
+
 ## Tokens
 
 | Role | Value | Use |

@@ -18,8 +18,10 @@ Replies are in Mexican Spanish ("tú"). Code and documentation stay in English.
 | `skills/explicar/scripts/serve.py` | Local server for a page's **Enviar** button: same-origin `POST /enviar`, prints the JSON and exits. |
 | `skills/explicar/assets/plantilla.html` | Worked example page in the Neutro moderno system: index map, walkthrough, architecture diagram with a zoom drawer, time by phase, required answers and optional comments. |
 | `skills/explicar/assets/plantilla-datos.html` | Worked example of a data report: pixel block charts, KPI tiles, heatmap with drill-down, thumbnail tooltips and walls, dot pairs, scatter and candidate cards. |
+| `skills/explicar/assets/plantilla-recorrido.html` | Worked example of a story page: one real case end to end with build-up, nested containers, vertical lanes, sequence, states, decision flow, minute timeline, artifact chain and bars. |
+| `skills/explicar/assets/figuras.css`, `figuras.js` | Declarative figure kit for story pages: connectors from data attributes, walkthrough and build-up modes, drawers from templates. |
 | `skills/explicar/scripts/thumbs.py` | Downloads only the YouTube thumbnails a page uses, so pages never hotlink. |
-| `skills/explicar/references/` | Page system, data reports, diagram rules and the progress-report format. |
+| `skills/explicar/references/` | The explanation standard, page system, data reports, diagram rules and the progress-report format. |
 | `codex/` | The same tone for Codex, applied to the persona block of `~/.codex/AGENTS.md`. |
 
 ## Install
