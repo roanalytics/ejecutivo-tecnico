@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¿Qué es un worktree? · explicar</title>
+<link rel="stylesheet" href="assets/figuras.css">
+<link rel="stylesheet" href="assets/complementos.css">
+</head>
+<body class="ex" data-pagina="concepto-worktree">
+<svg class="pilot-symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><symbol id="px-plus" viewBox="0 0 16 16"><path fill="currentColor" d="M7 4h2v1h-2zM7 5h2v1h-2zM7 6h2v1h-2zM4 7h8v1h-8zM4 8h8v1h-8zM7 9h2v1h-2zM7 10h2v1h-2zM7 11h2v1h-2z"/></symbol><symbol id="px-close" viewBox="0 0 16 16"><path fill="currentColor" d="M4 3h2v1h-2zM10 3h2v1h-2zM5 4h2v1h-2zM9 4h2v1h-2zM6 5h4v1h-4zM7 6h2v1h-2zM6 7h4v1h-4zM5 8h2v1h-2zM9 8h2v1h-2zM4 9h2v1h-2zM10 9h2v1h-2z"/></symbol><symbol id="px-note" viewBox="0 0 16 16"><path fill="currentColor" d="M2 2h10v1h-10zM2 3h1v1h-1zM11 3h1v1h-1zM2 4h1v1h-1zM5 4h4v1h-4zM11 4h1v1h-1zM2 5h1v1h-1zM11 5h1v1h-1zM2 6h1v1h-1zM5 6h5v1h-5zM11 6h1v1h-1zM2 7h1v1h-1zM11 7h1v1h-1zM2 8h1v1h-1zM5 8h3v1h-3zM11 8h1v1h-1zM2 9h1v1h-1zM11 9h1v1h-1zM2 10h10v1h-10z"/></symbol><symbol id="px-send" viewBox="0 0 16 16"><path fill="currentColor" d="M9 4h1v1h-1zM9 5h2v1h-2zM9 6h3v1h-3zM2 7h11v1h-11zM2 8h11v1h-11zM9 9h3v1h-3zM9 10h2v1h-2zM9 11h1v1h-1z"/></symbol><symbol id="px-question" viewBox="0 0 16 16"><path fill="currentColor" d="M5 1h6v2H5zM3 3h2v3H3zM11 3h2v4h-2zM9 7h2v2H9zM7 9h2v2H7zM7 13h2v2H7z"/></symbol><symbol id="px-flag" viewBox="0 0 16 16"><path fill="currentColor" d="M2 1h11v1h-11zM2 2h1v1h-1zM12 2h1v1h-1zM2 3h1v1h-1zM12 3h1v1h-1zM2 4h1v1h-1zM12 4h1v1h-1zM2 5h11v1h-11zM2 6h1v1h-1zM2 7h1v1h-1zM2 8h1v1h-1zM2 9h1v1h-1zM2 10h1v1h-1zM2 11h1v1h-1zM2 12h1v1h-1zM1 13h3v1h-3z"/></symbol><symbol id="px-search" viewBox="0 0 16 16"><path fill="currentColor" d="M3 1h6v1H3zM2 2h1v1H2zM9 2h1v1H9zM1 3h1v6H1zM10 3h1v6h-1zM2 9h1v1H2zM9 9h1v1H9zM3 10h6v1H3zM10 10h2v2h-2zM12 12h2v2h-2z"/></symbol><symbol id="px-layers" viewBox="0 0 16 16"><path fill="currentColor" d="M7 1h2v1h-2zM5 2h2v1h-2zM9 2h2v1h-2zM3 3h2v1h-2zM11 3h2v1h-2zM1 4h2v1h-2zM13 4h2v1h-2zM3 5h2v1h-2zM11 5h2v1h-2zM5 6h2v1h-2zM9 6h2v1h-2zM1 7h2v1h-2zM7 7h2v1h-2zM13 7h2v1h-2zM3 8h2v1h-2zM11 8h2v1h-2zM5 9h2v1h-2zM9 9h2v1h-2zM1 10h2v1h-2zM7 10h2v1h-2zM13 10h2v1h-2zM3 11h2v1h-2zM11 11h2v1h-2zM5 12h2v1h-2zM9 12h2v1h-2zM7 13h2v1h-2z"/></symbol><symbol id="px-check" viewBox="0 0 16 16"><path fill="currentColor" d="M12 4h2v1h-2zM11 5h2v1h-2zM10 6h2v1h-2zM3 7h2v1h-2zM9 7h2v1h-2zM4 8h2v1h-2zM8 8h2v1h-2zM5 9h4v1h-4zM6 10h2v1h-2z"/></symbol><symbol id="px-clock" viewBox="0 0 16 16"><path fill="currentColor" d="M3 1h10v2h2v10h-2v2H3v-2H1V3h2zm1 3v8h8V4zm3 1h2v3h2v2H7z"/></symbol><symbol id="px-lock" viewBox="0 0 16 16"><path fill="currentColor" d="M5 1h6v1h-6zM4 2h1v1h-1zM11 2h1v1h-1zM4 3h1v1h-1zM11 3h1v1h-1zM4 4h1v1h-1zM11 4h1v1h-1zM2 5h12v1h-12zM2 6h1v1h-1zM13 6h1v1h-1zM2 7h1v1h-1zM7 7h2v1h-2zM13 7h1v1h-1zM2 8h1v1h-1zM7 8h2v1h-2zM13 8h1v1h-1zM2 9h1v1h-1zM8 9h1v1h-1zM13 9h1v1h-1zM2 10h1v1h-1zM13 10h1v1h-1zM2 11h1v1h-1zM13 11h1v1h-1zM2 12h12v1h-12z"/></symbol><symbol id="px-shield" viewBox="0 0 16 16"><path fill="currentColor" d="M7 1h2v1h-2zM5 2h2v1h-2zM9 2h2v1h-2zM3 3h2v1h-2zM11 3h2v1h-2zM2 4h1v1h-1zM13 4h1v1h-1zM2 5h1v1h-1zM13 5h1v1h-1zM2 6h1v1h-1zM10 6h1v1h-1zM13 6h1v1h-1zM2 7h1v1h-1zM9 7h1v1h-1zM13 7h1v1h-1zM2 8h1v1h-1zM4 8h1v1h-1zM8 8h1v1h-1zM13 8h1v1h-1zM2 9h1v1h-1zM5 9h1v1h-1zM7 9h1v1h-1zM13 9h1v1h-1zM3 10h1v1h-1zM6 10h1v1h-1zM12 10h1v1h-1zM4 11h1v1h-1zM11 11h1v1h-1zM5 12h2v1h-2zM9 12h2v1h-2zM7 13h2v1h-2z"/></symbol><symbol id="px-core" viewBox="0 0 16 16"><path fill="currentColor" d="M5 1h6v2h3v3h2v4h-2v3h-3v2H5v-2H2v-3H0V6h2V3h3zm0 4v6h6V5z"/></symbol><symbol id="px-plan" viewBox="0 0 16 16"><path fill="currentColor" d="M5 1h6v1h-6zM2 2h3v1h-3zM11 2h3v1h-3zM2 3h1v1h-1zM5 3h6v1h-6zM13 3h1v1h-1zM2 4h1v1h-1zM13 4h1v1h-1zM2 5h1v1h-1zM4 5h1v1h-1zM7 5h5v1h-5zM13 5h1v1h-1zM2 6h1v1h-1zM13 6h1v1h-1zM2 7h1v1h-1zM4 7h1v1h-1zM7 7h5v1h-5zM13 7h1v1h-1zM2 8h1v1h-1zM13 8h1v1h-1zM2 9h1v1h-1zM4 9h1v1h-1zM7 9h3v1h-3zM13 9h1v1h-1zM2 10h1v1h-1zM13 10h1v1h-1zM2 11h1v1h-1zM13 11h1v1h-1zM3 12h10v1h-10z"/></symbol><symbol id="px-write" viewBox="0 0 16 16"><path fill="currentColor" d="M11 1h2v1h-2zM10 2h1v1h-1zM13 2h1v1h-1zM9 3h1v1h-1zM12 3h1v1h-1zM8 4h1v1h-1zM11 4h1v1h-1zM7 5h1v1h-1zM10 5h1v1h-1zM6 6h1v1h-1zM9 6h1v1h-1zM5 7h1v1h-1zM8 7h1v1h-1zM4 8h1v1h-1zM7 8h1v1h-1zM3 9h1v1h-1zM6 9h1v1h-1zM2 10h2v1h-2zM5 10h1v1h-1zM2 11h1v1h-1zM4 11h1v1h-1zM2 12h2v1h-2zM8 12h6v1h-6z"/></symbol><symbol id="px-accept" viewBox="0 0 16 16"><path fill="currentColor" d="M5 1h6v1h-6zM3 2h2v1h-2zM11 2h2v1h-2zM2 3h1v1h-1zM13 3h1v1h-1zM2 4h1v1h-1zM10 4h1v1h-1zM13 4h1v1h-1zM1 5h1v1h-1zM9 5h1v1h-1zM14 5h1v1h-1zM1 6h1v1h-1zM8 6h1v1h-1zM14 6h1v1h-1zM1 7h1v1h-1zM4 7h1v1h-1zM7 7h1v1h-1zM14 7h1v1h-1zM1 8h1v1h-1zM5 8h2v1h-2zM14 8h1v1h-1zM1 9h1v1h-1zM14 9h1v1h-1zM2 10h1v1h-1zM13 10h1v1h-1zM2 11h1v1h-1zM13 11h1v1h-1zM3 12h2v1h-2zM11 12h2v1h-2zM5 13h6v1h-6z"/></symbol><symbol id="px-engine" viewBox="0 0 16 16"><path fill="currentColor" d="M4 1h1v1h-1zM7 1h1v1h-1zM10 1h1v1h-1zM4 2h1v1h-1zM7 2h1v1h-1zM10 2h1v1h-1zM2 3h11v1h-11zM2 4h1v1h-1zM12 4h1v1h-1zM0 5h3v1h-3zM5 5h5v1h-5zM12 5h3v1h-3zM2 6h1v1h-1zM5 6h1v1h-1zM9 6h1v1h-1zM12 6h1v1h-1zM2 7h1v1h-1zM5 7h1v1h-1zM9 7h1v1h-1zM12 7h1v1h-1zM0 8h3v1h-3zM5 8h1v1h-1zM9 8h1v1h-1zM12 8h3v1h-3zM2 9h1v1h-1zM5 9h5v1h-5zM12 9h1v1h-1zM2 10h1v1h-1zM12 10h1v1h-1zM2 11h11v1h-11zM4 12h1v1h-1zM7 12h1v1h-1zM10 12h1v1h-1zM4 13h1v1h-1zM7 13h1v1h-1zM10 13h1v1h-1z"/></symbol><symbol id="px-person" viewBox="0 0 16 16"><path fill="currentColor" d="M5 1h6v6H5zm-2 8h10v6h-3v-4H6v4H3z"/></symbol><symbol id="px-node" viewBox="0 0 16 16"><path fill="currentColor" d="M2 2h12v12H2zm2 2v8h8V4z"/></symbol><symbol id="px-right" viewBox="0 0 16 16"><path fill="currentColor" d="M6 3h2v1h-2zM7 4h2v1h-2zM8 5h2v1h-2zM9 6h2v1h-2zM8 7h2v1h-2zM7 8h2v1h-2zM6 9h2v1h-2z"/></symbol><symbol id="px-left" viewBox="0 0 16 16"><path fill="currentColor" d="M9 3h2v1h-2zM8 4h2v1h-2zM7 5h2v1h-2zM6 6h2v1h-2zM7 7h2v1h-2zM8 8h2v1h-2zM9 9h2v1h-2z"/></symbol><symbol id="px-folder" viewBox="0 0 16 16"><path fill="currentColor" d="M1 2h6v1h-6zM1 3h1v1h-1zM6 3h1v1h-1zM1 4h1v1h-1zM7 4h8v1h-8zM1 5h1v1h-1zM14 5h1v1h-1zM1 6h14v1h-14zM1 7h1v1h-1zM14 7h1v1h-1zM1 8h1v1h-1zM14 8h1v1h-1zM1 9h1v1h-1zM14 9h1v1h-1zM1 10h1v1h-1zM14 10h1v1h-1zM1 11h1v1h-1zM14 11h1v1h-1zM1 12h14v1h-14z"/></symbol><symbol id="px-branch" viewBox="0 0 16 16"><path fill="currentColor" d="M1 1h3v1h-3zM11 1h3v1h-3zM1 2h1v1h-1zM3 2h1v1h-1zM11 2h1v1h-1zM13 2h1v1h-1zM1 3h3v1h-3zM11 3h3v1h-3zM2 4h1v1h-1zM12 4h1v1h-1zM2 5h1v1h-1zM12 5h1v1h-1zM2 6h1v1h-1zM11 6h1v1h-1zM2 7h1v1h-1zM10 7h1v1h-1zM2 8h1v1h-1zM8 8h2v1h-2zM2 9h1v1h-1zM6 9h2v1h-2zM2 10h1v1h-1zM5 10h1v1h-1zM2 11h1v1h-1zM4 11h1v1h-1zM1 12h3v1h-3zM1 13h1v1h-1zM3 13h1v1h-1zM1 14h3v1h-3z"/></symbol></svg>
+<a class="ex-skip" href="#contenido">Saltar al contenido</a>
+
+<header class="ex-bar">
+<a class="ex-brand" href="#inicio"><svg class="ic" aria-hidden="true"><use href="#px-branch"/></svg><span>¿Qué es un worktree?</span></a>
+<div class="ex-depth"><span class="ex-depth-label" id="nivel-t">Nivel de detalle</span>
+<div class="ex-seg" role="radiogroup" aria-labelledby="nivel-t">
+<button type="button" data-nivel-set="1">Resumen <kbd>1</kbd></button>
+<button type="button" data-nivel-set="2">Cómo funciona <kbd>2</kbd></button>
+<button type="button" data-nivel-set="3">Técnico <kbd>3</kbd></button>
+</div></div>
+<button type="button" class="ex-btn" data-ex-open="buscar"><svg class="ic" aria-hidden="true"><use href="#px-search"/></svg><span class="ex-lbl">Ir a</span><kbd>/</kbd></button>
+<button type="button" class="ex-btn" data-ex-open="terminos">Términos</button>
+<button type="button" class="ex-btn" data-ex-open="comentarios"><svg class="ic" aria-hidden="true"><use href="#px-note"/></svg><span class="ex-count" data-ex-count>0</span><span class="ex-lbl">comentarios</span></button>
+<button type="button" class="ex-btn primary" data-ex-send>Enviar</button>
+</header>
+
+<div class="ex-shell">
+<nav class="ex-index" aria-label="Preguntas de esta página">
+<p class="ex-index-h"><span>Preguntas</span><span data-ex-pos></span></p>
+<ol></ol>
+<div class="ex-index-foot">
+<div><i class="ex-mouse l"><i></i><i></i></i>Clic en <svg class="ic" style="color:var(--accent)" aria-hidden="true"><use href="#px-plus"/></svg>: ver más</div>
+<div><i class="ex-mouse r"><i></i><i></i></i>Clic derecho en cualquier cosa: comentarla</div>
+<div><kbd>J</kbd><kbd>K</kbd> preguntas <kbd>/</kbd> ir a <button type="button" class="ex-btn quiet" data-ex-open="atajos">Atajos <kbd>?</kbd></button></div>
+</div>
+</nav>
+
+<main id="contenido" class="ex-main">
+<header class="ex-head" id="inicio">
+<h1>¿Qué es un worktree y por qué cada agente trabaja en uno?</h1>
+<p class="lede">Un worktree es una carpeta de trabajo más del mismo repositorio, con su propia rama. Así dos agentes escriben al mismo tiempo sin pisarse y sin copiar el proyecto.</p>
+<p class="ex-meta"><span><svg class="ic" aria-hidden="true"><use href="#px-flag"/></svg>Caso real: una misión de Delfos con dos tareas en paralelo</span><span><svg class="ic" aria-hidden="true"><use href="#px-layers"/></svg>5 preguntas, 3 niveles de detalle</span></p>
+</header>
+
+<section class="ex-key" aria-labelledby="clave-t" style="--keys:4">
+<h2 id="clave-t"><svg class="ic" aria-hidden="true"><use href="#px-flag"/></svg>Lo importante</h2>
+<ol>
+<li>Un worktree comparte el historial del repositorio, pero tiene sus propios archivos y su propia rama. <a class="ex-see" href="#k-comparte">Ver dónde</a></li>
+<li>Cada agente escribe en su propio worktree; por eso dos tareas corren a la vez sin pisarse. <a class="ex-see" href="#k-paralelo">Ver dónde</a></li>
+<li>Lo que no está en git no se comparte: cada carpeta instala sus propias dependencias. <a class="ex-see" href="#k-dependencias">Ver dónde</a></li>
+<li>No es una barrera de seguridad: separa archivos, no procesos ni permisos. <a class="ex-see" href="#k-seguridad">Ver dónde</a></li>
+</ol>
+</section>
+
+<section class="ex-q" id="que-es" data-resumen="Una carpeta más, el mismo historial" aria-labelledby="que-es-t">
+<h2 id="que-es-t">¿Qué es un worktree?</h2>
+<p class="ex-a">Es una carpeta de trabajo más, conectada al mismo repositorio. Cada carpeta tiene su propia rama y sus propios archivos, pero todas leen y escriben <span class="ex-mark" id="k-comparte">un solo historial<sup>1</sup></span>.</p>
+<figure class="pilot ex-fig" aria-label="Un repositorio con una base compartida y tres carpetas de trabajo">
+<div class="nest nest-machine"><p class="nest-title">Repositorio del proyecto</p>
+<div class="nest-grid" style="grid-template-columns:minmax(0,1fr) minmax(0,2.4fr)">
+<div class="nest"><p class="nest-title">Base compartida</p>
+<button type="button" class="pilot-node" id="n-base" data-info="i-base"><svg class="px" aria-hidden="true"><use href="#px-layers"/></svg><span><strong>Historial y ramas</strong><span class="sub">Un solo registro para todas las carpetas</span></span><svg class="plus" aria-hidden="true"><use href="#px-plus"/></svg></button>
+</div>
+<div class="nest"><p class="nest-title">Carpetas de trabajo, una rama cada una</p>
+<div class="nest-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+<button type="button" class="pilot-node" id="n-main" data-info="i-main"><svg class="px" aria-hidden="true"><use href="#px-folder"/></svg><span><strong>Carpeta principal</strong><span class="sub">Rama main; desde aquí corre Delfos</span></span><svg class="plus" aria-hidden="true"><use href="#px-plus"/></svg></button>
+<button type="button" class="pilot-node" id="n-t1" data-info="i-t1"><svg class="px" aria-hidden="true"><use href="#px-folder"/></svg><span><strong>Carpeta de la tarea 1</strong><span class="sub">Rama propia; aquí se escribe el código</span></span><svg class="plus" aria-hidden="true"><use href="#px-plus"/></svg></button>
+<button type="button" class="pilot-node" id="n-t2" data-info="i-t2"><svg class="px" aria-hidden="true"><use href="#px-folder"/></svg><span><strong>Carpeta de la tarea 2</strong><span class="sub">Rama propia; aquí se escribe la documentación</span></span><svg class="plus" aria-hidden="true"><use href="#px-plus"/></svg></button>
+</div></div>
+</div></div>
+<figcaption><b>Tres carpetas, un historial.</b> Un commit hecho en cualquiera de ellas queda en la base al instante, sin copiar ni sincronizar.</figcaption>
+</figure>
+<p data-nivel="2"><span class="ex-lv" data-l="2"><i></i>Cómo funciona</span>Git guarda todo lo importante (commits, versiones de archivos y ramas) en la carpeta oculta <code>.git</code> de la carpeta principal. Un worktree nuevo no copia esa base: crea una carpeta con los archivos de una rama y un enlace a la base. Por eso crearlo es barato aunque el historial sea grande.</p>
+<p data-nivel="3"><span class="ex-lv" data-l="3"><i></i>Técnico</span>Se crea con <code>git worktree add ../tarea-1 -b mision/tarea-1</code>. La carpeta nueva no tiene un directorio <code>.git</code> sino un archivo <code>.git</code> de una línea que apunta a <code>.git/worktrees/tarea-1</code> en la base. Ahí vive lo propio de esa carpeta: su <code>HEAD</code> y su índice. Se listan con <code>git worktree list</code> y se quitan con <code>git worktree remove</code>.</p>
+</section>
+
+<section class="ex-q" id="diferencia" data-resumen="En medio: carpeta propia, base compartida" aria-labelledby="diferencia-t">
+<h2 id="diferencia-t">¿En qué se diferencia de cambiar de rama o de clonar?</h2>
+<p class="ex-a">Cambiar de rama reutiliza una sola carpeta; clonar crea otra base con todo el historial. El worktree queda en medio: da una carpeta propia y comparte la base.</p>
+<div class="ex-fig">
+<table class="ex-compare">
+<caption class="ex-sr">Tres formas de trabajar en otra rama</caption>
+<thead><tr><th scope="col"><span class="ex-sr">Criterio</span></th><th scope="col">Cambiar de rama<small>git switch</small></th><th scope="col" class="is-subject">Worktree<small>git worktree add</small></th><th scope="col">Clonar otra vez<small>git clone</small></th></tr></thead>
+<tbody>
+<tr><th scope="row">Dos ramas abiertas a la vez</th><td><span class="ex-no">No</span><small>Una carpeta, una rama</small></td><td class="is-subject"><span class="ex-yes">Sí</span><small>Una carpeta por rama</small></td><td><span class="ex-yes">Sí</span></td></tr>
+<tr><th scope="row">Los commits se ven sin sincronizar</th><td><span class="ex-yes">Sí</span><small>Es el mismo repositorio</small></td><td class="is-subject"><span class="ex-yes">Sí</span><small>Comparten la base</small></td><td><span class="ex-no">No</span><small>Hay que traerlos con fetch o push</small></td></tr>
+<tr><th scope="row">Lo que se crea al empezar</th><td>Nada nuevo<small>Reescribe los archivos de la carpeta</small></td><td class="is-subject"><span class="ex-part">Solo los archivos de la rama</span></td><td>Una base nueva con todo el historial</td></tr>
+<tr><th scope="row">Cambios sin guardar de otra tarea</th><td><span class="ex-no">Estorban</span><small>Hay que guardarlos o apartarlos antes</small></td><td class="is-subject"><span class="ex-yes">No estorban</span><small>Cada carpeta tiene los suyos</small></td><td><span class="ex-yes">No estorban</span></td></tr>
+</tbody>
+</table>
+<p class="ex-cap"><b>Por eso Delfos usa worktrees:</b> cada agente tiene su carpeta y nadie paga una copia del historial por tarea.</p>
+</div>
+<p data-nivel="2"><span class="ex-lv" data-l="2"><i></i>Cómo funciona</span>Cambiar de rama sirve cuando trabajas solo y en una cosa a la vez. Clonar sirve cuando necesitas una copia independiente, por ejemplo en otra máquina. El worktree sirve cuando varias personas o agentes trabajan a la vez en la misma máquina.</p>
+<figure class="ex-spectrum" data-nivel="2" aria-label="Qué tanto separa cada opción">
+<div class="ex-spectrum-axis"><span>Menos separación, más barato</span><span>Más separación, más costo</span></div>
+<div class="ex-spectrum-track"></div>
+<ol style="--stops:4">
+<li><b>Cambiar de rama</b>Misma carpeta y mismo historial</li>
+<li class="is-subject"><b>Worktree</b>Carpeta propia, mismo historial</li>
+<li><b>Clonar</b>Carpeta e historial propios</li>
+<li><b>Contenedor o máquina</b>También procesos, red y permisos propios</li>
+</ol>
+</figure>
+</section>
+
+<section class="ex-q" id="delfos" data-resumen="Un worktree por tarea, integración en serie" aria-labelledby="delfos-t">
+<h2 id="delfos-t">¿Cómo lo usa Delfos para que dos agentes no se pisen?</h2>
+<p class="ex-a">Delfos crea un worktree por tarea. <span class="ex-mark" id="k-paralelo">Cada agente escribe en el suyo<sup>2</sup></span>, y al final Delfos integra las tareas una por una, con un commit por tarea.</p>
+<figure class="pilot ex-fig" aria-label="Del plan a la integración, con un worktree por tarea">
+<div class="atlas-graph compact" id="flujo-delfos" style="--columns:4" data-buses='[["f-crea",["f-t1","f-t2"],""]]' data-edges='[["f-plan","f-crea","aprobado"],["f-t1","f-comp",""],["f-t2","f-comp",""],["f-comp","f-int","pasa","down"]]'>
+<svg class="pilot-wires" aria-hidden="true"></svg>
+<button type="button" class="pilot-node" id="f-plan" data-info="i-plan" style="grid-column:1;grid-row:1"><svg class="px" aria-hidden="true"><use href="#px-plan"/></svg><span><strong>Plan aprobado</strong><span class="sub">2 tareas independientes</span></span><svg class="plus" aria-hidden="true"><use href="#px-plus"/></svg></button>
+<button type="button" class="pilot-node" id="f-crea" data-info="i-crea" style="grid-column:2;grid-row:1"><svg class="px" aria-hidden="true"><use href="#px-branch"/></svg><span><strong>Crea los worktrees</strong><span class="sub">Una carpeta y una rama por tarea</span></span><svg class="plus" aria-hidden="true"><use href="#px-plus"/></svg></button>
+<button type="button" class="pilot-node" id="f-t1" data-info="i-t1" style="grid-column:3;grid-row:1"><svg class="px" aria-hidden="true"><use href="#px-write"/></svg><span><strong>Tarea 1: código</strong><span class="sub">4 min 48 s en su carpeta</span></span><svg class="plus" aria-hidden="true"><use href="#px-plus"/></svg></button>
+<button type="button" class="pilot-node" id="f-t2" data-info="i-t2" style="grid-column:3;grid-row:2"><svg class="px" aria-hidden="true"><use href="#px-write"/></svg><span><strong>Tarea 2: documentación</strong><span class="sub">3 min, al mismo tiempo</span></span><svg class="plus" aria-hidden="true"><use href="#px-plus"/></svg></button>
+<button type="button" class="pilot-node" id="f-comp" style="grid-column:4;grid-row:1"><svg class="px" aria-hidden="true"><use href="#px-shield"/></svg><span><strong>Comprobación</strong><span class="sub">Las pruebas corren en cada carpeta</span></span><svg class="plus" aria-hidden="true"><use href="#px-plus"/></svg></button>
+<button type="button" class="pilot-node focal" id="f-int" data-info="i-int" style="grid-column:4;grid-row:2"><svg class="px" aria-hidden="true"><use href="#px-accept"/></svg><span><strong>Integración en serie</strong><span class="sub">Un commit por tarea, una tras otra</span></span><svg class="plus" aria-hidden="true"><use href="#px-plus"/></svg></button>
+</div>
+<figcaption><b>Las dos tareas corrieron al mismo tiempo:</b> 4 min 48 s y 3 min, cada una en su carpeta, sin ver los cambios a medio hacer de la otra.</figcaption>
+</figure>
+<p data-nivel="2"><span class="ex-lv" data-l="2"><i></i>Cómo funciona</span>Integrar en serie hace que, si dos tareas tocaron el mismo archivo, el choque aparezca en un solo momento: al integrar la segunda. Mientras tanto, nadie escribe en la carpeta principal, porque desde ahí corre Delfos.</p>
+<p data-nivel="2"><span class="ex-lv" data-l="2"><i></i>Cómo funciona</span><span class="ex-mark" id="k-dependencias">Lo que no está en git no viaja entre carpetas<sup>3</sup></span>. Las dependencias (<code>node_modules</code>) no están en git, así que cada worktree las instala con <code>npm ci</code> antes de probar.</p>
+<p data-nivel="3"><span class="ex-lv" data-l="3"><i></i>Técnico</span>La verificación de Delfos exige un <code>node_modules</code> real en cada worktree y rechaza un enlace simbólico a las dependencias de otra carpeta. Los agentes no crean worktrees ni hacen commits a mano: el motor crea las carpetas, integra y hace el commit de cada tarea aceptada.</p>
+</section>
+
+<section class="ex-q" id="no-es" data-resumen="Separa archivos, no permisos" aria-labelledby="no-es-t">
+<h2 id="no-es-t">¿Qué no es un worktree?</h2>
+<p class="ex-a">No es una copia de seguridad ni una barrera de seguridad. <span class="ex-mark" id="k-seguridad">Separa archivos, no procesos ni permisos<sup>4</sup></span>: un programa que corre en una carpeta puede leer las otras.</p>
+<div class="ex-isnot ex-fig">
+<div><h3><svg class="ic" aria-hidden="true"><use href="#px-check"/></svg>Es</h3><ul>
+<li><b>Una carpeta de trabajo más</b>Del mismo repositorio, con su propia rama.</li>
+<li><b>Una forma barata de abrir varias ramas</b>Solo escribe los archivos de esa rama.</li>
+<li><b>Lo que deja escribir a varios agentes a la vez</b>Cada uno en su carpeta, sin estorbarse.</li>
+</ul></div>
+<div><h3><svg class="ic" aria-hidden="true"><use href="#px-close"/></svg>No es</h3><ul>
+<li><b>Una copia de seguridad</b>Si se pierde la base, se pierden todas las carpetas.</li>
+<li><b>Un sandbox</b>No limita qué lee, ejecuta o envía un programa.</li>
+<li><b>Una forma de compartir dependencias</b>Cada carpeta instala las suyas.</li>
+</ul></div>
+</div>
+<p data-nivel="2"><span class="ex-lv" data-l="2"><i></i>Cómo funciona</span>En Delfos, el aislamiento de procesos lo pone otra capa: cada trabajador corre con las protecciones de su propio harness, y las pruebas corren aisladas y sin red.</p>
+<p data-nivel="3"><span class="ex-lv" data-l="3"><i></i>Técnico</span>Git no deja abrir la misma rama en dos worktrees a la vez: avisa que la rama ya está en uso en otra carpeta. Si alguien borra una carpeta a mano, la base conserva su registro hasta que corre <code>git worktree prune</code>.</p>
+</section>
+
+<section class="ex-q" id="comprueba" data-resumen="Tres preguntas rápidas" aria-labelledby="comprueba-t">
+<h2 id="comprueba-t">¿Lo entendí?</h2>
+<p class="ex-a">Tres preguntas rápidas. Tus respuestas viajan con tus comentarios, así sé qué explicar mejor.</p>
+<div class="ex-check">
+<fieldset id="p-commit"><legend>El agente 1 hace un commit en su worktree. ¿Qué ve el agente 2 en el suyo?</legend>
+<label><input type="radio" name="p-commit" value="nada">Nada, hasta que alguien sincronice las carpetas</label>
+<label><input type="radio" name="p-commit" value="historial" data-ok>El commit ya está en el historial, pero sus archivos no cambian</label>
+<label><input type="radio" name="p-commit" value="archivos">Sus archivos se actualizan solos</label>
+<div class="ex-why"><span class="ex-verdict"></span>El historial es uno solo, así que el commit existe para los dos. Cada carpeta conserva sus archivos y su rama: nada cambia en la del agente 2 hasta que él lo traiga.</div>
+</fieldset>
+<fieldset id="p-deps"><legend>¿Por qué cada worktree instala sus propias dependencias?</legend>
+<label><input type="radio" name="p-deps" value="git-falla">Porque Git copia mal las dependencias</label>
+<label><input type="radio" name="p-deps" value="no-en-git" data-ok>Porque las dependencias no están en git, así que no se comparten</label>
+<label><input type="radio" name="p-deps" value="versiones">Para usar versiones distintas en cada carpeta</label>
+<div class="ex-why"><span class="ex-verdict"></span>Un worktree solo trae lo que está en git. Las dependencias se instalan a partir del archivo de bloqueo, que sí está en git, así que todas las carpetas instalan las mismas versiones.</div>
+</fieldset>
+<fieldset id="p-seguridad"><legend>¿Un worktree impide que un programa lea otra carpeta del mismo repositorio?</legend>
+<label><input type="radio" name="p-seguridad" value="si">Sí, cada carpeta está aislada</label>
+<label><input type="radio" name="p-seguridad" value="no" data-ok>No, eso lo limita un sandbox, no el worktree</label>
+<div class="ex-why"><span class="ex-verdict"></span>El worktree separa archivos para que no se estorben, pero no es una frontera de permisos. Lo que un programa puede leer o ejecutar lo decide el sandbox en el que corre.</div>
+</fieldset>
+</div>
+</section>
+
+<section class="ex-end" aria-labelledby="fin-t">
+<h2 id="fin-t">¿Te sirvió?</h2>
+<fieldset><legend>¿Cómo estuvo el nivel?</legend>
+<div class="ex-chips">
+<label class="ex-chip"><input type="radio" name="ex-nivel-lectura" value="justo">Justo</label>
+<label class="ex-chip"><input type="radio" name="ex-nivel-lectura" value="mas-tecnico">Más técnico</label>
+<label class="ex-chip"><input type="radio" name="ex-nivel-lectura" value="mas-simple">Más simple</label>
+</div></fieldset>
+<div><label class="ex-l" for="ex-cambiarias">¿Qué cambiarías? (opcional)</label><textarea id="ex-cambiarias" placeholder="Lo que sobra, lo que falta o lo que no quedó claro"></textarea></div>
+<div class="ex-end-send"><p>Tienes <b data-ex-count>0</b> comentarios. Se envían al chat con el nombre de lo que comentaste y la pregunta donde está.</p><button type="button" class="ex-btn" data-ex-open="comentarios">Revisar</button><button type="button" class="ex-btn primary" data-ex-send><svg class="ic" aria-hidden="true"><use href="#px-send"/></svg>Enviar</button></div>
+</section>
+</main>
+</div>
+
+<template id="i-base" data-title="Base compartida (.git)" data-more="que-es">
+<p class="ex-role">La memoria del repositorio: todo lo que se guardó alguna vez.</p>
+<p class="ex-in">Por dentro</p>
+<ul><li><b>Objetos</b>Cada commit y cada versión guardada de cada archivo.</li><li><b>Ramas y etiquetas</b>Nombres que apuntan a un commit.</li><li><b>worktrees/</b>Una subcarpeta por worktree con su HEAD y su índice.</li></ul>
+<p class="ex-limit"><b>Límite.</b> Vive dentro de la carpeta principal: si esa carpeta se borra, las demás se quedan sin historial.</p>
+</template>
+<template id="i-main" data-title="Carpeta principal" data-more="delfos">
+<p class="ex-role">La carpeta donde se clonó el repositorio; guarda la base dentro.</p>
+<p class="ex-in">Por dentro</p>
+<ul><li><b>.git</b>La base compartida completa.</li><li><b>Rama main</b>La versión ya integrada.</li><li><b>Archivos de trabajo</b>Lo que ves y editas.</li></ul>
+<p class="ex-limit"><b>Límite.</b> En Delfos nadie escribe aquí: desde esta carpeta corre el servicio.</p>
+</template>
+<template id="i-t1" data-title="Carpeta de la tarea 1" data-more="delfos">
+<p class="ex-role">Donde el agente de código escribió su parte, en 4 min 48 s.</p>
+<p class="ex-in">Por dentro</p>
+<ul><li><b>Archivo .git</b>Una línea que apunta a la base.</li><li><b>Rama propia</b>La tarea no toca main hasta integrarse.</li><li><b>Índice propio</b>Lo que la tarea prepara para su commit.</li><li><b>Dependencias propias</b>Se instalan en esta carpeta.</li></ul>
+<p class="ex-limit"><b>Límite.</b> Una rama solo puede estar abierta en una carpeta a la vez.</p>
+</template>
+<template id="i-t2" data-title="Carpeta de la tarea 2" data-more="delfos">
+<p class="ex-role">Donde el agente de documentación escribió su parte, en 3 min, al mismo tiempo que la tarea 1.</p>
+<p class="ex-in">Por dentro</p>
+<ul><li><b>Rama propia</b>Sus cambios no se mezclan con los del código.</li><li><b>Archivos de trabajo</b>Solo los de su rama.</li></ul>
+<p class="ex-limit"><b>Límite.</b> Si toca un archivo que también tocó la tarea 1, el choque aparece al integrar.</p>
+</template>
+<template id="i-plan" data-title="Plan aprobado" data-more="delfos">
+<p class="ex-role">El plan congelado que aprobaste: qué tareas hay y cómo se comprueba cada una.</p>
+<p class="ex-in">Por dentro</p>
+<ul><li><b>2 tareas</b>Independientes, así que pueden correr a la vez.</li><li><b>14 comprobaciones</b>Las condiciones de aceptación del plan.</li></ul>
+</template>
+<template id="i-crea" data-title="Crea los worktrees" data-more="que-es">
+<p class="ex-role">El motor de Delfos abre una carpeta y una rama por tarea, a partir de main.</p>
+<p class="ex-in">Por dentro</p>
+<ul><li><b>Una rama por tarea</b>Sale de la última versión integrada.</li><li><b>Una carpeta por rama</b>El agente solo escribe ahí.</li><li><b>Dependencias</b>Cada carpeta corre <code>npm ci</code>.</li></ul>
+</template>
+<template id="i-int" data-title="Integración en serie" data-more="delfos">
+<p class="ex-role">Junta las tareas aceptadas a la rama principal, una por una.</p>
+<p class="ex-in">Por dentro</p>
+<ul><li><b>Una tarea a la vez</b>El orden hace que los choques aparezcan en un solo lugar.</li><li><b>Un commit por tarea</b>El historial dice qué entregó cada una.</li></ul>
+<p class="ex-limit"><b>Límite.</b> Integrar no publica: subir los cambios sigue necesitando tu sí.</p>
+</template>
+<template id="ex-terminos">
+<dl>
+<div><dt>Repositorio</dt><dd>El proyecto bajo Git: sus archivos y todo su historial.</dd></div>
+<div><dt>Worktree</dt><dd>Una carpeta de trabajo más del mismo repositorio, con su propia rama.</dd></div>
+<div><dt>Rama</dt><dd>Una línea de trabajo con nombre; apunta a su último commit.</dd></div>
+<div><dt>Commit</dt><dd>Un cambio guardado en el historial, con autor, fecha y mensaje.</dd></div>
+<div><dt>Índice</dt><dd>Lo que está preparado para el siguiente commit.</dd></div>
+<div><dt>HEAD</dt><dd>La rama o commit en el que está parada una carpeta.</dd></div>
+<div><dt>Integrar en serie</dt><dd>Juntar las tareas a la rama principal una por una.</dd></div>
+<div><dt>Dependencias</dt><dd>Las librerías que el proyecto descarga para funcionar; en Node viven en node_modules.</dd></div>
+<div><dt>Sandbox</dt><dd>Un entorno que limita qué puede leer, ejecutar o enviar un programa.</dd></div>
+</dl>
+</template>
+
+<script src="assets/figuras.js"></script>
+<script src="assets/complementos.js"></script>
+</body>
+</html>
