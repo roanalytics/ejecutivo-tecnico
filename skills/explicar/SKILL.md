@@ -4,7 +4,7 @@ description: "Trigger: explícamelo, explícame, no entendí, en qué vamos, có
 license: MIT
 metadata:
   author: "ejecutivo-tecnico"
-  version: "1.2"
+  version: "1.3"
 ---
 
 ## Activation Contract
@@ -18,7 +18,8 @@ Use when explaining a project, system or concept to the user, when they ask how 
 - Never invent time or token numbers: measure them with `scripts/tiempo.py`.
 - Depth, not decoration ([references/estandar.md](references/estandar.md)): one real case with measured numbers, one figure type per question, and its comprehension check before sending.
 - Cheap options before polish: show options or sketches before building. At most one independent review, at the end, on the option they chose.
-- Visual pages use the Neutro moderno system only ([references/pagina.md](references/pagina.md)) and the diagram rules in [references/diagramas.md](references/diagramas.md): Geist only, no monospace, diagram text at least 13px, no decorative numerals, accent means clickable.
+- Visual pages use the Neutro moderno system only ([references/pagina.md](references/pagina.md)) and the diagram rules in [references/diagramas.md](references/diagramas.md): Geist only, no monospace, diagram text at least 13px, no decorative numerals, accent only on what opens more or acts. Variety comes from the template per kind of explanation, the figure per question and depth levels, never from a new palette.
+- App pages keep the user's click model (2026-12-04): left click on a piece with the + glyph opens its detail; right click on anything opens a comment that names what was clicked. When relaying comments in chat, name each by its element and question.
 
 ## Decision Gates
 
@@ -29,7 +30,10 @@ Use when explaining a project, system or concept to the user, when they ask how 
 | "más técnico" | Go one step up. |
 | "en qué vamos", "cómo vamos", long work | Progress report: [references/reporte.md](references/reporte.md). |
 | Flows, architecture, many moving parts | Ask one question: visual document or quick chat answer. |
-| How a system is built or a flow runs, in depth | Story page `assets/plantilla-recorrido.html`, spine in `references/estandar.md`. |
+| A complex concept, as a page | App page `assets/plantilla-concepto.html`. |
+| A flow, process or steps, as a page | App page `assets/plantilla-flujo.html`. |
+| A plan, as a page | App page `assets/plantilla-plan.html`. |
+| One real case followed end to end | Story page `assets/plantilla-recorrido.html`, spine in `references/estandar.md`. |
 | Document or analyse a system the user owns | Durable docs in that repository, not a temporary page. |
 | Metrics, rankings or comparisons to show | Data report page: [references/datos.md](references/datos.md). |
 | A choice only the user can make | Recommendation, comparison table, then options (AskUserQuestion, or options in the page). |
@@ -37,8 +41,8 @@ Use when explaining a project, system or concept to the user, when they ask how 
 ## Execution Steps (visual page)
 
 1. Ask: "¿Te armo un documento visual o te respondo rápido en el chat?" Stop and wait.
-2. Answers and decisions are temporary pages (2026-11-24): never in the vault or a repository; requested documentation goes to its repository. In a new `mktemp -d` directory, copy as `index.html` `assets/plantilla-recorrido.html` (in-depth system or flow), `assets/plantilla.html` (decisions and feedback) or `assets/plantilla-datos.html` (data), plus `assets/fonts/` and, for the story page, `assets/figuras.css` and `assets/figuras.js`. The page already inlines its icons; take new ones from `assets/iconos.svg` or `scripts/pixel.py`.
-3. Replace all the content. Measure the real case first, then follow the spine and the question-to-figure table in `references/estandar.md`; at most 9 nodes, every node clickable into the drawer. For a data report, compute every number with a script first, then run `python3 -I scripts/thumbs.py <dir>` if it shows YouTube videos.
+2. Answers and decisions are temporary pages (2026-11-24): never in the vault or a repository; requested documentation goes to its repository. In a new `mktemp -d` directory, copy the template the gate picked as `index.html` (concept, flow or plan app page; story page; `plantilla-datos.html` for data), plus `assets/fonts/`, `assets/figuras.css` and `assets/figuras.js`, and for app pages `assets/complementos.css` and `assets/complementos.js`. The page already inlines its icons; take new ones from `assets/iconos.svg` or `scripts/pixel.py`.
+3. Replace all the content. Measure the real case first. On an app page, write each section as the reader's question with a one- or two-sentence answer at Resumen, then the mechanism (`data-nivel="2"`) and the technical detail (`data-nivel="3"`); mark 3–5 key passages and list them in «Lo importante»; give every piece with internals a detail template. Choose figures with the question-to-figure table in `references/estandar.md`; at most 9 nodes. For a data report, compute every number with a script first, then run `python3 -I scripts/thumbs.py <dir>` if it shows YouTube videos.
 4. Run `python3 -I scripts/serve.py <dir> 8765 7200` in the background and open `http://127.0.0.1:8765/`. If the port is taken (exit 1), another session may be serving its page there: pick a free port.
 5. Take one desktop screenshot and one at 390px, run the comprehension check in `references/estandar.md` once, fix what they show, and send the link. Do not start a review loop.
 6. When the server exits, read the JSON it printed and act on the decisions.
@@ -50,9 +54,10 @@ Required decisions first, then the answer, report or page link. Replies in es-MX
 ## References
 
 - [references/reporte.md](references/reporte.md): progress report format and time accounting.
-- [references/pagina.md](references/pagina.md): page system, components and the Send contract.
+- [references/pagina.md](references/pagina.md): page system, templates, the app page contract, the click model and the Send contract.
 - [references/estandar.md](references/estandar.md): anti-patterns, the story spine, question to figure, comprehension check.
 - [references/diagramas.md](references/diagramas.md): diagram rules and type guide.
-- [assets/plantilla-recorrido.html](assets/plantilla-recorrido.html) with [assets/figuras.css](assets/figuras.css) and [assets/figuras.js](assets/figuras.js): the story page and its declarative figure kit.
+- [assets/plantilla-concepto.html](assets/plantilla-concepto.html), [assets/plantilla-flujo.html](assets/plantilla-flujo.html), [assets/plantilla-plan.html](assets/plantilla-plan.html) with [assets/complementos.css](assets/complementos.css) and [assets/complementos.js](assets/complementos.js): app pages with depth levels, detail and comment tooltips, quick navigation and the new figure types.
+- [assets/plantilla-recorrido.html](assets/plantilla-recorrido.html) with [assets/figuras.css](assets/figuras.css) and [assets/figuras.js](assets/figuras.js): the story page and its declarative figure kit (a copy of the Delfos atlas kit; re-copy it when the atlas changes).
 - [references/datos.md](references/datos.md): data report components, chart rules and thumbnails.
 - [assets/diagramas/](assets/diagramas/): reference compositions adapted from diagram-design (MIT, [references/LICENSE-diagram-design.txt](references/LICENSE-diagram-design.txt)).

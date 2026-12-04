@@ -37,4 +37,21 @@ These rules adapt cathrynlavery/diagram-design (MIT, see LICENSE-diagram-design.
 | Minute timeline (Gantt) | When each thing ran, measured: overlap, failures, waits | A mission, minute by minute |
 | Artifact chain | Who produces what and what the next step consumes | Plan → commits → receipts → mission card |
 
-The last four types, and declarative versions of the first eight, live in the figure kit (`assets/figuras.css`, `assets/figuras.js`) and are all used in `assets/plantilla-recorrido.html`. `assets/diagramas/*.html` are the older reference compositions for the first 8 types, re-skinned to Neutro. They still carry diagram-design's original labels, mono sublabels and numerals. Reuse only their layout, and apply the rules above when you rebuild them.
+### Types added for app pages (2026-12-04)
+
+These live in `assets/complementos.css` (and `complementos.js` for scroll-linked steps); their markup is in the app templates.
+
+| Type | Use it when | Do not use it when | Example |
+|---|---|---|---|
+| Comparison matrix (`.ex-compare`) | The reader asks how the subject differs from 2–3 alternatives on the same criteria | There is only one alternative: write one sentence | Change branch, worktree, clone |
+| Spectrum (`.ex-spectrum`) | The options sit on one axis of more or less of something, and the subject's place on it is the point | The options differ on several axes at once: use the matrix | Separation from branch switch to a separate machine |
+| Is / is not (`.ex-isnot`) | Common misreadings need correcting next to what the thing is | The page has no likely misreading | A worktree is not a backup or a sandbox |
+| Scroll-linked steps (`.ex-scrolly`) | A process has 4–8 steps and each lights part of one figure | Steps are independent: use a list or lanes | Checking, review, repair, delivery |
+| Roadmap (`.ex-roadmap`) | A plan's work spreads over phases and kinds of work, with done, current and later | There is one lane: use a timeline | This plan, phase by phase |
+| Dependency graph (`.atlas-graph` with the critical path in ink) | The order is forced by what each task needs | Tasks are independent | Components before templates before docs |
+| Risk matrix (`.ex-risk`) | 3–6 risks need ranking by likelihood and impact | One risk: state it in the text with its mitigation | Right click hard to discover |
+| Success criteria (`.ex-criteria`) | The reader must know when the work counts as done, and what is already met | The goal is a single measurable number | S1–S11 of a feature |
+| Decision cards (`.ex-decide`) | The reader must choose; recommendation first | Nothing is open | Batch or live comments |
+| Self-check (`.ex-check`) | A concept page ends; 2–3 questions show what did not land | Plans and reports | Three worktree questions |
+
+The last four figure-kit types, and declarative versions of the first eight, live in the figure kit (`assets/figuras.css`, `assets/figuras.js`) and are all used in `assets/plantilla-recorrido.html`. `assets/diagramas/*.html` are the older reference compositions for the first 8 types, re-skinned to Neutro. They still carry diagram-design's original labels, mono sublabels and numerals. Reuse only their layout, and apply the rules above when you rebuild them.

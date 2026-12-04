@@ -49,8 +49,19 @@ Short answers do not need the whole spine. Use the steps the question needs, but
 | What repeats? | Cycle | `.atlas-graph.atlas-cycle` |
 | How does it differ from X? | Comparison table or side-by-side layers | `table`, `.pilot-article` |
 | Who fans out to whom? | Architecture with a bus | `data-buses` |
+| Where does it sit among the alternatives? | Spectrum, or comparison matrix when several criteria matter | `.ex-spectrum`, `.ex-compare` |
+| What is it not? | Is / is not | `.ex-isnot` |
+| What happens at each step of this process? | Scroll-linked steps over one figure | `.ex-scrolly` |
+| What gets done when, and what is done already? | Roadmap | `.ex-roadmap` |
+| What could go wrong, and how bad? | Risk matrix | `.ex-risk` |
+| When does this count as done? | Success criteria | `.ex-criteria` |
+| Did the reader get it? | Self-check | `.ex-check` |
 
 The kit is `assets/figuras.css` and `assets/figuras.js`. They are declarative: nodes are buttons in a CSS grid, connectors are JSON attributes, and the walk and drawers are wired for you. Every composition above is used in `assets/plantilla-recorrido.html`.
+
+## Depth levels (app pages)
+
+Write every section at three depths: Resumen answers the question in one or two sentences plus its figure, Cómo funciona adds the mechanism, Técnico adds commands, paths, rules and limits. The reader chooses the depth for the whole page or for one section; key points jump to their passage at the depth it needs. A page that only makes sense at Técnico has its answer in the wrong place.
 
 ## Rules that keep it from repeating
 
