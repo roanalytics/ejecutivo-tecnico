@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-04T00:00:00Z",
+  "title": "Design System: ejecutivo-tecnico · explicar",
+  "extensions": {
+    "colorMeta": {
+      "accent": { "role": "primary", "displayName": "Burnt Signal Orange", "canonical": "#c2410c", "tonalRamp": ["#431407", "#7c2d12", "#9a3412", "#c2410c", "#ea580c", "#fb923c", "#fed7aa", "#fff7ed"] },
+      "accent-ink": { "role": "primary", "displayName": "Deep Rust", "canonical": "#9a3412", "tonalRamp": ["#431407", "#7c2d12", "#9a3412", "#c2410c", "#ea580c", "#fb923c", "#fed7aa", "#fff7ed"] },
+      "paper": { "role": "neutral", "displayName": "Paper White", "canonical": "#ffffff", "tonalRamp": ["#18181b", "#3f3f46", "#52525b", "#a1a1aa", "#d4d4d8", "#e4e4e7", "#f4f4f5", "#ffffff"] },
+      "paper-2": { "role": "neutral", "displayName": "Cool Zinc Wash", "canonical": "#f4f4f5", "tonalRamp": ["#18181b", "#3f3f46", "#52525b", "#a1a1aa", "#d4d4d8", "#e4e4e7", "#f4f4f5", "#ffffff"] },
+      "ink": { "role": "neutral", "displayName": "Near-Black Ink", "canonical": "#18181b", "tonalRamp": ["#09090b", "#18181b", "#27272a", "#3f3f46", "#52525b", "#71717a", "#a1a1aa", "#d4d4d8"] },
+      "ink-2": { "role": "neutral", "displayName": "Soft Ink", "canonical": "#3f3f46", "tonalRamp": ["#18181b", "#27272a", "#3f3f46", "#52525b", "#71717a", "#a1a1aa", "#d4d4d8", "#f4f4f5"] },
+      "muted": { "role": "neutral", "displayName": "Quiet Zinc", "canonical": "#52525b", "tonalRamp": ["#18181b", "#3f3f46", "#52525b", "#71717a", "#a1a1aa", "#d4d4d8", "#e4e4e7", "#f4f4f5"] },
+      "line": { "role": "neutral", "displayName": "Connector Zinc", "canonical": "#a1a1aa", "tonalRamp": ["#3f3f46", "#52525b", "#71717a", "#a1a1aa", "#d4d4d8", "#e4e4e7", "#f4f4f5", "#fafafa"] },
+      "rule": { "role": "neutral", "displayName": "Hairline", "canonical": "rgba(24, 24, 27, 0.10)", "tonalRamp": ["rgba(24,24,27,.40)", "rgba(24,24,27,.30)", "rgba(24,24,27,.22)", "rgba(24,24,27,.16)", "rgba(24,24,27,.12)", "rgba(24,24,27,.10)", "rgba(24,24,27,.06)", "rgba(24,24,27,.035)"] },
+      "mark": { "role": "neutral", "displayName": "Marker Tint", "canonical": "rgba(24, 24, 27, 0.11)", "tonalRamp": ["rgba(24,24,27,.30)", "rgba(24,24,27,.22)", "rgba(24,24,27,.16)", "rgba(24,24,27,.11)", "rgba(24,24,27,.08)", "rgba(24,24,27,.05)", "rgba(24,24,27,.035)", "rgba(24,24,27,.02)"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The page title." },
+      "headline": { "displayName": "Headline", "purpose": "Each question, one per section." },
+      "answer": { "displayName": "Answer", "purpose": "One- or two-sentence answer under each question." },
+      "lede": { "displayName": "Lede", "purpose": "The sentence under the page title." },
+      "title": { "displayName": "Title", "purpose": "Tooltip and node titles." },
+      "body": { "displayName": "Body", "purpose": "Paragraphs, max 72ch." },
+      "label": { "displayName": "Label", "purpose": "Buttons, chips, segmented control." },
+      "caption": { "displayName": "Caption", "purpose": "Figure captions, secondary text, index sub-lines." }
+    },
+    "shadows": [
+      { "name": "tooltip", "value": "0 18px 48px -12px rgba(24,24,27,.28), 0 2px 6px rgba(24,24,27,.06)", "purpose": "Comment and detail tooltips." },
+      { "name": "side-sheet", "value": "-24px 0 60px -20px rgba(24,24,27,.25)", "purpose": "Comments list sheet." },
+      { "name": "palette", "value": "0 30px 80px -20px rgba(24,24,27,.4)", "purpose": "Command palette." },
+      { "name": "toast", "value": "0 18px 40px -16px rgba(24,24,27,.5)", "purpose": "Toast." },
+      { "name": "segment-thumb", "value": "0 1px 2px rgba(24,24,27,.10), 0 0 0 1px rgba(24,24,27,.22)", "purpose": "Selected thumb of the depth control." },
+      { "name": "comment-halo", "value": "0 0 0 6px rgba(24,24,27,.05)", "purpose": "Ring around hovered or commented content; not a drop shadow." }
+    ],
+    "motion": [
+      { "name": "ease-out-expo", "value": "cubic-bezier(.16, 1, .3, 1)", "purpose": "Tooltip entry, sheet slide, reveal, toast." },
+      { "name": "tooltip-in", "value": "opacity .16s, transform .22s", "purpose": "Tooltips fade and settle from 6px below at scale .98." },
+      { "name": "state-fast", "value": ".15s", "purpose": "Hover and selected transitions on controls." },
+      { "name": "reduced-motion", "value": "animation and transition none", "purpose": "All motion removed under prefers-reduced-motion." }
+    ],
+    "breakpoints": [
+      { "name": "index-hides", "value": "1100px" },
+      { "name": "phone", "value": "760px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one acting control in a region (Enviar).",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Enviar</button>",
+      "css": ".ds-btn{font:500 14px/1 Geist,sans-serif;height:36px;padding:0 12px;border-radius:8px;border:1px solid rgba(24,24,27,.22);display:inline-flex;align-items:center;gap:8px;cursor:pointer;transition:background .15s,border-color .15s}.ds-btn-primary{background:#c2410c;border-color:#c2410c;color:#fff;font-weight:600}.ds-btn-primary:hover{background:#9a3412;border-color:#9a3412}.ds-btn:focus-visible{outline:2px solid #18181b;outline-offset:3px}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Neutral action in the top bar and tooltips.",
+      "html": "<button class=\"ds-btn ds-btn-secondary\">Comentarios</button>",
+      "css": ".ds-btn{font:500 14px/1 Geist,sans-serif;height:36px;padding:0 12px;border-radius:8px;border:1px solid rgba(24,24,27,.22);display:inline-flex;align-items:center;gap:8px;cursor:pointer;transition:background .15s,border-color .15s}.ds-btn-secondary{background:#fff;color:#18181b}.ds-btn-secondary:hover{background:#f4f4f5;border-color:rgba(24,24,27,.34)}.ds-btn:focus-visible{outline:2px solid #18181b;outline-offset:3px}"
+    },
+    {
+      "name": "Depth Control",
+      "kind": "nav",
+      "refersTo": "depth-segment",
+      "description": "Segmented radiogroup that sets how deep the answers go.",
+      "html": "<div class=\"ds-seg\" role=\"radiogroup\"><button role=\"radio\" aria-checked=\"false\">Resumen</button><button role=\"radio\" aria-checked=\"true\">Cómo funciona</button><button role=\"radio\" aria-checked=\"false\">Técnico</button></div>",
+      "css": ".ds-seg{display:flex;padding:3px;gap:2px;background:#f4f4f5;border-radius:10px;border:1px solid rgba(24,24,27,.10)}.ds-seg button{font:500 14px/1 Geist,sans-serif;color:#3f3f46;background:transparent;border:0;border-radius:7px;height:30px;padding:0 12px;cursor:pointer;transition:background .15s,color .15s,box-shadow .15s}.ds-seg button:hover{color:#18181b}.ds-seg button[aria-checked=true]{background:#fff;color:#18181b;font-weight:600;box-shadow:0 1px 2px rgba(24,24,27,.10),0 0 0 1px rgba(24,24,27,.22)}.ds-seg button:focus-visible{outline:2px solid #18181b;outline-offset:3px}"
+    },
+    {
+      "name": "Figure Node",
+      "kind": "card",
+      "refersTo": "node",
+      "description": "A piece in a diagram; the accent plus glyph means it opens detail.",
+      "html": "<button class=\"ds-node\"><span><strong>Plan</strong><span class=\"ds-sub\">Lo que se decide primero</span></span><span class=\"ds-plus\">+</span></button>",
+      "css": ".ds-node{font:inherit;color:#18181b;background:#fff;border:1px solid rgba(24,24,27,.22);border-radius:10px;text-align:left;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) 16px;gap:10px;padding:16px;min-width:220px}.ds-node strong{display:block;font-size:16px;line-height:1.35;font-weight:600}.ds-sub{display:block;font-size:14px;line-height:1.45;color:#52525b;margin-top:5px}.ds-plus{color:#c2410c;font-weight:700;line-height:1}.ds-node:hover{background:#f4f4f5;border-color:#18181b}.ds-node:focus-visible{outline:2px solid #18181b;outline-offset:3px}"
+    },
+    {
+      "name": "Focal Node",
+      "kind": "card",
+      "refersTo": "node-focal",
+      "description": "The subject of a figure, inverted to ink.",
+      "html": "<button class=\"ds-node ds-focal\"><span><strong>Delfos</strong><span class=\"ds-sub\">El sujeto de la figura</span></span></button>",
+      "css": ".ds-node{font:inherit;border-radius:10px;text-align:left;cursor:pointer;padding:16px;min-width:220px;border:1px solid #18181b}.ds-node strong{display:block;font-size:16px;font-weight:600;line-height:1.35}.ds-sub{display:block;font-size:14px;margin-top:5px}.ds-focal{background:#18181b;color:#fff}.ds-focal .ds-sub{color:#e4e4e7}.ds-focal:hover{background:#27272a}.ds-node:focus-visible{outline:2px solid #18181b;outline-offset:3px}"
+    },
+    {
+      "name": "Comment Tooltip",
+      "kind": "custom",
+      "refersTo": "tooltip",
+      "description": "Opens on right click; title names what was clicked, quick marks, text field.",
+      "html": "<div class=\"ds-pop\"><h3>Comentar «Plan»</h3><p class=\"ds-where\">Pieza de la figura · ¿Cómo lo usa Delfos?</p><div class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"true\">No entendí</button><button class=\"ds-chip\" aria-pressed=\"false\">Más simple</button><button class=\"ds-chip\" aria-pressed=\"false\">Importante</button></div><textarea placeholder=\"Escribe tu comentario\"></textarea></div>",
+      "css": ".ds-pop{width:392px;background:#fff;border:1px solid rgba(24,24,27,.22);border-radius:12px;box-shadow:0 18px 48px -12px rgba(24,24,27,.28),0 2px 6px rgba(24,24,27,.06);padding:16px 16px 14px;font:15px/1.5 Geist,sans-serif;color:#18181b}.ds-pop h3{font-size:16px;line-height:1.35;font-weight:650;letter-spacing:-.01em;margin:0 0 2px}.ds-where{font-size:13px;color:#52525b;margin:0 0 12px}.ds-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.ds-chip{font:500 13px/1 Geist,sans-serif;color:#3f3f46;background:#fff;border:1px solid rgba(24,24,27,.22);border-radius:999px;height:30px;padding:0 11px;cursor:pointer}.ds-chip:hover{border-color:#18181b;color:#18181b}.ds-chip[aria-pressed=true]{background:#18181b;border-color:#18181b;color:#fff}.ds-pop textarea{width:100%;min-height:84px;font:15px/1.5 Geist,sans-serif;border:1px solid rgba(24,24,27,.22);border-radius:8px;padding:10px 12px;color:#18181b}.ds-pop textarea:focus{outline:2px solid #18181b;outline-offset:0;border-color:transparent}"
+    },
+    {
+      "name": "Key Points",
+      "kind": "custom",
+      "refersTo": "badge",
+      "description": "«Lo importante»: numbered takeaways with a link to where each is explained.",
+      "html": "<section class=\"ds-key\"><h2>Lo importante</h2><ol><li>Un worktree es una copia de trabajo aislada.<a href=\"#a\">Ver dónde</a></li><li>Cada agente escribe en el suyo.<a href=\"#b\">Ver dónde</a></li><li>Se integra al final.<a href=\"#c\">Ver dónde</a></li></ol></section>",
+      "css": ".ds-key{border-top:1px solid #18181b;border-bottom:1px solid rgba(24,24,27,.10);padding:20px 0 24px;font-family:Geist,sans-serif;color:#18181b}.ds-key h2{font-size:15px;font-weight:650;margin:0 0 16px}.ds-key ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));counter-reset:k}.ds-key li{counter-increment:k;padding:2px 24px 0 0;margin:0 24px 0 0;border-right:1px solid rgba(24,24,27,.10);display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:1.5;font-weight:500}.ds-key li:last-child{border-right:0}.ds-key li::before{content:counter(k);font:650 28px/1 Geist,sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.ds-key a{margin-top:auto;font-size:14px;font-weight:550;color:#c2410c;text-decoration:none}.ds-key a:hover{text-decoration:underline}.ds-key a:focus-visible{outline:2px solid #18181b;outline-offset:3px}"
+    },
+    {
+      "name": "Decision Option",
+      "kind": "chip",
+      "refersTo": "decision-option",
+      "description": "A choice the reader must make; selected gets a 2px ink border.",
+      "html": "<div class=\"ds-decide\"><label class=\"ds-option\"><input type=\"radio\" name=\"d\" checked><b>Por fases</b><span>Entrega parcial cada semana.</span></label><label class=\"ds-option\"><input type=\"radio\" name=\"d\"><b>Todo junto</b><span>Una sola entrega al final.</span></label></div>",
+      "css": ".ds-decide{background:#f4f4f5;border-radius:12px;padding:22px 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;font-family:Geist,sans-serif}.ds-option{display:block;background:#fff;border:1px solid rgba(24,24,27,.22);border-radius:10px;padding:14px 16px;cursor:pointer;position:relative}.ds-option:hover{border-color:#18181b}.ds-option input{position:absolute;opacity:0;pointer-events:none}.ds-option:has(input:checked){border:2px solid #18181b;padding:13px 15px}.ds-option:has(input:focus-visible){outline:2px solid #18181b;outline-offset:3px}.ds-option b{display:block;font-size:15.5px;margin-bottom:4px}.ds-option span{display:block;font-size:14px;color:#3f3f46}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Annotated Page",
+    "overview": "An established world, Neutro moderno (chosen 2026-11-24, confirmed 2026-12-04 as the only look), documented after the build that extended it with an app layer (`complementos.css`, scoped under `body.ex`). White paper, zinc ink, hairline rules and a single orange accent. The page reads like a clean printed explanation that the reader can annotate: the surface stays short and quiet, depth and comments are one gesture away.\n\nVariety comes from inside the system (more figure types, depth levels, tooltips, key points), never from new palettes or typefaces. Density is airy: one question per section, the answer first, detail one level down. Depth is carried by rules, tonal fills and ink inversion, not by shadows.",
+    "keyCharacteristics": [
+      "Geist only, pinned by PRODUCT.md; hierarchy from weight 650 and tight tracking, not from a second face.",
+      "One accent, with a meaning: it opens more information or acts.",
+      "Hairlines and tonal grey fills instead of cards and shadows; shadows only on floating layers.",
+      "Ink (near-black) is the selection, focal and emphasis color; the accent is never used for emphasis.",
+      "Pixel icons on a 16-cell grid, drawn in `currentColor`.",
+      "Tooltips, not a permanent side column, carry detail and comments."
+    ],
+    "rules": [
+      { "name": "The Opens-or-Acts Rule", "body": "The accent means \"opens more information or acts\", not \"clickable\": since 2026-12-04 almost any content can be right-clicked to comment, so clickability is no longer a signal. Never put the accent on static text, labels, highlights or the «Términos» button.", "section": "colors" },
+      { "name": "The Ink Emphasis Rule", "body": "Emphasis, selection and \"this is the one\" use ink (#18181b) or its tint: key-passage marker, selected depth, focal node, badges. A reader should be able to find the orange and know it opens something.", "section": "colors" },
+      { "name": "The No-Color-Alone Rule", "body": "State is never carried by color only: yes / no / partial in comparisons are filled, hollow and half-filled squares; levels carry a text chip.", "section": "colors" },
+      { "name": "The Weight-Not-Face Rule", "body": "Hierarchy comes from size, weight 650 and tracking. No second family, no serif, no monospace.", "section": "typography" },
+      { "name": "The Readable Floor Rule", "body": "Secondary text at least 14px, diagram and index text at least 13px; pill-sized status labels (12px) are the only exception.", "section": "typography" },
+      { "name": "The Answer-First Rule", "body": "Every section opens with the question and its answer at Resumen depth; mechanism and code paths arrive at deeper levels (`data-nivel` 2 and 3), never in the first paragraph.", "section": "layout" },
+      { "name": "The Vary-the-Figure Rule", "body": "Two consecutive sections never use the same figure type unless the question repeats.", "section": "layout" },
+      { "name": "The Floating-Only Rule", "body": "No shadow on anything that sits in the page flow. Cards, nodes, figures and key points are flat.", "section": "elevation" },
+      { "name": "The Stripe-Is-Data Rule", "body": "The striped (hatched) Gantt bar marks failed test runs. It encodes data in the figure; hatching is not decoration for other elements.", "section": "components" },
+      { "name": "The One-Level-Down Rule", "body": "Every piece that can be opened zooms exactly one level down; at most 9 nodes per figure.", "section": "components" }
+    ],
+    "dos": [
+      "Do set every new piece in Geist, weight 650 for headings with negative tracking, 16px body, and keep secondary text at 14px or more.",
+      "Do reserve #c2410c for links, the \"+\" glyph, primary buttons and «Más a fondo»; use ink for emphasis, selection and focal states.",
+      "Do separate content with 1px hairlines and zinc fills; use 8 / 10 / 12px radii by role.",
+      "Do keep shadows on floating layers only (tooltip, sheet, palette, toast).",
+      "Do draw icons as pixel symbols on a 16-cell grid in `currentColor`; make new ones with `scripts/pixel.py`.",
+      "Do end each figure with a caption whose bold part states the conclusion with a number.",
+      "Do honor reduced motion, keep a visible 2px ink focus ring, and keep text contrast at 4.5:1 or more."
+    ],
+    "donts": [
+      "Don't use warm paper, serif or grotesk faces, monospace text or decorative numerals; they were rejected as vintage.",
+      "Don't add a permanent side column of detail or put metadata (tool counts, \"measured with...\") in tooltips.",
+      "Don't add side-stripe borders, nested cards, gradient text, emoji or unicode icons.",
+      "Don't put the accent on static text, labels, highlights or the «Términos» button.",
+      "Don't use hatching outside failed-run data encoding.",
+      "Don't add a new palette or typeface to create variety; create it with figure types and depth."
+    ]
+  }
+}
