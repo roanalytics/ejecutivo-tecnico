@@ -414,6 +414,12 @@ $('input', palette).addEventListener('keydown', e => {
 $('ul', palette).addEventListener('click', e => { const li = e.target.closest('li[id]'); if (li) goPal(+li.id.split('-').pop()); });
 palette.addEventListener('click', e => { if (e.target === palette) palette.close(); });
 
+/* ---------- Comparison tables: on narrow screens they scroll sideways, so say so ---------- */
+$$('.ex-compare').forEach(t => {
+  const n = t.tHead ? t.tHead.rows[0].cells.length - 1 : 0; if (n < 2) return;
+  t.insertAdjacentHTML('beforebegin', `<p class="ex-swipe" data-no-c>${ICON('right')}Desliza la tabla para ver las ${n} opciones</p>`);
+});
+
 /* ---------- Scroll-linked steps: each step lights its pieces in the sticky figure ---------- */
 $$('.ex-scrolly').forEach(sc => {
   const steps = $$(':scope > ol > li', sc), nodes = $$('.ex-scrolly-fig .pilot-node', sc);

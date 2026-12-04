@@ -39,7 +39,12 @@ body.ex p{max-width:72ch}
 .ex-shell{display:grid;grid-template-columns:272px minmax(0,1fr);max-width:1480px;margin:0 auto}
 .ex-main{min-width:0;padding:44px 56px 120px 64px}
 body.ex header.ex-head{padding:0}
-body.ex .atlas-graph{gap:64px 56px}
+@media(min-width:761px){body.ex .atlas-graph{gap:64px 56px}body.ex .gantt-track,body.ex .gantt-axis{margin-right:64px}}
+body.ex .gantt-axis span:last-child{transform:translateX(-100%)}
+/* Nested containers read as containment, not as cards inside cards */
+body.ex .nest{background:transparent;border:1px dashed var(--line);border-radius:12px}
+body.ex .nest-machine{border:1.5px solid var(--ink)}
+.ex-swipe{display:none;font-size:14px;color:var(--muted);margin:16px 0 -8px;align-items:center;gap:8px}
 .ex-index{position:sticky;top:var(--bar);align-self:start;height:calc(100vh - var(--bar));overflow:auto;padding:32px 20px 24px 24px;border-right:1px solid var(--rule);display:flex;flex-direction:column;gap:20px;scrollbar-width:thin}
 .ex-index-h{font-size:13px;font-weight:600;color:var(--muted);margin:0 0 4px;display:flex;justify-content:space-between}
 .ex-index ol{list-style:none;margin:0;padding:0;position:relative}
@@ -320,7 +325,7 @@ dialog.ex-palette{width:min(620px,calc(100vw - 24px));margin:12vh auto auto;padd
  .ex-q{padding:36px 0 28px}.ex-a{font-size:17.5px}
  .ex-pop{left:8px!important;right:8px;top:auto!important;bottom:8px;width:auto;transform-origin:bottom center}
  .ex-end{grid-template-columns:minmax(0,1fr)}.ex-isnot{grid-template-columns:minmax(0,1fr)}.ex-isnot>div+div{padding-left:0;border-left:0;border-top:1px solid var(--rule)}
- .ex-compare{display:block;overflow-x:auto}.ex-compare th,.ex-compare td{min-width:150px}
+ .ex-compare{display:block;overflow-x:auto}.ex-compare th,.ex-compare td{min-width:150px}.ex-compare tbody th,.ex-compare thead th:first-child{position:sticky;left:0;z-index:1;background:var(--paper);min-width:118px;width:118px}.ex-swipe{display:flex}
  .ex-spectrum ol{grid-template-columns:minmax(0,1fr);gap:14px}.ex-spectrum-track{display:none}.ex-spectrum li{padding-left:24px;padding-top:0}.ex-spectrum li::before,.ex-spectrum li.is-subject::before{top:4px}
  .ex-scrolly{grid-template-columns:minmax(0,1fr)}.ex-scrolly-fig{position:static}.ex-scrolly ol>li{min-height:0}
  .ex-roadmap{display:block}.ex-roadmap>.ex-rm-h{display:none}.ex-roadmap>.ex-rm-cell{border-left:0;padding:6px 0}.ex-roadmap>.ex-rm-cell:empty{display:none}
