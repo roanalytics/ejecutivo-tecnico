@@ -130,10 +130,14 @@ function place() {
   if (matchMedia('(max-width:760px)').matches) { pop.style.left = ''; pop.style.top = ''; return; }
   const r = anchorPoint ? {left: anchorPoint.x, right: anchorPoint.x, top: anchorPoint.y, bottom: anchorPoint.y, width: 0} : anchor.getBoundingClientRect();
   const w = pop.offsetWidth, h = pop.offsetHeight, m = 12, gap = 10, vw = innerWidth, vh = innerHeight;
-  let top = r.bottom + gap;
-  if (top + h > vh - m && r.top - gap - h > m) top = r.top - gap - h;
-  top = Math.max(m, Math.min(top, vh - h - m));
-  let left = Math.max(m, Math.min(r.left, vw - w - m));
+  let top, left = Math.max(m, Math.min(r.left, vw - w - m));
+  if (r.bottom + gap + h <= vh - m) top = r.bottom + gap;
+  else if (r.top - gap - h >= m) top = r.top - gap - h;
+  else {
+    // Neither below nor above fits: sit beside the anchor so it stays visible.
+    top = Math.max(m, Math.min(r.top, vh - h - m));
+    left = r.right + gap + w <= vw - m ? r.right + gap : Math.max(m, r.left - gap - w);
+  }
   pop.style.left = left + 'px'; pop.style.top = top + 'px';
   pop.style.transformOrigin = top < r.top ? 'bottom left' : 'top left';
 }
@@ -413,6 +417,27 @@ $('input', palette).addEventListener('keydown', e => {
 });
 $('ul', palette).addEventListener('click', e => { const li = e.target.closest('li[id]'); if (li) goPal(+li.id.split('-').pop()); });
 palette.addEventListener('click', e => { if (e.target === palette) palette.close(); });
+
+/* ---------- Click-model hint where the index legend is hidden ---------- */
+const meta = $('.ex-head');
+if (meta && !state.howtoVisto) {
+  const touch = matchMedia('(hover:none)').matches;
+  meta.insertAdjacentHTML('beforeend', `<p class="ex-howto" data-no-c><span>${ICON('plus')}${touch ? 'Toca el + para ver más' : 'Clic en el + para ver más'}</span><span>${ICON('note')}${touch ? 'Mantén presionado para comentar' : 'Clic derecho para comentar'}</span><button type="button" class="ex-pop-x" aria-label="Entendido, ocultar">${ICON('close')}</button></p>`);
+  const h = $('.ex-howto', meta);
+  $('button', h).addEventListener('click', () => { h.hidden = true; state.howtoVisto = true; save(); });
+}
+
+/* ---------- Narrow screens hide connectors, so each node lists where it leads ---------- */
+$$('.ex-q .atlas-graph[data-edges], .ex-q .atlas-graph[data-buses]').forEach(g => {
+  const name = id => { const n = document.getElementById(id); return n ? (n.querySelector('strong') || n).textContent.trim() : id; };
+  const out = {};
+  try { JSON.parse(g.dataset.edges || '[]').forEach(([f, t, l]) => (out[f] = out[f] || []).push([t, l])); } catch {}
+  try { JSON.parse(g.dataset.buses || '[]').forEach(([f, ts, l]) => ts.forEach(t => (out[f] = out[f] || []).push([t, l]))); } catch {}
+  Object.entries(out).forEach(([f, list]) => {
+    const n = document.getElementById(f); if (!n || n.parentElement !== g) return;
+    n.insertAdjacentHTML('afterend', `<div class="ex-out" data-no-c aria-hidden="true">${list.map(([t, l]) => `<span>${ICON('right')}${l ? `<b>${esc(l)}</b>` : ''}${esc(name(t))}</span>`).join('')}</div>`);
+  });
+});
 
 /* ---------- Comparison tables: on narrow screens they scroll sideways, so say so ---------- */
 $$('.ex-compare').forEach(t => {

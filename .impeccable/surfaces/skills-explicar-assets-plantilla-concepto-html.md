@@ -25,6 +25,11 @@ FORM: question guide with depth levels, fused with margin-book detail as tooltip
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
 
+## Accepted exceptions
+
+- Nested containers are a diagram type, not cards in cards: containment is the meaning (`references/diagramas.md`, rule 7). Inner frames are dashed and transparent; the outer frame is solid ink.
+- Geist is pinned (PRODUCT.md, Brand Commitments). The striped Gantt bars mark failed test runs: they carry data.
+
 ## Unresolved
 
 - Whether comments should reach the chat one by one, live, or as today in one Send. The prototype round settles it.
