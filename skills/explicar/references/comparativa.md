@@ -29,6 +29,7 @@ A new page type should only exist when a real case needs data the two above cann
 - `criterios`: `[{id: "C1", nombre, peso, descripcion}]`. `peso` 0–5; `descripcion` says how a 1 and a 5 look.
 - `escenarios`: `[{id, nombre, descripcion, unidad, mayor_es_mejor}]`: workloads to measure (tokens/s at 4 users, monthly cost at 1 TB, p95 latency…).
 - `opciones`: `[{id, nombre, version, licencia, url, resumen, filtros {R1: pasa|no|por confirmar}, excepcion?, puntajes {C1: {valor 1–5, razon, fuente?, fuente_nombre?}}, metricas {esc: {valor, tipo: medido|publicado|estimado, nota, fuente, fuente_nombre}}, pros [], contras []}]`.
+- `mapa`: `{x: "C1", y: "C3"}`, optional. Two criteria as axes of a 5×5 map; pick the two where the leading options differ most, so complementary options land in opposite corners. Options may carry `corto`, a short name for the map and the sensitivity grid.
 - `recomendacion`: `{opcion, condicion, revisar_si}`: the recommendation may differ from the top of the matrix, but then `revisar` asks for the reason.
 - `procedimiento` (the trial or proof of concept), `riesgos`, `mensajes`, `fuentes`: as in the core.
 
@@ -38,6 +39,19 @@ A new page type should only exist when a real case needs data the two above cann
 - Sensitivity: each weight is removed, halved and raised 50 %; any change of winner is listed. A margin under 0.25 between first and second is reported as a technical tie.
 - Errors: a score outside 1–5, all weights at 0, a recommendation that fails a requirement or is not an option.
 - Warnings: missing scores or reasons, metrics without a source, scenarios with no locally measured value, a fragile winner, data older than 90 days.
+
+## Visuals
+
+Every comparison page carries figures, not only tables (user feedback 2026-12-05: "no vienen diagramas visuales que eso me ayuda mucho"):
+
+| Figure | Where | Built from |
+|---|---|---|
+| Ranking bars | `#cmp-ranking` | scores, live with the weights |
+| How it would be set up | optional `#arquitectura` section, hand-written `atlas-graph` (≤9 nodes) | who calls which option and what it runs on; include it whenever the answer is "use two" or the options plug into existing pieces |
+| Criteria map | `#cmp-mapa` | `mapa` |
+| Heatmap matrix | `#cmp-matriz` | scores, one-hue sequential (darker = better) |
+| Sensitivity grid | `#cmp-sensibilidad` | winner per criterion at weight 0, ×0.5, ×1.5; dark cell = winner changes |
+| Metric bars | `#cmp-metricas` | `escenarios`; striped = estimated |
 
 ## Rules
 

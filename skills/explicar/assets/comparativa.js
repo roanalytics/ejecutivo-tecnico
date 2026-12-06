@@ -17,6 +17,7 @@ X.quitar({requisitos: reqs.length, matriz: crits.length, metricas: escs.length, 
    riesgos: 'riesgos', mensajes: 'mensajes'});
 X.valores(C, F);
 
+const corto = o => o.corto || o.nombre;
 const val = (o, c) => ((o.puntajes || {})[c] || {}).valor || 0;
 const gate = id => (C.opciones || {})[id] || {requisitos: 'pasa', fallan: []};
 function puntajes(w) {
@@ -74,22 +75,64 @@ reset.addEventListener('click', () => {
 fill('#cmp-pesos', h('div', {class: 'ex-weights'}, sliders), reset);
 
 // matrix of scores
-fill('#cmp-matriz', h('div', {class: 'ex-scroll', tabindex: '0', role: 'region', 'aria-label': 'Matriz de puntajes'}, h('table', {class: 'ex-compare ex-wide'},
+fill('#cmp-matriz', h('div', {class: 'ex-scroll', tabindex: '0', role: 'region', 'aria-label': 'Matriz de puntajes'}, h('table', {class: 'ex-compare ex-wide ex-heat', 'data-swipe': `Desliza la tabla para ver las ${ops.length} opciones`},
   h('thead', null, h('tr', null, h('th', {scope: 'col'}, 'Criterio'), h('th', {scope: 'col'}, 'Peso'), ops.map(o => h('th', {scope: 'col'}, o.nombre)))),
   h('tbody', null, crits.map(c => h('tr', null, h('th', {scope: 'row'}, c.nombre), h('td', {class: 'ex-num'}, String(base[c.id])),
     ops.map(o => { const p = (o.puntajes || {})[c.id]; return h('td', {class: 'ex-num ex-score', 'data-n': p ? p.valor : '', title: p && p.razon || ''}, p ? String(p.valor) : '—'); })))))));
 
+// map: two criteria as axes, so options that are strong in different things land in opposite corners
+const M = D.mapa || {};
+const cx = crits.find(c => c.id === M.x), cy = crits.find(c => c.id === M.y);
+if (cx && cy) {
+  const sc0 = puntajes(base);
+  const top = ops.filter(o => gate(o.id).requisitos !== 'no').sort((a, b) => sc0[b.id] - sc0[a.id]).slice(0, 2).map(o => o.id);
+  const grid = h('div', {class: 'ex-map'});
+  for (let y = 5; y >= 1; y--) {
+    grid.append(h('span', {class: 'ex-map-y', 'aria-hidden': 'true'}, String(y)));
+    for (let x = 1; x <= 5; x++) {
+      const here = ops.filter(o => val(o, cx.id) === x && val(o, cy.id) === y);
+      grid.append(h('div', {class: 'ex-map-cell' + (x >= 4 && y >= 4 ? ' is-both' : '')},
+        here.map(o => h('span', {class: 'ex-map-dot' + (top.includes(o.id) ? ' is-top' : '') + (gate(o.id).requisitos === 'no' ? ' is-out' : ''),
+          title: `${o.nombre}: ${cx.nombre} ${x}, ${cy.nombre} ${y}`}, corto(o)))));
+    }
+  }
+  grid.append(h('span'), ...[1, 2, 3, 4, 5].map(x => h('span', {class: 'ex-map-x', 'aria-hidden': 'true'}, String(x))));
+  const both = ops.some(o => val(o, cx.id) >= 4 && val(o, cy.id) >= 4);
+  fill('#cmp-mapa', h('figure', {class: 'ex-mapfig', 'aria-label': `Mapa: ${cx.nombre} contra ${cy.nombre}`},
+    h('p', {class: 'ex-map-ty'}, cy.nombre, ' ↑'), grid, h('p', {class: 'ex-map-tx'}, cx.nombre, ' →'),
+    h('p', {class: 'ex-legend'}, h('i', {class: 'ex-sw is-top'}), 'Las dos primeras del ranking', h('i', {class: 'ex-sw is-both'}),
+      both ? 'Fuerte en los dos (4 o más)' : 'Fuerte en los dos: ninguna llega')));
+}
+
 // requirements matrix
-fill('#cmp-requisitos', h('div', {class: 'ex-scroll', tabindex: '0', role: 'region', 'aria-label': 'Requisitos por opción'}, h('table', {class: 'ex-compare ex-wide'},
+fill('#cmp-requisitos', h('div', {class: 'ex-scroll', tabindex: '0', role: 'region', 'aria-label': 'Requisitos por opción'}, h('table', {class: 'ex-compare ex-wide', 'data-swipe': `Desliza la tabla para ver las ${ops.length} opciones`},
   h('thead', null, h('tr', null, h('th', {scope: 'col'}, 'Requisito'), ops.map(o => h('th', {scope: 'col'}, o.nombre)))),
   h('tbody', null, reqs.map(r => h('tr', {'data-c-label': r.nombre}, h('th', {scope: 'row'}, `${r.id} · ${r.nombre}`, r.descripcion && h('small', null, r.descripcion)),
     ops.map(o => h('td', null, state((o.filtros || {})[r.id] || 'por confirmar')))))))));
 
-// sensitivity
-const flips = C.sensibilidad || [];
-fill('#cmp-sensibilidad', flips.length
-  ? h('ul', null, flips.map(f => h('li', null, h('b', null, f.nombre), ` ${f.cambio}: gana ${f.gana}`)))
-  : h('p', null, 'Ningún cambio de un solo peso (quitarlo, a la mitad o +50 %) cambia al ganador.'));
+// sensitivity: one cell per criterion and weight change, naming who wins; a dark cell is a change of winner
+function ganador(ww) {
+  const sc = puntajes(ww);
+  const ok = ops.filter(o => gate(o.id).requisitos !== 'no').sort((a, b) => sc[b.id] - sc[a.id]);
+  return {a: ok[0], b: ok[1], sc};
+}
+const g0 = ganador(base).a;
+const FACT = [['Sin peso', 0], ['A la mitad', 0.5], ['+50 %', 1.5]];
+let cambios = 0, casos = 0;
+const sensRows = crits.map(c => h('tr', {'data-c-label': 'Sensibilidad: ' + c.nombre}, h('th', {scope: 'row'}, c.nombre, h('small', null, 'peso ' + base[c.id])),
+  FACT.map(([, f]) => {
+    const r = ganador(Object.assign({}, base, {[c.id]: base[c.id] * f}));
+    if (!r.a) return h('td', null, '—');
+    const flip = r.a.id !== g0.id; casos++; if (flip) cambios++;
+    const m = r.b ? r.sc[r.a.id] - r.sc[r.b.id] : 0;
+    return h('td', {class: 'ex-sens' + (flip ? ' is-flip' : '')}, h('b', null, corto(r.a)), h('small', null, m < 0.005 ? `empata con ${corto(r.b)}` : 'por ' + F.N2.format(m)));
+  })));
+if (g0) fill('#cmp-sensibilidad',
+  h('p', {class: 'ex-sens-sum'}, h('b', null, cambios ? `El ganador cambia en ${cambios} de ${casos} casos.` : 'Ningún cambio de un solo peso cambia al ganador.'),
+    ` Con los pesos actuales gana ${corto(g0)}. Cada celda dice quién gana si mueves solo ese peso, y por cuántos puntos.`),
+  h('table', {class: 'ex-compare ex-senstab'}, h('thead', null, h('tr', null, h('th', {scope: 'col'}, 'Criterio'), FACT.map(([t]) => h('th', {scope: 'col'}, t)))),
+    h('tbody', null, sensRows)),
+  h('p', {class: 'ex-legend'}, h('i', {class: 'ex-sw is-flip'}), 'Gana otra opción que ', h('b', null, corto(g0)), h('i', {class: 'ex-sw'}), 'Sigue ganando ', corto(g0)));
 
 // metrics per scenario
 const TIPO = {medido: 'medido aquí', publicado: 'publicado', estimado: 'estimado'};

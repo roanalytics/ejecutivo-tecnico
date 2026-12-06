@@ -442,7 +442,8 @@ $$('.ex-q .atlas-graph[data-edges], .ex-q .atlas-graph[data-buses]').forEach(g =
 /* ---------- Comparison tables: on narrow screens they scroll sideways, so say so ---------- */
 $$('.ex-compare').forEach(t => {
   const n = t.tHead ? t.tHead.rows[0].cells.length - 1 : 0; if (n < 2) return;
-  t.insertAdjacentHTML('beforebegin', `<p class="ex-swipe" data-no-c>${ICON('right')}Desliza la tabla para ver las ${n} opciones</p>`);
+  const msg = t.dataset.swipe || 'Desliza la tabla para ver todas las columnas';
+  t.insertAdjacentHTML('beforebegin', `<p class="ex-swipe" data-no-c>${ICON('right')}${esc(msg)}</p>`);
 });
 
 /* ---------- Scroll-linked steps: each step lights its pieces in the sticky figure ---------- */
