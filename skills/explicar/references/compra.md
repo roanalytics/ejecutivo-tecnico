@@ -1,6 +1,6 @@
 # Purchase page
 
-For "what do I buy, from whom, how much, and — when it applies — how does it fit, how much power and space": a bill of materials the user can act on, as an app page plus an Excel workbook built from the same data. Added in 1.4; generalised in 1.5 (2026-12-05).
+For "what do I buy, from whom, how much, and — when it applies — how does it fit, how much power and space": a bill of materials the user can act on, as an app page plus an Excel workbook built from the same data. Added in 1.4; generalised in 1.5; on the shared decision core since 1.6 (see [comparativa.md](comparativa.md#the-decision-core)).
 
 ## Modules and profiles
 
@@ -31,13 +31,13 @@ Before removing a section by hand from the template, prefer leaving the data out
 |---|---|
 | `compra.json` | The only source. Everything on the page and in the workbook is read or computed from it. |
 | `assets/plantilla-compra.html` | App page frame with placeholders (`#compra-bom`, `#compra-vistas`, `#compra-compat`, `#compra-consumo`, `#compra-perfiles`, `#compra-medidas`, `#compra-pasos`, `#compra-riesgos`, `#compra-mensajes`, `#compra-fuentes`, `#compra-totales`). You write the questions, answers, key points and depth text; `compra.js` fills the figures. |
-| `assets/compra.js`, `assets/compra.css` | Renderer; load `compra.js` **before** `complementos.js`. `data-v="<path>|<fmt>"` on any element prints a computed value (`mxn`, `w`, `kwh`, `m2`, `mm`, `kg`, `n`), e.g. `data-v="lotes.nucleo.total|mxn"`. |
+| `assets/compra.js`, `assets/compra.css` | Renderer; load order `figuras.js`, `nucleo.js`, `compra.js`, `complementos.js`. `data-v="<path>|<fmt>"` on any element prints a computed value (`mxn`, `w`, `kwh`, `m2`, `mm`, `kg`, `n`), e.g. `data-v="lotes.nucleo.total|mxn"`. |
 | `scripts/compra.py` | `calcular`, `fotos`, `vistas`, `excel`, `revisar`, `construir`. `construir` runs all and injects the JSON into `index.html`. Exit 1 when `revisar` finds a hard incompatibility. |
 | `scripts/xlsx.py` | Standard-library .xlsx writer: styles, formulas, hyperlinks, frozen panes, filters, drop-down validations, embedded PNG/JPEG. |
 
 ## Where it lives
 
-A purchase document is durable: it goes in the user's repository next to the project (e.g. `proyectos/<p>/compras/<nodo>/`), not in a temporary directory. Copy the template as `index.html` plus `assets/fonts/`, `figuras.*`, `complementos.*` and `compra.*`.
+A purchase document is durable: it goes in the user's repository next to the project (e.g. `proyectos/<p>/compras/<nodo>/`), not in a temporary directory. Copy the template as `index.html` plus `assets/fonts/`, `figuras.*`, `complementos.*`, `nucleo.js` and `compra.*`.
 
 ## compra.json
 

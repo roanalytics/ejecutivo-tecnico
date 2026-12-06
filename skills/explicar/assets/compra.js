@@ -3,45 +3,20 @@
    comments and details see the finished DOM. No network: photos and views are local files. */
 (() => {
 'use strict';
-const src = document.getElementById('compra-datos');
-if (!src) return;
-const D = JSON.parse(src.textContent || '{}');
+const X = window.exNucleo;
+const D = X && X.datos('compra-datos');
+if (!D) return;
 const C = D.calculo || {};
-const $ = s => document.querySelector(s);
-const MON = Object.assign({codigo: 'MXN', locale: 'es-MX'}, D.moneda || {});
-const MXN = new Intl.NumberFormat(MON.locale, {style: 'currency', currency: MON.codigo, maximumFractionDigits: 0});
-const MXN2 = new Intl.NumberFormat(MON.locale, {style: 'currency', currency: MON.codigo, minimumFractionDigits: 2});
-const N = new Intl.NumberFormat(MON.locale, {maximumFractionDigits: 1});
-const W0 = new Intl.NumberFormat(MON.locale, {maximumFractionDigits: 0});
-// optional modules: a section whose data is absent is removed before complementos.js builds the index
-const MOD = C.modulos || {};
-const SECCION = {proveedores: 'proveedores', compatibilidad: 'compat', consumo: 'consumo', espacio: 'espacio', armado: 'armado',
-  procedimiento: 'pasos', riesgos: 'riesgos', mensajes: 'mensajes'};
-for (const [m, id] of Object.entries(SECCION)) if (C.modulos && !MOD[m]) document.getElementById(id)?.remove();
+const {h, $, link, fill} = X;
+const F = X.formatos(D);
+const MXN = F.MON, MXN2 = F.MON2, N = F.N, W0 = F.W0;
+X.quitar(C.modulos, {proveedores: 'proveedores', compatibilidad: 'compat', consumo: 'consumo', espacio: 'espacio', armado: 'armado',
+  procedimiento: 'pasos', riesgos: 'riesgos', mensajes: 'mensajes'});
 const ESTADO = {'por-confirmar': 'Por confirmar', 'listo-para-pagar': 'Listo para pagar', pagado: 'Pagado', recibido: 'Recibido',
   probado: 'Probado', devuelto: 'Devuelto', ok: 'Compatible', confirmar: 'Por confirmar', riesgo: 'Riesgo', no: 'No compatible'};
 
-function h(tag, attrs, ...kids) {
-  const el = document.createElement(tag);
-  for (const [k, v] of Object.entries(attrs || {})) {
-    if (v == null || v === false) continue;
-    if (k === 'class') el.className = v; else if (k === 'text') el.textContent = v; else el.setAttribute(k, v);
-  }
-  for (const k of kids.flat()) if (k != null && k !== false) el.append(k instanceof Node ? k : String(k));
-  return el;
-}
 const state = s => h('span', {class: 'ex-state', 'data-s': s}, ESTADO[s] || s);
-const link = (text, url) => url ? h('a', {href: url, target: '_blank', rel: 'noopener noreferrer'}, text) : text;
-const fill = (sel, ...nodes) => { const el = $(sel); if (el) el.replaceChildren(...nodes); return el; };
-
-// data-v="lotes.nucleo.total|mxn": any element can show a computed value
-const FORMAT = {mxn: v => MXN.format(v), mxn2: v => MXN2.format(v), w: v => W0.format(v) + ' W', kwh: v => N.format(v) + ' kWh',
-  m2: v => N.format(v) + ' m²', mm: v => N.format(v) + ' mm', kg: v => N.format(v) + ' kg', n: v => N.format(v)};
-document.querySelectorAll('[data-v]').forEach(el => {
-  const [path, fmt] = el.dataset.v.split('|');
-  const v = path.split('.').reduce((o, k) => o == null ? o : o[k], C);
-  if (v != null) el.textContent = FORMAT[fmt] ? FORMAT[fmt](v) : v;
-});
+X.valores(C, F);
 
 // detail templates, one per item
 const tpls = document.createDocumentFragment();
@@ -177,23 +152,5 @@ fill('#compra-medidas', h('table', {class: 'ex-compare'},
     ...['l', 'a', 'h'].map(k => h('td', {class: 'ex-num'}, i.dim[k] ? N.format(i.dim[k]) + ' mm' : '—')),
     h('td', {class: 'ex-num'}, i.dim.peso_kg ? N.format(i.dim.peso_kg) + ' kg' : '—'))))));
 
-// procedure, risks, messages, sources
-fill('#compra-pasos', h('ol', {class: 'ex-next'}, (D.procedimiento || []).map(p =>
-  h('li', {'data-c-label': p.accion.slice(0, 60)}, h('b', null, `${p.fase}. `), p.accion,
-    p.criterio && h('small', {style: 'display:block;color:var(--muted);font-size:14px;margin-top:2px'}, 'Listo cuando: ' + p.criterio)))));
-fill('#compra-riesgos', h('table', {class: 'ex-compare'},
-  h('thead', null, h('tr', null, ['Riesgo', 'Probabilidad', 'Impacto', 'Qué hacemos'].map(t => h('th', {scope: 'col'}, t)))),
-  h('tbody', null, (D.riesgos || []).map(r => h('tr', null, h('th', {scope: 'row'}, r.riesgo), h('td', null, r.prob),
-    h('td', null, r.impacto), h('td', null, r.mitigacion))))));
-fill('#compra-mensajes', ...(D.mensajes || []).map((m, i) => {
-  const copy = h('button', {type: 'button', class: 'ex-btn'}, 'Copiar');
-  copy.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(m.texto); copy.textContent = 'Copiado'; } catch { copy.textContent = 'Selecciona y copia'; }
-    setTimeout(() => { copy.textContent = 'Copiar'; }, 1800);
-  });
-  return h('article', {class: 'ex-msg', 'data-c': 'msg-' + i, 'data-c-label': 'Mensaje a ' + m.proveedor},
-    h('header', null, h('span', null, h('b', null, link(m.proveedor, m.url)), h('small', null, m.canal || '')), copy),
-    h('pre', null, m.texto));
-}));
-fill('#compra-fuentes', h('ul', null, (D.fuentes || []).map(f => h('li', null, link(f.nombre, f.url), f.uso ? ` · ${f.uso}` : ''))));
+X.comunes(D, 'compra');
 })();

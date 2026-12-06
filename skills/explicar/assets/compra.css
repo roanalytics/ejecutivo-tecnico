@@ -51,6 +51,9 @@
 .ex-q .ex-compare tbody th small{display:block;font-weight:400;color:var(--muted);font-size:13.5px;margin-top:4px}
 .ex-num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
 .ex-q table.ex-compare td.ex-num{text-align:right}
+.ex-scroll{overflow-x:auto;max-width:100%;margin:16px 0;-webkit-overflow-scrolling:touch}
+.ex-scroll>table{margin:0}
+.ex-scroll:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .ex-export{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:16px 0 0;font-size:14px;color:var(--muted)}
 @media (max-width:720px){
  .ex-item{grid-template-columns:76px minmax(0,1fr)}

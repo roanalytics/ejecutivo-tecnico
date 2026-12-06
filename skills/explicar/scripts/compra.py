@@ -26,7 +26,9 @@ import urllib.parse
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from xlsx import Workbook, ref  # noqa: E402
+from xlsx import Workbook, ref  # noqa: E402,F401
+import nucleo  # noqa: E402
+from nucleo import link, money  # noqa: E402,F401
 
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131 Safari/537.36"
 MAX_PHOTO = 8 * 1024 * 1024
@@ -46,22 +48,11 @@ DAYS_MONTH = 30.4
 
 # ---------------------------------------------------------------- data
 def load(d):
-    with open(os.path.join(d, "compra.json"), encoding="utf-8") as f:
-        return json.load(f)
+    return nucleo.load(d, "compra.json")
 
 
 def save(d, data):
-    path = os.path.join(d, "compra.json")
-    tmp = path + ".tmp"
-    with open(tmp, "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, indent=2)
-        f.write("\n")
-    os.replace(tmp, path)
-
-
-def money(data):
-    m = data.get("moneda") or {}
-    return {"codigo": m.get("codigo", "MXN"), "simbolo": m.get("simbolo", "$"), "locale": m.get("locale", "es-MX")}
+    nucleo.save(d, "compra.json", data)
 
 
 def item_total(it):
@@ -522,8 +513,8 @@ def revisar_proveedores(data):
             continue
         if pv["veredicto"] in BLOQUEA:
             errors.append(f"{it['nombre']}: el proveedor {pv['nombre']} está marcado «{pv['veredicto']}»")
-        failed = [f for f in FILTROS if (pv.get("filtros") or {}).get(f) == "no"]
-        if failed and not pv.get("excepcion"):
+        failed, _, state = nucleo.filtros_estado(pv, FILTROS)
+        if state == "no":
             errors.append(f"{it['nombre']}: {pv['nombre']} no pasa {', '.join(failed)} y no hay excepción registrada")
         pending = [f for f in FILTROS if (pv.get("filtros") or {}).get(f) == "por confirmar"]
         if pending and it.get("estado") == "listo-para-pagar":
@@ -538,34 +529,12 @@ def excel(d, data):
     c = data["calculo"]
     slug = data["slug"]
     wb = Workbook(data["titulo"], "explicar")
-    mon = money(data)
-    cur = '"' + mon["simbolo"] + '"#,##0'
     mods = c["modulos"]
-    wb.style("titulo", bold=True, size=16)
-    wb.style("sub", color="52525b", wrap=True)
-    wb.style("head", bold=True, color="ffffff", fill="18181b", wrap=True, valign="center")
-    wb.style("cell", wrap=True, border="e4e4e7")
-    wb.style("num", base="cell", numfmt="#,##0")
-    wb.style("w", base="cell", numfmt='#,##0" W"')
-    wb.style("mm", base="cell", numfmt='#,##0" mm"')
-    wb.style("mxn", base="cell", numfmt=cur + ".00")
-    wb.style("mxn-b", base="mxn", bold=True, fill="f4f4f5")
-    wb.style("total-label", base="cell", bold=True, fill="f4f4f5")
-    wb.style("link", base="cell", color="c2410c", underline=True)
-    wb.style("input", base="cell", fill="fff7ed", bold=True)
-    wb.style("input-mxn", base="input", numfmt=cur + ".00")
-    wb.style("ok", base="cell", fill="dcfce7")
-    wb.style("warn", base="cell", fill="fef3c7")
-    wb.style("bad", base="cell", fill="fee2e2", bold=True)
-    wb.style("kpi", bold=True, size=14)
-    wb.style("kpi-mxn", base="kpi", numfmt=cur)
-    wb.style("label", color="52525b")
+    nucleo.estilos(wb, data)
     state_style = {"ok": "ok", "confirmar": "warn", "riesgo": "warn", "no": "bad",
                    "por-confirmar": "warn", "listo-para-pagar": "ok", "pagado": "ok", "recibido": "ok",
                    "probado": "ok", "devuelto": "bad"}
 
-    def link(text, url):
-        return {"v": text, "link": url, "s": "link"} if url else {"v": text, "s": "cell"}
 
     # -- Resumen
     ws = wb.sheet("Resumen", widths=[34, 22, 70], tab="18181b", landscape=False)
@@ -685,7 +654,7 @@ def excel(d, data):
         excel_consumo(wb, data, c)
     if mods["espacio"]:
         excel_espacio(wb, d, data, c)
-    excel_resto(wb, data, link)
+    nucleo.hojas_comunes(wb, data, fotos_de=data["items"])
     path = os.path.join(d, f"{slug}.xlsx")
     wb.save(path)
     print(f"  excel: {path}")
@@ -810,60 +779,7 @@ def excel_espacio(wb, d, data, c):
 
 
 
-def excel_resto(wb, data, link):
-    if data.get("procedimiento"):
-        ws = wb.sheet("Procedimiento", widths=[6, 18, 46, 46, 18, 16], freeze="A2")
-        ws.row([{"v": h, "s": "head"} for h in ("Paso", "Fase", "Qué hacer", "Cómo sé que quedó", "Plazo", "Estado")], height=26)
-        first = ws.next_row
-        for n, p in enumerate(data["procedimiento"], 1):
-            ws.row([{"v": n, "s": "num"}, {"v": p["fase"], "s": "cell"}, {"v": p["accion"], "s": "cell"},
-                    {"v": p.get("criterio", ""), "s": "cell"}, {"v": p.get("plazo", ""), "s": "cell"},
-                    {"v": "Pendiente", "s": "cell"}], height=62)
-        ws.validation(f"F{first}:F{ws.next_row - 1}", ["Pendiente", "En curso", "Hecho", "Bloqueado"])
-
-    if data.get("riesgos"):
-        ws = wb.sheet("Riesgos", widths=[44, 13, 13, 60], freeze="A2")
-        ws.row([{"v": h, "s": "head"} for h in ("Riesgo", "Probabilidad", "Impacto", "Mitigación")], height=26)
-        sev = {"alta": "bad", "media": "warn", "baja": "ok"}
-        for rk in data["riesgos"]:
-            ws.row([{"v": rk["riesgo"], "s": "cell"}, {"v": rk["prob"], "s": sev.get(rk["prob"], "cell")},
-                    {"v": rk["impacto"], "s": sev.get(rk["impacto"], "cell")}, {"v": rk["mitigacion"], "s": "cell"}], height=48)
-
-    if data.get("mensajes"):
-        ws = wb.sheet("Mensajes", widths=[26, 22, 100], freeze="A2")
-        ws.row([{"v": h, "s": "head"} for h in ("Proveedor", "Canal", "Mensaje listo para enviar")], height=26)
-        for m in data["mensajes"]:
-            ws.row([link(m["proveedor"], m.get("url")), {"v": m.get("canal", ""), "s": "cell"},
-                    {"v": m["texto"], "s": "cell"}], height=max(60, 15 * (len(m["texto"]) // 95 + 2)))
-
-    ws = wb.sheet("Fuentes", widths=[44, 80, 30], freeze="A2")
-    ws.row([{"v": h, "s": "head"} for h in ("Fuente", "Enlace", "Para qué")], height=26)
-    for f in data.get("fuentes", []):
-        ws.row([{"v": f["nombre"], "s": "cell"}, {"v": f["url"], "link": f["url"], "s": "link"},
-                {"v": f.get("uso", ""), "s": "cell"}])
-    for it in data["items"]:
-        ph = it.get("foto") or {}
-        if ph.get("pagina") or ph.get("url"):
-            ws.row([{"v": f"Foto: {it['nombre']}", "s": "cell"}, link(ph.get("pagina") or ph["url"], ph.get("pagina") or ph["url"]),
-                    {"v": ph.get("licencia", "Foto del vendedor; uso de referencia"), "s": "cell"}])
-
-
 # ---------------------------------------------------------------- page
-DATA_RE = re.compile(r'(<script type="application/json" id="compra-datos">)(.*?)(</script>)', re.S)
-
-
-def inyectar(d, data):
-    page = os.path.join(d, "index.html")
-    html = open(page, encoding="utf-8").read()
-    payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
-    if not DATA_RE.search(html):
-        sys.exit('index.html has no <script type="application/json" id="compra-datos"> block')
-    html = DATA_RE.sub(lambda m: m.group(1) + payload + m.group(3), html, count=1)
-    with open(page, "w", encoding="utf-8") as f:
-        f.write(html)
-    print(f"  página: datos inyectados en {page}")
-
-
 # ---------------------------------------------------------------- main
 def main():
     if len(sys.argv) != 3 or sys.argv[1] not in ("calcular", "fotos", "vistas", "excel", "revisar", "construir"):
@@ -878,14 +794,11 @@ def main():
     if cmd in ("excel", "construir"):
         excel(d, data)
     if cmd == "construir":
-        inyectar(d, data)
+        nucleo.inyectar(d, data, "compra-datos")
     errors, warns = revisar(data)
-    for w in warns:
-        print(f"  aviso: {w}")
-    for e in errors:
-        print(f"  ERROR: {e}")
-    print(f"{len(errors)} errores, {len(warns)} avisos")
-    return 1 if errors and cmd in ("revisar", "construir") else 0
+    e2, w2 = nucleo.revisar_comunes(data)
+    code = nucleo.report(errors + e2, warns + w2)
+    return code if cmd in ("revisar", "construir") else 0
 
 
 if __name__ == "__main__":

@@ -1,0 +1,38 @@
+/* Comparison page. Pairs with comparativa.js; sits on top of figuras.css, complementos.css and compra.css
+   (reuses .ex-state, .ex-pw-*, .ex-msg, .ex-num). */
+.ex-rank{display:grid;gap:8px;margin:20px 0 8px;padding:0;list-style:none}
+.ex-rank-row{display:grid;grid-template-columns:28px minmax(180px,1.2fr) minmax(0,2fr) 52px auto;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--rule);border-radius:12px;background:var(--paper)}
+.ex-rank-row.is-out{opacity:.55}
+.ex-rank-n{font-size:18px;font-weight:650;font-variant-numeric:tabular-nums;color:var(--muted)}
+.ex-rank-row:first-child .ex-rank-n{color:var(--ink)}
+.ex-rank-name{min-width:0}
+.ex-rank-name .ex-btn{padding:0;font:inherit;font-weight:650}
+.ex-rank-name small{display:block;font-size:13.5px;color:var(--muted)}
+.ex-rank-track{position:relative;height:14px;border-radius:5px;background:var(--paper-2)}
+.ex-rank-bar{position:absolute;inset:0 auto 0 0;border-radius:5px;background:var(--ink-2);transition:width .25s ease}
+.ex-rank-row b{text-align:right;font-variant-numeric:tabular-nums;font-weight:650}
+.ex-weights{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px 20px;margin:16px 0 12px}
+.ex-weight{display:grid;grid-template-columns:minmax(0,1fr) 120px 28px;gap:10px;align-items:center;font-size:14px}
+.ex-weight small{display:block;color:var(--muted);font-size:13px}
+.ex-weight input{width:100%;accent-color:var(--ink)}
+.ex-weight output{text-align:right;font-variant-numeric:tabular-nums;font-weight:650}
+.ex-score[data-n="5"],.ex-score[data-n="4"]{font-weight:650}
+.ex-score[data-n="1"]{color:var(--muted)}
+.ex-metric{margin:18px 0;display:grid;gap:8px}
+.ex-metric figcaption small{display:block;color:var(--muted);font-size:13.5px}
+.ex-pw-bar.is-est{background:repeating-linear-gradient(135deg,var(--ink-2) 0 6px,var(--paper-2) 6px 9px)}
+.ex-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:16px 0}
+.ex-option{border:1px solid var(--rule);border-radius:12px;padding:14px 16px;background:var(--paper)}
+.ex-option header{margin-bottom:8px}
+.ex-option h3{margin:0;font-size:16px;font-weight:650}
+.ex-option header small{color:var(--muted);font-size:13.5px}
+.ex-option b{display:block;font-size:13.5px;margin-top:8px}
+.ex-option ul{margin:4px 0 0;padding-left:18px;font-size:14.5px;color:var(--ink-2)}
+.ex-q .ex-scroll table.ex-wide{min-width:760px;margin:0}
+.ex-wide th[scope=row]{position:sticky;left:0;background:var(--paper);z-index:1;min-width:170px}
+@media (max-width:720px){
+ .ex-rank-row{grid-template-columns:24px minmax(0,1fr) 48px;grid-template-areas:"n name score" "n bar state"}
+ .ex-rank-n{grid-area:n}.ex-rank-name{grid-area:name}.ex-rank-row b{grid-area:score}.ex-rank-track{grid-area:bar}.ex-rank-row .ex-state{grid-area:state;justify-self:end}
+ .ex-weight{grid-template-columns:minmax(0,1fr) 96px 24px}
+}
+@media print{.ex-weights,.ex-weights+.ex-btn{display:none!important}}
