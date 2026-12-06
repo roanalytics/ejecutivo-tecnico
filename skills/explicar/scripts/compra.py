@@ -33,6 +33,8 @@ MAX_PHOTO = 8 * 1024 * 1024
 ESTADOS = ["por-confirmar", "listo-para-pagar", "pagado", "recibido", "probado", "devuelto"]
 ESTADO_TXT = {"por-confirmar": "Por confirmar", "listo-para-pagar": "Listo para pagar", "pagado": "Pagado",
               "recibido": "Recibido", "probado": "Probado", "devuelto": "Devuelto"}
+VEREDICTO = {"confiable": "Confiable", "riesgo-medio": "Riesgo medio", "riesgo-alto": "Riesgo alto",
+             "evitar": "Evitar", "fraude": "Fraude probable"}
 COMPAT_TXT = {"ok": "Compatible", "confirmar": "Por confirmar", "riesgo": "Riesgo", "no": "No compatible"}
 DAYS_MONTH = 30.4
 
@@ -453,6 +455,10 @@ def revisar(data):
             warns.append(f"{name}: sin foto local")
         if it.get("potencia") is None and it.get("consume", True):
             warns.append(f"{name}: sin consumo declarado")
+    bad = {pv["nombre"] for pv in data.get("proveedores", []) if pv["veredicto"] in ("fraude", "evitar")}
+    for it in data["items"]:
+        if it.get("proveedor") in bad:
+            errors.append(f"{it['nombre']}: el proveedor {it['proveedor']} está marcado para evitar")
     for k in data.get("compatibilidad", []):
         if k["resultado"] == "no":
             errors.append(f"No encaja: {k['a']} con {k['b']} ({k['requisito']})")
@@ -529,6 +535,7 @@ def excel(d, data):
     ws.blank()
     ws.row([{"v": "Hojas", "s": "head"}, {"v": "", "s": "head"}, {"v": "Qué contiene", "s": "head"}])
     for name, what in (("Compras", "Lista por lote con foto, cantidad, precios, total, proveedor, estado y pago"),
+                       ("Proveedores", "Reputación verificada de cada vendedor: dominio, reseñas, pagos y veredicto"),
                        ("Cotizaciones", "Alternativas vistas por componente y por qué no se eligieron"),
                        ("Compatibilidad", "Cada par que debe encajar, con su medida y fuente"),
                        ("Consumo", "Watts por escenario, capacidad de fuente, no-break y circuito; costo mensual editable"),
@@ -576,6 +583,18 @@ def excel(d, data):
     if state_rows:
         ws.validation(f"K{min(state_rows)}:K{max(state_rows)}", [ESTADO_TXT[s] for s in ESTADOS])
     ws.autofilter("A1", f"N{ws.next_row - 3}")
+
+    # -- Proveedores
+    if data.get("proveedores"):
+        ws = wb.sheet("Proveedores", widths=[26, 22, 16, 60, 34, 40], freeze="A2")
+        ws.row([{"v": h, "s": "head"} for h in ("Proveedor", "Para qué", "Veredicto", "Evidencia", "Cómo comprar seguro",
+                                                "Fuente")], height=26)
+        sev = {"confiable": "ok", "riesgo-medio": "warn", "riesgo-alto": "bad", "evitar": "bad", "fraude": "bad"}
+        for pv in data["proveedores"]:
+            ws.row([link(pv["nombre"], pv.get("sitio")), {"v": pv.get("para", ""), "s": "cell"},
+                    {"v": VEREDICTO.get(pv["veredicto"], pv["veredicto"]), "s": sev.get(pv["veredicto"], "cell")},
+                    {"v": pv.get("evidencia", ""), "s": "cell"}, {"v": pv.get("condiciones", ""), "s": "cell"},
+                    link(pv.get("fuente_nombre") or pv.get("fuente", ""), pv.get("fuente"))], height=92)
 
     # -- Cotizaciones
     ws = wb.sheet("Cotizaciones", widths=[26, 30, 14, 16, 24, 46], freeze="A2")

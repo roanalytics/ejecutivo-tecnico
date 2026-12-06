@@ -25,6 +25,7 @@ A purchase document is durable: it goes in the user's repository next to the pro
 - `energia`: `eficiencia`, `tarifa` ($/kWh, 0 if unknown), `cop_ac`, `circuito_v`, `circuito_a`, `psu_w`, `ups_w`, `escenarios: [{id, nombre, modo, lotes, ajustes?, extras?, nota}]`, `perfiles: [{id, nombre, horas: [{escenario, horas}]}]`. Wall watts = DC ÷ efficiency; monthly kWh adds the air-conditioning cost (kWh ÷ COP).
 - `espacio`: `equipo {nombre,l,a,h}`, `holguras {frente, atras, izq, der, arriba}`, `otros [{nombre,a,l}]`.
 - `ensamble`: `gabinete {nombre,l,a,h}` and `piezas [{corto, nombre, tipo, x, y, z, l, h, a, futuro?, etiqueta?}]` in mm: x depth from the front, y height from the floor, z from the open side panel. `tipo` picks the tone (placa, gpu, psu, cooler, ram, nvme, ventilador, hdd).
+- `proveedores`: `[{nombre, sitio, para, veredicto (confiable|riesgo-medio|riesgo-alto|evitar|fraude), evidencia, condiciones, fuente, fuente_nombre}]`. `revisar` fails when an item is bought from a supplier marked `evitar` or `fraude`.
 - `vistas_texto`, `procedimiento [{fase, accion, criterio, plazo}]`, `riesgos [{riesgo, prob, impacto, mitigacion}]`, `mensajes [{proveedor, canal, url, texto}]`, `fuentes [{nombre, url, uso}]`.
 
 ## Rules
@@ -32,5 +33,6 @@ A purchase document is durable: it goes in the user's repository next to the pro
 - Every price has the date it was seen and a link; every spec has a source. Manufacturer first, then a review, then a store; anything else is `(sin verificar)` in `fuente`. Computed numbers (per-module watts from a datasheet's currents) say so.
 - Photos: download them (`fotos`), never hotlink. Seller photos are reference only; say so in the Fuentes sheet. Prefer a licensed photo (e.g. Wikimedia CC0) when the listing has none, and say it shows the family, not the unit.
 - Views are schematic **to scale**: piece sizes come from datasheets, positions are approximate unless the manual gives them. Say which in the caption.
+- Vet every supplier before it goes on the list (2026-12-05: a recommended RAM store turned out to be one of ~76 clone stores). Check domain age (WHOIS/RDAP, crt.sh, Wayback), legal identity (razón social, RFC, address), reviews outside the site, the payment methods the checkout really offers (transfer-only = no buyer protection), prices far below market, and the same phone or template on other domains. Marketplace sellers: account age, sales, ratings, stock photos versus real photos, open claims. Never recommend a transfer-only store.
 - Nothing is bought or sent. Messages are drafts the user sends; the page says so.
 - Run `construir`, then check the page at desktop and 390px and reopen the workbook with an independent reader before sending.

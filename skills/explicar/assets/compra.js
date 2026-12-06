@@ -110,6 +110,17 @@ if (vw && D.vistas) {
   vw.replaceChildren(tabs, h('div', {class: 'ex-views'}, figs));
 }
 
+// supplier due diligence
+const VER = {confiable: ['ok', 'Confiable'], 'riesgo-medio': ['confirmar', 'Riesgo medio'], 'riesgo-alto': ['riesgo', 'Riesgo alto'],
+  evitar: ['no', 'Evitar'], fraude: ['no', 'Fraude probable']};
+fill('#compra-proveedores', h('table', {class: 'ex-compare'},
+  h('thead', null, h('tr', null, ['Proveedor', 'Veredicto', 'Por qué', 'Cómo comprar'].map(t => h('th', {scope: 'col'}, t)))),
+  h('tbody', null, (D.proveedores || []).map(p => h('tr', {'data-c-label': 'Proveedor ' + p.nombre},
+    h('th', {scope: 'row'}, link(p.nombre, p.sitio), p.para && h('small', null, p.para)),
+    h('td', null, h('span', {class: 'ex-state', 'data-s': (VER[p.veredicto] || [])[0] || p.veredicto}, (VER[p.veredicto] || [])[1] || p.veredicto)),
+    h('td', null, p.evidencia, p.fuente && h('small', null, link(p.fuente_nombre || 'Fuente', p.fuente))),
+    h('td', null, p.condiciones || '—'))))));
+
 // compatibility table
 fill('#compra-compat', h('table', {class: 'ex-compare'},
   h('thead', null, h('tr', null, ['Qué con qué', 'Requisito', 'Medida', 'Resultado'].map(t => h('th', {scope: 'col'}, t)))),
