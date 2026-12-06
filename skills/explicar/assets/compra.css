@@ -1,0 +1,63 @@
+/* Purchase and assembly page. Pairs with compra.js; sits on top of figuras.css and complementos.css. */
+.ex-bom{display:grid;gap:12px;margin:20px 0 8px;padding:0;list-style:none}
+.ex-bom-lot{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:28px 0 4px;padding-bottom:8px;border-bottom:1px solid var(--ink)}
+.ex-bom-lot h3{margin:0;font-size:17px;font-weight:650;letter-spacing:-.02em}
+.ex-bom-lot span{font-size:15px;font-weight:650;font-variant-numeric:tabular-nums}
+.ex-bom-lot small{display:block;font-size:13.5px;font-weight:400;color:var(--muted)}
+.ex-item{display:grid;grid-template-columns:112px minmax(0,1fr) auto;gap:16px;align-items:start;padding:14px;border:1px solid var(--rule);border-radius:12px;background:var(--paper)}
+.ex-item-ph{width:112px;height:88px;border-radius:8px;background:var(--paper-2);display:grid;place-items:center;overflow:hidden}
+.ex-item-ph img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.ex-item-ph span{font-size:13px;color:var(--muted)}
+.ex-item h4{margin:0 0 2px;font-size:16px;font-weight:650;letter-spacing:-.015em}
+.ex-item .ex-model{font-size:14px;color:var(--muted);margin:0 0 6px}
+.ex-item .ex-facts{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0;padding:0;list-style:none;font-size:14px;color:var(--ink-2)}
+.ex-item .ex-facts li{margin:0}
+.ex-item-price{text-align:right;min-width:150px}
+.ex-item-price b{display:block;font-size:18px;font-weight:650;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.ex-item-price small{display:block;font-size:13.5px;color:var(--muted);margin-bottom:8px}
+.ex-item-price a{font-size:14px}
+.ex-state{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:550;padding:2px 9px;border-radius:999px;border:1px solid var(--rule-strong);color:var(--ink-2);background:var(--paper)}
+.ex-state::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.55}
+.ex-state[data-s="por-confirmar"],.ex-state[data-s="confirmar"],.ex-state[data-s="riesgo"]{border-style:dashed}
+.ex-state[data-s="no"],.ex-state[data-s="devuelto"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.ex-state[data-s="ok"]::before,.ex-state[data-s="listo-para-pagar"]::before,.ex-state[data-s="pagado"]::before,.ex-state[data-s="recibido"]::before,.ex-state[data-s="probado"]::before{opacity:1}
+.ex-pend{display:block;font-size:13.5px;color:var(--ink-2);margin-top:6px}
+.ex-totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:24px 0 8px}
+.ex-total{padding:14px 16px;border-radius:12px;background:var(--paper-2)}
+.ex-total small{display:block;font-size:13.5px;color:var(--muted)}
+.ex-total b{display:block;font-size:22px;font-weight:650;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.ex-total span{font-size:13.5px;color:var(--ink-2)}
+.ex-views{display:grid;gap:16px;margin:20px 0 8px}
+.ex-view{margin:0;border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:#fff}
+.ex-view img{display:block;width:100%;height:auto;max-height:620px;object-fit:contain}
+.ex-view figcaption{padding:10px 14px;border-top:1px solid var(--rule);font-size:14px;color:var(--ink-2)}
+.ex-view-tabs{display:flex;gap:6px;margin:16px 0 0;flex-wrap:wrap}
+.ex-view-tabs button{font:inherit;font-size:14px;padding:6px 12px;border-radius:8px;border:1px solid var(--rule-strong);background:var(--paper);color:var(--ink-2);cursor:pointer}
+.ex-view-tabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.ex-power{display:grid;gap:14px;margin:20px 0 8px}
+.ex-pw-row{display:grid;grid-template-columns:200px minmax(0,1fr) 92px;gap:12px;align-items:center;font-size:14px}
+.ex-pw-row>span:first-child{color:var(--ink-2)}
+.ex-pw-track{position:relative;height:22px;border-radius:6px;background:var(--paper-2)}
+.ex-pw-bar{position:absolute;inset:0 auto 0 0;border-radius:6px;background:var(--ink-2)}
+.ex-pw-cap{position:absolute;top:-4px;bottom:-4px;width:0;border-left:2px dashed var(--ink)}
+.ex-pw-cap small{position:absolute;top:-20px;left:4px;white-space:nowrap;font-size:13px;color:var(--muted)}
+.ex-pw-row b{text-align:right;font-variant-numeric:tabular-nums;font-weight:650}
+.ex-pw-axis{display:flex;justify-content:space-between;margin-left:212px;margin-right:104px;font-size:13px;color:var(--muted)}
+.ex-msg{border:1px solid var(--rule);border-radius:12px;padding:14px 16px;margin:12px 0}
+.ex-msg header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.ex-msg header b{font-size:15px}
+.ex-msg header small{color:var(--muted);font-size:13.5px;margin-left:8px}
+.ex-msg pre{margin:0;white-space:pre-wrap;font:inherit;font-size:15px;color:var(--ink-2)}
+.ex-num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.ex-q table.ex-compare td.ex-num{text-align:right}
+.ex-export{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:16px 0 0;font-size:14px;color:var(--muted)}
+@media (max-width:720px){
+ .ex-item{grid-template-columns:76px minmax(0,1fr)}
+ .ex-item-ph{width:76px;height:64px}
+ .ex-item-price{grid-column:1/-1;text-align:left;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;min-width:0}
+ .ex-item-price small{margin:0}
+ .ex-pw-row{grid-template-columns:minmax(0,1fr) 72px}
+ .ex-pw-row>span:first-child{grid-column:1/-1}
+ .ex-pw-axis{margin-left:0;margin-right:84px}
+}
+@media print{.ex-bar,.ex-index,.ex-end,.ex-view-tabs,.ex-export{display:none!important}.ex-item,.ex-view{break-inside:avoid}}
