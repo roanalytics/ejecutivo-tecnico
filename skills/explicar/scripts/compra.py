@@ -33,8 +33,13 @@ MAX_PHOTO = 8 * 1024 * 1024
 ESTADOS = ["por-confirmar", "listo-para-pagar", "pagado", "recibido", "probado", "devuelto"]
 ESTADO_TXT = {"por-confirmar": "Por confirmar", "listo-para-pagar": "Listo para pagar", "pagado": "Pagado",
               "recibido": "Recibido", "probado": "Probado", "devuelto": "Devuelto"}
-VEREDICTO = {"confiable": "Confiable", "riesgo-medio": "Riesgo medio", "riesgo-alto": "Riesgo alto",
+VEREDICTO = {"aprobado": "Aprobado", "aprobado-con-condiciones": "Aprobado con condiciones", "confiable": "Confiable",
+             "riesgo": "Riesgo", "riesgo-medio": "Riesgo medio", "riesgo-alto": "Riesgo alto",
              "evitar": "Evitar", "fraude": "Fraude probable"}
+VEREDICTO_SEV = {"aprobado": "ok", "confiable": "ok", "aprobado-con-condiciones": "warn", "riesgo-medio": "warn",
+                 "riesgo": "warn", "riesgo-alto": "bad", "evitar": "bad", "fraude": "bad"}
+BLOQUEA = ("evitar", "fraude")
+FILTROS = ["F1", "F2", "F3", "F4", "F5", "F6", "F7"]
 COMPAT_TXT = {"ok": "Compatible", "confirmar": "Por confirmar", "riesgo": "Riesgo", "no": "No compatible"}
 DAYS_MONTH = 30.4
 
@@ -52,6 +57,11 @@ def save(d, data):
         json.dump(data, f, ensure_ascii=False, indent=2)
         f.write("\n")
     os.replace(tmp, path)
+
+
+def money(data):
+    m = data.get("moneda") or {}
+    return {"codigo": m.get("codigo", "MXN"), "simbolo": m.get("simbolo", "$"), "locale": m.get("locale", "es-MX")}
 
 
 def item_total(it):
@@ -88,11 +98,10 @@ def calcular(data):
         c["resultado"] = fit_state(c)
     counts = {k: sum(c["resultado"] == k for c in compat) for k in COMPAT_TXT}
 
-    e = data["energia"]
-    eff = e["eficiencia"]
-    by_id = {it["id"]: it for it in items}
+    e = data.get("energia") or {}
+    eff = e.get("eficiencia", 1)
     scen = []
-    for s in e["escenarios"]:
+    for s in e.get("escenarios", []):
         rows, dc = [], 0.0
         for it in items:
             p = it.get("potencia")
@@ -112,9 +121,9 @@ def calcular(data):
         wall = round(dc / eff, 1)
         scen.append({"id": s["id"], "nombre": s["nombre"], "dc": round(dc, 1), "pared": wall,
                      "detalle": rows, "nota": s.get("nota", "")})
-    circuit = e["circuito_v"] * e["circuito_a"]
-    caps = {"psu": e.get("psu_w"), "ups": e.get("ups_w"), "circuito": circuit,
-            "circuito_continuo": round(circuit * 0.8)}
+    circuit = (e.get("circuito_v") or 0) * (e.get("circuito_a") or 0)
+    caps = {"psu": e.get("psu_w"), "ups": e.get("ups_w"), "circuito": circuit or None,
+            "circuito_continuo": round(circuit * 0.8) or None}
     sc_by = {s["id"]: s for s in scen}
     profiles = []
     for prof in e.get("perfiles", []):
@@ -125,20 +134,34 @@ def calcular(data):
                          "kwh_mes": kwh, "kwh_ac": ac, "kwh_total": round(kwh + ac, 1),
                          "costo_mes": round((kwh + ac) * e["tarifa"], 0) if e.get("tarifa") else None})
 
-    sp = data["espacio"]
-    g, h = sp["equipo"], sp["holguras"]
-    foot = {"ancho": g["a"] + h["izq"] + h["der"], "fondo": g["l"] + h["frente"] + h["atras"],
-            "alto": g["h"] + h.get("arriba", 0)}
-    foot["area_m2"] = round(foot["ancho"] * foot["fondo"] / 1e6, 2)
-    extra_area = sum(x["a"] * x["l"] for x in sp.get("otros", [])) / 1e6
-    foot["area_total_m2"] = round(foot["area_m2"] + extra_area, 2)
+    sp = data.get("espacio") or {}
+    foot = None
+    if sp.get("equipo"):
+        g, h = sp["equipo"], {"frente": 0, "atras": 0, "izq": 0, "der": 0, "arriba": 0, **sp.get("holguras", {})}
+        foot = {"ancho": g["a"] + h["izq"] + h["der"], "fondo": g["l"] + h["frente"] + h["atras"],
+                "alto": g["h"] + h["arriba"]}
+        foot["area_m2"] = round(foot["ancho"] * foot["fondo"] / 1e6, 2)
+        extra_area = sum(x["a"] * x["l"] for x in sp.get("otros", [])) / 1e6
+        foot["area_total_m2"] = round(foot["area_m2"] + extra_area, 2)
     weight = sum(((it.get("dim") or {}).get("peso_kg") or 0) * it.get("cantidad", 1) for it in items
                  if it["lote"] in sp.get("lotes_peso", [l["id"] for l in data["lotes"]]))
 
     data["calculo"] = {"lotes": lots, "compat": counts, "escenarios": scen, "capacidades": caps,
                        "perfiles": profiles, "espacio": foot, "peso_kg": round(weight, 1),
-                       "total_general": round(sum(l["total"] for l in lots.values()), 2)}
+                       "total_general": round(sum(l["total"] for l in lots.values()), 2),
+                       "modulos": modulos(data)}
     return data
+
+
+def modulos(data):
+    """Optional parts of the document: a module shows (page section, Excel sheet, checks) only with its data."""
+    return {"proveedores": bool(data.get("proveedores")),
+            "compatibilidad": bool(data.get("compatibilidad")),
+            "consumo": bool((data.get("energia") or {}).get("escenarios")),
+            "espacio": bool((data.get("espacio") or {}).get("equipo")) or any(i.get("dim") for i in data["items"]),
+            "armado": bool((data.get("ensamble") or {}).get("piezas")),
+            "procedimiento": bool(data.get("procedimiento")), "riesgos": bool(data.get("riesgos")),
+            "mensajes": bool(data.get("mensajes"))}
 
 
 # ---------------------------------------------------------------- photos
@@ -423,6 +446,10 @@ def _raster(svg_path):
 
 
 def vistas(d, data):
+    if not (data.get("ensamble") or {}).get("piezas"):
+        data["vistas"] = {}
+        print("  vistas: sin ensamble, se omiten")
+        return data
     out = os.path.join(d, "assets", "vistas")
     os.makedirs(out, exist_ok=True)
     made = {}
@@ -453,12 +480,11 @@ def revisar(data):
             warns.append(f"{name}: falta {it['cargo_pendiente']}")
         if not (it.get("foto") or {}).get("archivo"):
             warns.append(f"{name}: sin foto local")
-        if it.get("potencia") is None and it.get("consume", True):
+        if c["modulos"]["consumo"] and it.get("potencia") is None and it.get("consume", True):
             warns.append(f"{name}: sin consumo declarado")
-    bad = {pv["nombre"] for pv in data.get("proveedores", []) if pv["veredicto"] in ("fraude", "evitar")}
-    for it in data["items"]:
-        if it.get("proveedor") in bad:
-            errors.append(f"{it['nombre']}: el proveedor {it['proveedor']} está marcado para evitar")
+    errors_pv, warns_pv = revisar_proveedores(data)
+    errors += errors_pv
+    warns += warns_pv
     for k in data.get("compatibilidad", []):
         if k["resultado"] == "no":
             errors.append(f"No encaja: {k['a']} con {k['b']} ({k['requisito']})")
@@ -470,10 +496,40 @@ def revisar(data):
     for s in c["escenarios"]:
         if caps.get("psu") and s["dc"] > caps["psu"] * 0.9:
             warns.append(f"{s['nombre']}: {s['dc']:.0f} W de carga pasan del 90 % de la fuente")
-        if s["pared"] > caps["circuito_continuo"]:
+        if caps.get("circuito_continuo") and s["pared"] > caps["circuito_continuo"]:
             errors.append(f"{s['nombre']}: {s['pared']:.0f} W en la pared pasan del 80 % del circuito")
         if caps.get("ups") and s["pared"] > caps["ups"]:
             warns.append(f"{s['nombre']}: {s['pared']:.0f} W en la pared pasan la capacidad del no-break")
+    return errors, warns
+
+
+def revisar_proveedores(data):
+    """Supplier gate (references/proveedores.md): a blocked verdict or a failed filter without a recorded
+    exception is an error; an item from a supplier nobody reviewed is a warning."""
+    errors, warns = [], []
+    pvs = data.get("proveedores", [])
+    if not pvs:
+        return errors, ["Sin revisión de proveedores: llena compra.json → proveedores (references/proveedores.md)"]
+    by_name = {}
+    for pv in pvs:
+        for n in [pv["nombre"]] + pv.get("alias", []):
+            by_name[n] = pv
+    for it in data["items"]:
+        pv = by_name.get(it.get("proveedor"))
+        if pv is None:
+            if it.get("estado") in ("listo-para-pagar", "pagado"):
+                warns.append(f"{it['nombre']}: el proveedor «{it.get('proveedor', '')}» no está en la revisión")
+            continue
+        if pv["veredicto"] in BLOQUEA:
+            errors.append(f"{it['nombre']}: el proveedor {pv['nombre']} está marcado «{pv['veredicto']}»")
+        failed = [f for f in FILTROS if (pv.get("filtros") or {}).get(f) == "no"]
+        if failed and not pv.get("excepcion"):
+            errors.append(f"{it['nombre']}: {pv['nombre']} no pasa {', '.join(failed)} y no hay excepción registrada")
+        pending = [f for f in FILTROS if (pv.get("filtros") or {}).get(f) == "por confirmar"]
+        if pending and it.get("estado") == "listo-para-pagar":
+            warns.append(f"{it['nombre']}: listo para pagar con {', '.join(pending)} por confirmar en {pv['nombre']}")
+        if pv.get("alertas"):
+            errors.append(f"{pv['nombre']}: alertas {pv['alertas']} (cualquiera descarta)")
     return errors, warns
 
 
@@ -482,6 +538,9 @@ def excel(d, data):
     c = data["calculo"]
     slug = data["slug"]
     wb = Workbook(data["titulo"], "explicar")
+    mon = money(data)
+    cur = '"' + mon["simbolo"] + '"#,##0'
+    mods = c["modulos"]
     wb.style("titulo", bold=True, size=16)
     wb.style("sub", color="52525b", wrap=True)
     wb.style("head", bold=True, color="ffffff", fill="18181b", wrap=True, valign="center")
@@ -489,17 +548,17 @@ def excel(d, data):
     wb.style("num", base="cell", numfmt="#,##0")
     wb.style("w", base="cell", numfmt='#,##0" W"')
     wb.style("mm", base="cell", numfmt='#,##0" mm"')
-    wb.style("mxn", base="cell", numfmt='"$"#,##0.00')
+    wb.style("mxn", base="cell", numfmt=cur + ".00")
     wb.style("mxn-b", base="mxn", bold=True, fill="f4f4f5")
     wb.style("total-label", base="cell", bold=True, fill="f4f4f5")
     wb.style("link", base="cell", color="c2410c", underline=True)
     wb.style("input", base="cell", fill="fff7ed", bold=True)
-    wb.style("input-mxn", base="input", numfmt='"$"#,##0.00')
+    wb.style("input-mxn", base="input", numfmt=cur + ".00")
     wb.style("ok", base="cell", fill="dcfce7")
     wb.style("warn", base="cell", fill="fef3c7")
     wb.style("bad", base="cell", fill="fee2e2", bold=True)
     wb.style("kpi", bold=True, size=14)
-    wb.style("kpi-mxn", base="kpi", numfmt='"$"#,##0')
+    wb.style("kpi-mxn", base="kpi", numfmt=cur)
     wb.style("label", color="52525b")
     state_style = {"ok": "ok", "confirmar": "warn", "riesgo": "warn", "no": "bad",
                    "por-confirmar": "warn", "listo-para-pagar": "ok", "pagado": "ok", "recibido": "ok",
@@ -524,26 +583,32 @@ def excel(d, data):
     for s in c["escenarios"]:
         kpis.append((f"Consumo: {s['nombre']}", {"v": s["pared"], "s": "kpi"}, f"W en la pared ({s['dc']:.0f} W DC)"))
     sp = c["espacio"]
-    kpis.append(("Espacio en piso con holguras", {"v": sp["area_m2"], "s": "kpi"},
-                 f"m²: {sp['ancho']} × {sp['fondo']} mm; alto libre {sp['alto']} mm"))
-    kpis.append(("Peso del equipo armado", {"v": c["peso_kg"], "s": "kpi"}, "kg aprox. (suma de fichas)"))
+    if sp:
+        kpis.append(("Espacio en piso con holguras", {"v": sp["area_m2"], "s": "kpi"},
+                     f"m²: {sp['ancho']} × {sp['fondo']} mm; alto libre {sp['alto']} mm"))
+    if c["peso_kg"]:
+        kpis.append(("Peso total", {"v": c["peso_kg"], "s": "kpi"}, "kg aprox. (suma de fichas)"))
     cc = c["compat"]
-    kpis.append(("Compatibilidades", {"v": f"{cc['ok']} ok · {cc['confirmar']} por confirmar · "
-                                          f"{cc['riesgo']} riesgo · {cc['no']} no", "s": "kpi"}, "ver hoja Compatibilidad"))
+    if mods["compatibilidad"]:
+        kpis.append(("Compatibilidades", {"v": f"{cc['ok']} ok · {cc['confirmar']} por confirmar · "
+                                              f"{cc['riesgo']} riesgo · {cc['no']} no", "s": "kpi"}, "ver hoja Compatibilidad"))
     for label, val, note in kpis:
         ws.row([{"v": label, "s": "label"}, val, {"v": note, "s": "sub"}], height=22)
     ws.blank()
     ws.row([{"v": "Hojas", "s": "head"}, {"v": "", "s": "head"}, {"v": "Qué contiene", "s": "head"}])
-    for name, what in (("Compras", "Lista por lote con foto, cantidad, precios, total, proveedor, estado y pago"),
-                       ("Proveedores", "Reputación verificada de cada vendedor: dominio, reseñas, pagos y veredicto"),
-                       ("Cotizaciones", "Alternativas vistas por componente y por qué no se eligieron"),
-                       ("Compatibilidad", "Cada par que debe encajar, con su medida y fuente"),
-                       ("Consumo", "Watts por escenario, capacidad de fuente, no-break y circuito; costo mensual editable"),
-                       ("Espacio", "Medidas de cada pieza, holguras y vistas a escala"),
-                       ("Procedimiento", "Pasos en orden con criterio de aceptación y plazo"),
-                       ("Riesgos", "Qué puede salir mal y cómo se mitiga"),
-                       ("Mensajes", "Textos listos para pedir confirmación a cada proveedor"),
-                       ("Fuentes", "Fichas y páginas usadas")):
+    sheets = (("Compras", "Lista por lote con foto, cantidad, precios, total, proveedor, estado y pago", True),
+              ("Proveedores", "Filtros F1–F7, alertas, veredicto y cómo comprar seguro con cada vendedor", mods["proveedores"]),
+              ("Cotizaciones", "Alternativas vistas por pieza y por qué no se eligieron", True),
+              ("Compatibilidad", "Cada par que debe encajar, con su medida y fuente", mods["compatibilidad"]),
+              ("Consumo", "Watts por escenario contra fuente, respaldo y circuito; costo mensual editable", mods["consumo"]),
+              ("Espacio", "Medidas de cada pieza, holguras y vistas a escala", mods["espacio"]),
+              ("Procedimiento", "Pasos en orden con criterio de aceptación y plazo", mods["procedimiento"]),
+              ("Riesgos", "Qué puede salir mal y cómo se mitiga", mods["riesgos"]),
+              ("Mensajes", "Textos listos para pedir confirmación a cada proveedor", mods["mensajes"]),
+              ("Fuentes", "Fichas y páginas usadas", True))
+    for name, what, on in sheets:
+        if not on:
+            continue
         ws.row([{"v": name, "s": "cell"}, {"v": "", "s": "cell"}, {"v": what, "s": "cell"}])
     del first_kpi
 
@@ -586,15 +651,20 @@ def excel(d, data):
 
     # -- Proveedores
     if data.get("proveedores"):
-        ws = wb.sheet("Proveedores", widths=[26, 22, 16, 60, 34, 40], freeze="A2")
-        ws.row([{"v": h, "s": "head"} for h in ("Proveedor", "Para qué", "Veredicto", "Evidencia", "Cómo comprar seguro",
-                                                "Fuente")], height=26)
-        sev = {"confiable": "ok", "riesgo-medio": "warn", "riesgo-alto": "bad", "evitar": "bad", "fraude": "bad"}
+        ws = wb.sheet("Proveedores", widths=[26, 20, 16] + [7] * 7 + [10, 52, 34, 30, 12], freeze="B2")
+        ws.row([{"v": h, "s": "head"} for h in ["Proveedor", "Para qué", "Veredicto"] + FILTROS +
+                ["Alertas", "Evidencia", "Cómo comprar seguro / excepción", "Fuente", "Revisado"]], height=26)
+        fsev = {"pasa": "ok", "no": "bad", "por confirmar": "warn"}
         for pv in data["proveedores"]:
+            fl = pv.get("filtros") or {}
+            cond = " ".join(x for x in (pv.get("condiciones", ""), f"Excepción: {pv['excepcion']}" if pv.get("excepcion") else "") if x)
             ws.row([link(pv["nombre"], pv.get("sitio")), {"v": pv.get("para", ""), "s": "cell"},
-                    {"v": VEREDICTO.get(pv["veredicto"], pv["veredicto"]), "s": sev.get(pv["veredicto"], "cell")},
-                    {"v": pv.get("evidencia", ""), "s": "cell"}, {"v": pv.get("condiciones", ""), "s": "cell"},
-                    link(pv.get("fuente_nombre") or pv.get("fuente", ""), pv.get("fuente"))], height=92)
+                    {"v": VEREDICTO.get(pv["veredicto"], pv["veredicto"]), "s": VEREDICTO_SEV.get(pv["veredicto"], "cell")}] +
+                   [{"v": fl.get(f, ""), "s": fsev.get(fl.get(f), "cell")} for f in FILTROS] +
+                   [{"v": pv.get("alertas", ""), "s": "bad" if pv.get("alertas") else "cell"},
+                    {"v": pv.get("evidencia", ""), "s": "cell"}, {"v": cond, "s": "cell"},
+                    link(pv.get("fuente_nombre") or pv.get("fuente", ""), pv.get("fuente")),
+                    {"v": pv.get("revisado", data.get("fecha", "")), "s": "cell"}], height=80)
 
     # -- Cotizaciones
     ws = wb.sheet("Cotizaciones", widths=[26, 30, 14, 16, 24, 46], freeze="A2")
@@ -609,6 +679,20 @@ def excel(d, data):
                     link(alt.get("proveedor", ""), alt.get("url")), {"v": alt.get("nota", ""), "s": "cell"}], height=34)
 
     # -- Compatibilidad
+    if mods["compatibilidad"]:
+        excel_compat(wb, data, link, state_style)
+    if mods["consumo"]:
+        excel_consumo(wb, data, c)
+    if mods["espacio"]:
+        excel_espacio(wb, d, data, c)
+    excel_resto(wb, data, link)
+    path = os.path.join(d, f"{slug}.xlsx")
+    wb.save(path)
+    print(f"  excel: {path}")
+    return path
+
+
+def excel_compat(wb, data, link, state_style):
     ws = wb.sheet("Compatibilidad", widths=[24, 24, 34, 12, 12, 9, 16, 40, 26], freeze="A2")
     ws.row([{"v": h, "s": "head"} for h in ("Pieza A", "Pieza B", "Requisito", "Medida", "Límite", "Unidad",
                                             "Resultado", "Detalle", "Fuente")], height=26)
@@ -629,13 +713,15 @@ def excel(d, data):
                 {"v": m.get("unidad", "") if m else "", "s": "cell"}, res,
                 {"v": k.get("detalle", ""), "s": "cell"}, link(src.get("nombre", ""), src.get("url"))], height=48)
 
-    # -- Consumo
+
+
+def excel_consumo(wb, data, c):
     ws = wb.sheet("Consumo", widths=[34, 14, 10, 14, 30, 20], freeze="A2")
     e = data["energia"]
     ws.row([{"v": "Supuestos editables (celdas naranjas)", "s": "head"}] + [{"v": "", "s": "head"}] * 5)
     r_eff = ws.row([{"v": "Eficiencia de la fuente", "s": "cell"}, {"v": e["eficiencia"], "s": "input"},
                     {"v": "", "s": "cell"}, {"v": "", "s": "cell"}, {"v": e.get("eficiencia_nota", ""), "s": "sub"}])
-    r_tar = ws.row([{"v": "Tarifa marginal CFE con IVA ($/kWh)", "s": "cell"},
+    r_tar = ws.row([{"v": "Tarifa eléctrica marginal con impuestos (por kWh)", "s": "cell"},
                     {"v": e.get("tarifa") or 0, "s": "input-mxn"}, {"v": "", "s": "cell"}, {"v": "", "s": "cell"},
                     {"v": "Cópiala de tu recibo; con 0 no se calcula costo", "s": "sub"}])
     r_cop = ws.row([{"v": "COP del aire acondicionado", "s": "cell"}, {"v": e.get("cop_ac") or 3, "s": "input"},
@@ -688,7 +774,10 @@ def excel(d, data):
                  "v": p["costo_mes"] if p["costo_mes"] is not None else "Captura tarifa", "s": "mxn"},
                 {"v": "", "s": "cell"}])
 
-    # -- Espacio
+
+
+def excel_espacio(wb, d, data, c):
+    sp = c["espacio"]
     ws = wb.sheet("Espacio", widths=[30, 12, 12, 12, 10, 40], freeze="A2")
     ws.row([{"v": h, "s": "head"} for h in ("Pieza", "Largo mm", "Ancho mm", "Alto mm", "Peso kg", "Fuente / nota")], height=26)
     for it in data["items"]:
@@ -699,16 +788,17 @@ def excel(d, data):
                 {"v": dm.get("h", ""), "s": "num"}, {"v": dm.get("peso_kg", ""), "s": "cell"},
                 {"v": dm.get("fuente", ""), "s": "sub"}], height=30)
     ws.blank()
-    g, h = data["espacio"]["equipo"], data["espacio"]["holguras"]
-    ws.row([{"v": "Huella con holguras", "s": "head"}] + [{"v": "", "s": "head"}] * 5)
-    for label, val in (("Frente libre (mm)", h["frente"]), ("Atrás libre (mm)", h["atras"]),
-                       ("Lados libres (mm)", f"{h['izq']} / {h['der']}"), ("Arriba libre (mm)", h.get("arriba", 0))):
-        ws.row([{"v": label, "s": "cell"}, {"v": val, "s": "input"}])
-    ws.row([{"v": "Ancho total (mm)", "s": "total-label"}, {"v": sp["ancho"], "s": "num"}])
-    ws.row([{"v": "Fondo total (mm)", "s": "total-label"}, {"v": sp["fondo"], "s": "num"}])
-    ws.row([{"v": "Área en piso (m²)", "s": "total-label"}, {"v": sp["area_m2"], "s": "cell"}])
-    ws.row([{"v": "Área con equipo adicional (m²)", "s": "total-label"}, {"v": sp["area_total_m2"], "s": "cell"}])
-    ws.blank()
+    if sp:
+        h = {"frente": 0, "atras": 0, "izq": 0, "der": 0, "arriba": 0, **data["espacio"].get("holguras", {})}
+        ws.row([{"v": "Huella con holguras", "s": "head"}] + [{"v": "", "s": "head"}] * 5)
+        for label, val in (("Frente libre (mm)", h["frente"]), ("Atrás libre (mm)", h["atras"]),
+                           ("Lados libres (mm)", f"{h['izq']} / {h['der']}"), ("Arriba libre (mm)", h["arriba"])):
+            ws.row([{"v": label, "s": "cell"}, {"v": val, "s": "input"}])
+        ws.row([{"v": "Ancho total (mm)", "s": "total-label"}, {"v": sp["ancho"], "s": "num"}])
+        ws.row([{"v": "Fondo total (mm)", "s": "total-label"}, {"v": sp["fondo"], "s": "num"}])
+        ws.row([{"v": "Área en piso (m²)", "s": "total-label"}, {"v": sp["area_m2"], "s": "cell"}])
+        ws.row([{"v": "Área con equipo adicional (m²)", "s": "total-label"}, {"v": sp["area_total_m2"], "s": "cell"}])
+        ws.blank()
     for name, label in (("lateral", "Vista lateral a escala"), ("3d", "Vista 3D esquemática a escala"),
                         ("planta", "Planta a escala")):
         png = ((data.get("vistas") or {}).get(name) or {}).get("png")
@@ -718,33 +808,34 @@ def excel(d, data):
             for _ in range(27):
                 ws.row([])
 
-    # -- Procedimiento
-    ws = wb.sheet("Procedimiento", widths=[6, 18, 46, 46, 18, 16], freeze="A2")
-    ws.row([{"v": h, "s": "head"} for h in ("Paso", "Fase", "Qué hacer", "Cómo sé que quedó", "Plazo", "Estado")], height=26)
-    first = ws.next_row
-    for n, p in enumerate(data.get("procedimiento", []), 1):
-        ws.row([{"v": n, "s": "num"}, {"v": p["fase"], "s": "cell"}, {"v": p["accion"], "s": "cell"},
-                {"v": p.get("criterio", ""), "s": "cell"}, {"v": p.get("plazo", ""), "s": "cell"},
-                {"v": "Pendiente", "s": "cell"}], height=62)
+
+
+def excel_resto(wb, data, link):
     if data.get("procedimiento"):
+        ws = wb.sheet("Procedimiento", widths=[6, 18, 46, 46, 18, 16], freeze="A2")
+        ws.row([{"v": h, "s": "head"} for h in ("Paso", "Fase", "Qué hacer", "Cómo sé que quedó", "Plazo", "Estado")], height=26)
+        first = ws.next_row
+        for n, p in enumerate(data["procedimiento"], 1):
+            ws.row([{"v": n, "s": "num"}, {"v": p["fase"], "s": "cell"}, {"v": p["accion"], "s": "cell"},
+                    {"v": p.get("criterio", ""), "s": "cell"}, {"v": p.get("plazo", ""), "s": "cell"},
+                    {"v": "Pendiente", "s": "cell"}], height=62)
         ws.validation(f"F{first}:F{ws.next_row - 1}", ["Pendiente", "En curso", "Hecho", "Bloqueado"])
 
-    # -- Riesgos
-    ws = wb.sheet("Riesgos", widths=[44, 13, 13, 60], freeze="A2")
-    ws.row([{"v": h, "s": "head"} for h in ("Riesgo", "Probabilidad", "Impacto", "Mitigación")], height=26)
-    for rk in data.get("riesgos", []):
+    if data.get("riesgos"):
+        ws = wb.sheet("Riesgos", widths=[44, 13, 13, 60], freeze="A2")
+        ws.row([{"v": h, "s": "head"} for h in ("Riesgo", "Probabilidad", "Impacto", "Mitigación")], height=26)
         sev = {"alta": "bad", "media": "warn", "baja": "ok"}
-        ws.row([{"v": rk["riesgo"], "s": "cell"}, {"v": rk["prob"], "s": sev.get(rk["prob"], "cell")},
-                {"v": rk["impacto"], "s": sev.get(rk["impacto"], "cell")}, {"v": rk["mitigacion"], "s": "cell"}], height=48)
+        for rk in data["riesgos"]:
+            ws.row([{"v": rk["riesgo"], "s": "cell"}, {"v": rk["prob"], "s": sev.get(rk["prob"], "cell")},
+                    {"v": rk["impacto"], "s": sev.get(rk["impacto"], "cell")}, {"v": rk["mitigacion"], "s": "cell"}], height=48)
 
-    # -- Mensajes
-    ws = wb.sheet("Mensajes", widths=[26, 22, 100], freeze="A2")
-    ws.row([{"v": h, "s": "head"} for h in ("Proveedor", "Canal", "Mensaje listo para enviar")], height=26)
-    for m in data.get("mensajes", []):
-        ws.row([link(m["proveedor"], m.get("url")), {"v": m.get("canal", ""), "s": "cell"},
-                {"v": m["texto"], "s": "cell"}], height=max(60, 15 * (len(m["texto"]) // 95 + 2)))
+    if data.get("mensajes"):
+        ws = wb.sheet("Mensajes", widths=[26, 22, 100], freeze="A2")
+        ws.row([{"v": h, "s": "head"} for h in ("Proveedor", "Canal", "Mensaje listo para enviar")], height=26)
+        for m in data["mensajes"]:
+            ws.row([link(m["proveedor"], m.get("url")), {"v": m.get("canal", ""), "s": "cell"},
+                    {"v": m["texto"], "s": "cell"}], height=max(60, 15 * (len(m["texto"]) // 95 + 2)))
 
-    # -- Fuentes
     ws = wb.sheet("Fuentes", widths=[44, 80, 30], freeze="A2")
     ws.row([{"v": h, "s": "head"} for h in ("Fuente", "Enlace", "Para qué")], height=26)
     for f in data.get("fuentes", []):
@@ -755,11 +846,6 @@ def excel(d, data):
         if ph.get("pagina") or ph.get("url"):
             ws.row([{"v": f"Foto: {it['nombre']}", "s": "cell"}, link(ph.get("pagina") or ph["url"], ph.get("pagina") or ph["url"]),
                     {"v": ph.get("licencia", "Foto del vendedor; uso de referencia"), "s": "cell"}])
-
-    path = os.path.join(d, f"{slug}.xlsx")
-    wb.save(path)
-    print(f"  excel: {path}")
-    return path
 
 
 # ---------------------------------------------------------------- page

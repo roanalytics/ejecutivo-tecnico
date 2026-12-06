@@ -15,7 +15,7 @@ Variety comes from inside the system, not from new palettes: a template per kind
 | A plan | `assets/plantilla-plan.html` | Goal and success → phases → what depends on what → risks → what you decide |
 | One real case followed end to end | `assets/plantilla-recorrido.html` | The story spine in [estandar.md](estandar.md) |
 | Metrics, rankings, comparisons | `assets/plantilla-datos.html` | [datos.md](datos.md) |
-| What to buy, how it fits, power and space | `assets/plantilla-compra.html` (app page) | [compra.md](compra.md) |
+| What to buy and from whom; how it fits, power and space when they apply | `assets/plantilla-compra.html` (app page) | [compra.md](compra.md) |
 
 The first three are **app pages**: they load `assets/figuras.css` + `assets/complementos.css` and `assets/figuras.js` + `assets/complementos.js`. `plantilla.html` is the earlier system page (drawer and section comment links); keep it for reference, build new pages on the app templates.
 

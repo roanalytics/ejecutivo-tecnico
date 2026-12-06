@@ -8,10 +8,16 @@ if (!src) return;
 const D = JSON.parse(src.textContent || '{}');
 const C = D.calculo || {};
 const $ = s => document.querySelector(s);
-const MXN = new Intl.NumberFormat('es-MX', {style: 'currency', currency: 'MXN', maximumFractionDigits: 0});
-const MXN2 = new Intl.NumberFormat('es-MX', {style: 'currency', currency: 'MXN', minimumFractionDigits: 2});
-const N = new Intl.NumberFormat('es-MX', {maximumFractionDigits: 1});
-const W0 = new Intl.NumberFormat('es-MX', {maximumFractionDigits: 0});
+const MON = Object.assign({codigo: 'MXN', locale: 'es-MX'}, D.moneda || {});
+const MXN = new Intl.NumberFormat(MON.locale, {style: 'currency', currency: MON.codigo, maximumFractionDigits: 0});
+const MXN2 = new Intl.NumberFormat(MON.locale, {style: 'currency', currency: MON.codigo, minimumFractionDigits: 2});
+const N = new Intl.NumberFormat(MON.locale, {maximumFractionDigits: 1});
+const W0 = new Intl.NumberFormat(MON.locale, {maximumFractionDigits: 0});
+// optional modules: a section whose data is absent is removed before complementos.js builds the index
+const MOD = C.modulos || {};
+const SECCION = {proveedores: 'proveedores', compatibilidad: 'compat', consumo: 'consumo', espacio: 'espacio', armado: 'armado',
+  procedimiento: 'pasos', riesgos: 'riesgos', mensajes: 'mensajes'};
+for (const [m, id] of Object.entries(SECCION)) if (C.modulos && !MOD[m]) document.getElementById(id)?.remove();
 const ESTADO = {'por-confirmar': 'Por confirmar', 'listo-para-pagar': 'Listo para pagar', pagado: 'Pagado', recibido: 'Recibido',
   probado: 'Probado', devuelto: 'Devuelto', ok: 'Compatible', confirmar: 'Por confirmar', riesgo: 'Riesgo', no: 'No compatible'};
 
@@ -111,15 +117,23 @@ if (vw && D.vistas) {
 }
 
 // supplier due diligence
-const VER = {confiable: ['ok', 'Confiable'], 'riesgo-medio': ['confirmar', 'Riesgo medio'], 'riesgo-alto': ['riesgo', 'Riesgo alto'],
+const VER = {aprobado: ['ok', 'Aprobado'], confiable: ['ok', 'Confiable'], 'aprobado-con-condiciones': ['confirmar', 'Con condiciones'],
+  'riesgo-medio': ['confirmar', 'Riesgo medio'], riesgo: ['riesgo', 'Riesgo'], 'riesgo-alto': ['riesgo', 'Riesgo alto'],
   evitar: ['no', 'Evitar'], fraude: ['no', 'Fraude probable']};
+const FILT = ['F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7'];
+const filtros = f => {
+  if (!f) return null;
+  const no = FILT.filter(k => f[k] === 'no'), pend = FILT.filter(k => f[k] === 'por confirmar');
+  return h('small', null, no.length ? `No pasa ${no.join(', ')}` : pend.length ? `Por confirmar ${pend.join(', ')}` : 'Pasa F1–F7');
+};
 fill('#compra-proveedores', h('table', {class: 'ex-compare'},
   h('thead', null, h('tr', null, ['Proveedor', 'Veredicto', 'Por qué', 'Cómo comprar'].map(t => h('th', {scope: 'col'}, t)))),
   h('tbody', null, (D.proveedores || []).map(p => h('tr', {'data-c-label': 'Proveedor ' + p.nombre},
     h('th', {scope: 'row'}, link(p.nombre, p.sitio), p.para && h('small', null, p.para)),
-    h('td', null, h('span', {class: 'ex-state', 'data-s': (VER[p.veredicto] || [])[0] || p.veredicto}, (VER[p.veredicto] || [])[1] || p.veredicto)),
+    h('td', null, h('span', {class: 'ex-state', 'data-s': (VER[p.veredicto] || [])[0] || p.veredicto}, (VER[p.veredicto] || [])[1] || p.veredicto),
+      filtros(p.filtros), p.alertas && h('small', null, 'Alertas ' + p.alertas)),
     h('td', null, p.evidencia, p.fuente && h('small', null, link(p.fuente_nombre || 'Fuente', p.fuente))),
-    h('td', null, p.condiciones || '—'))))));
+    h('td', null, p.condiciones || '—', p.excepcion && h('small', null, 'Excepción: ' + p.excepcion)))))));
 
 // compatibility table
 fill('#compra-compat', h('table', {class: 'ex-compare'},

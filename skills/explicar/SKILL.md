@@ -1,10 +1,10 @@
 ---
 name: explicar
-description: "Trigger: explícamelo, explícame, no entendí, en qué vamos, cómo vamos, qué falta, reporte de avance, diagrama, página visual, lista de compras, cotización, armado, exportar a Excel. Technical-executive explanations, progress reports and visual pages."
+description: "Trigger: explícamelo, explícame, no entendí, en qué vamos, cómo vamos, qué falta, reporte de avance, diagrama, página visual, lista de compras, cotización, qué compro, dónde lo compro, proveedor confiable, armado, exportar a Excel. Technical-executive explanations, progress reports and visual pages."
 license: MIT
 metadata:
   author: "ejecutivo-tecnico"
-  version: "1.4"
+  version: "1.5"
 ---
 
 ## Activation Contract
@@ -34,7 +34,7 @@ Use when explaining a project, system or concept to the user, when they ask how 
 | A flow, process or steps, as a page | App page `assets/plantilla-flujo.html`. |
 | A plan, as a page | App page `assets/plantilla-plan.html`. |
 | One real case followed end to end | Story page `assets/plantilla-recorrido.html`, spine in `references/estandar.md`. |
-| What to buy, where, prices, how it fits, power, space, export to Excel | Purchase page `assets/plantilla-compra.html` + `scripts/compra.py construir`: [references/compra.md](references/compra.md). Durable: in the user's repository. |
+| What to buy, where, prices, how it fits, power, space, export to Excel (any purchase: computers, workshop, vehicle, home) | Purchase page `assets/plantilla-compra.html` + `scripts/compra.py construir`: [references/compra.md](references/compra.md). Every supplier first passes [references/proveedores.md](references/proveedores.md). Durable: in the user's repository. |
 | Document or analyse a system the user owns | Durable docs in that repository, not a temporary page. |
 | Metrics, rankings or comparisons to show | Data report page: [references/datos.md](references/datos.md). |
 | A choice only the user can make | Recommendation, comparison table, then options (AskUserQuestion, or options in the page). |
@@ -60,6 +60,7 @@ Required decisions first, then the answer, report or page link. Replies in es-MX
 - [references/diagramas.md](references/diagramas.md): diagram rules and type guide.
 - [assets/plantilla-concepto.html](assets/plantilla-concepto.html), [assets/plantilla-flujo.html](assets/plantilla-flujo.html), [assets/plantilla-plan.html](assets/plantilla-plan.html) with [assets/complementos.css](assets/complementos.css) and [assets/complementos.js](assets/complementos.js): app pages with depth levels, detail and comment tooltips, quick navigation and the new figure types.
 - [assets/plantilla-recorrido.html](assets/plantilla-recorrido.html) with [assets/figuras.css](assets/figuras.css) and [assets/figuras.js](assets/figuras.js): the story page and its declarative figure kit (a copy of the Delfos atlas kit; re-copy it when the atlas changes).
-- [references/compra.md](references/compra.md): purchase and assembly page, `compra.json` schema, Excel export (`scripts/xlsx.py`), photos and to-scale views.
+- [references/compra.md](references/compra.md): purchase page, optional modules and profiles, `compra.json` schema, Excel export (`scripts/xlsx.py`), photos and to-scale views.
+- [references/proveedores.md](references/proveedores.md): supplier due diligence (filters F1–F7, alerts A1–A12), enforced by `compra.py revisar`.
 - [references/datos.md](references/datos.md): data report components, chart rules and thumbnails.
 - [assets/diagramas/](assets/diagramas/): reference compositions adapted from diagram-design (MIT, [references/LICENSE-diagram-design.txt](references/LICENSE-diagram-design.txt)).
