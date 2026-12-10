@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meridian · Cómo funciona y cómo vamos</title>
+<style>
+@font-face{font-family:"Geist";font-weight:100 900;font-display:swap;src:url("assets/fonts/geist.woff2") format("woff2")}
+:root{
+  --paper:#ffffff;--paper-2:#f4f4f5;--paper-3:#fafafa;--ink:#18181b;--ink-2:#3f3f46;--muted:#52525b;--line:#a1a1aa;
+  --rule:rgba(24,24,27,.10);--rule-strong:rgba(24,24,27,.22);
+  --accent:#c2410c;--accent-hover:#9a3412;--accent-tint:rgba(194,65,12,.07);--on-accent:#ffffff;
+  --strip-link:#fdba74;--tag-bg:#f4f4f5;--tag-fg:#3f3f46;
+  --bar:64px;--strip:48px;--drawer:460px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + var(--strip) + 24px)}
+body{font:400 16px/1.6 "Geist",system-ui,sans-serif;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+::selection{background:var(--accent);color:var(--on-accent)}
+a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--accent-hover);text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.px{width:32px;height:32px;shape-rendering:crispEdges;display:block;flex:none}
+.g{width:16px;height:16px;shape-rendering:crispEdges;display:inline-block;flex:none;vertical-align:-3px}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:40;height:var(--bar);display:flex;align-items:center;gap:24px;padding:0 32px;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--rule)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:650;letter-spacing:-0.01em;white-space:nowrap}
+.brand .px{width:20px;height:20px}
+.brand span{font-weight:400;color:var(--muted)}
+.right{margin-left:auto;display:flex;align-items:center;gap:12px}
+.ghost{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border:1px solid var(--rule-strong);border-radius:8px;background:transparent;font-weight:500;font-size:15px}
+.ghost:hover{border-color:var(--accent);color:var(--accent)}
+.send{display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 18px;border:0;border-radius:8px;background:var(--accent);color:var(--on-accent);font-weight:600;font-size:15px}
+.send:hover{background:var(--accent-hover)}
+.send[disabled]{opacity:.55;cursor:default}
+
+/* required strip */
+.strip{position:sticky;top:var(--bar);z-index:39;display:flex;align-items:center;gap:20px;flex-wrap:wrap;min-height:var(--strip);padding:8px 32px;background:var(--ink);color:#fafafa;font-size:15px}
+.strip strong{font-weight:650}
+.strip a{color:var(--strip-link);font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.strip.done{background:var(--paper-2);color:var(--ink)}
+.strip.done a{color:var(--accent)}
+.st{font-size:12px;font-weight:600;padding:2px 8px;border-radius:4px;background:rgba(127,127,127,.22);color:inherit;text-decoration:none;white-space:nowrap}
+.st.ok{background:transparent;box-shadow:inset 0 0 0 1px currentColor}
+
+/* shell: index + content */
+.shell{display:grid;grid-template-columns:236px minmax(0,1fr);gap:64px;max-width:1340px;margin:0 auto;padding:0 32px}
+.toc{position:sticky;top:calc(var(--bar) + var(--strip));align-self:start;padding:56px 0 32px;max-height:calc(100vh - var(--bar) - var(--strip));overflow:auto}
+.toc-h{font-size:13px;font-weight:600;color:var(--muted);margin:0 0 14px 25px}
+.toc ol{list-style:none;position:relative;display:grid;gap:4px}
+.toc ol::before{content:"";position:absolute;left:5px;top:16px;bottom:16px;border-left:1px solid var(--rule-strong)}
+.toc a{text-decoration:none;color:var(--muted)}
+.toc a.top{position:relative;display:flex;align-items:flex-start;gap:14px;padding:6px 8px 6px 0;border-radius:6px}
+.toc a.top b{display:block;font-size:15px;font-weight:500;line-height:1.35}
+.toc a.top small{display:block;font-size:13px;color:var(--muted);line-height:1.4;margin-top:2px}
+.toc a.top .m{width:11px;height:11px;margin-top:5px;background:var(--paper);border:1.5px solid var(--line);flex:none;position:relative;z-index:1;transition:background-color .15s,border-color .15s}
+.toc a.top:hover b{color:var(--ink)}
+.toc a.top:hover .m{border-color:var(--ink)}
+.toc li.on > a.top b{color:var(--ink);font-weight:600}
+.toc li.on > a.top .m{background:var(--ink);border-color:var(--ink)}
+.toc a.top .count{margin-left:auto;margin-top:2px}
+.toc .need > a.top b{color:var(--ink);font-weight:600}
+.toc .need > a.top .m{background:var(--ink);border-color:var(--ink);box-shadow:0 0 0 3px var(--paper),0 0 0 4px var(--ink)}
+.toc .parts{list-style:none;display:none;margin:2px 0 6px 25px;padding-left:12px;border-left:1px solid var(--rule-strong)}
+.toc li.on > .parts{display:grid;gap:2px}
+.toc .parts a{display:block;font-size:14px;padding:4px 8px;border-radius:6px}
+.toc .parts a:hover{color:var(--ink);background:var(--paper-2)}
+.toc .parts a.here{color:var(--ink);font-weight:600}
+.toc .subs{list-style:none;margin:4px 0 8px 25px;display:grid;gap:4px}
+.toc .subs a{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;padding:6px 10px;border-radius:6px;background:var(--paper-2);color:var(--ink)}
+.toc .subs a:hover{background:var(--accent-tint)}
+.toc .subs .st{background:var(--ink);color:#fff}
+.toc .subs .st.ok{background:transparent;color:var(--ink)}
+.toc-foot{margin:18px 0 0 25px;font-size:13px;color:var(--muted);line-height:1.5}
+.count{min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--ink);color:#fff;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.count[hidden]{display:none}
+
+/* page */
+main{min-width:0;padding-bottom:140px}
+.page-head{padding:64px 0 56px}
+h1,h2{font-weight:650;letter-spacing:-0.03em;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(2.25rem,3.2vw,3.1rem)}
+h2{font-size:clamp(1.6rem,2.2vw,2rem)}
+h3{font-size:19px;font-weight:600;letter-spacing:-0.015em}
+.lede{font-size:19px;line-height:1.55;color:var(--muted);margin-top:16px;max-width:64ch}
+.sec{padding:64px 0;border-top:1px solid var(--rule-strong)}
+.sec-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.sub{color:var(--muted);margin-top:10px;max-width:68ch}
+.sec-foot{margin-top:40px;padding-top:20px;border-top:1px dashed var(--rule-strong)}
+.comment-btn{display:inline-flex;align-items:center;gap:8px;background:none;border:0;color:var(--accent);font-size:15px;font-weight:500}
+.comment-btn:hover{color:var(--accent-hover);text-decoration:underline;text-underline-offset:3px}
+.comment-btn small{color:var(--muted);font-weight:400}
+.comment{display:none;margin-top:14px;max-width:720px}
+.comment.on{display:block}
+textarea{width:100%;min-height:88px;border:1px solid var(--rule-strong);border-radius:8px;padding:12px 14px;background:var(--paper);resize:vertical;font-size:15px;line-height:1.5}
+textarea::placeholder{color:var(--muted)}
+textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+
+/* walkthrough bar (controls above the diagram) */
+.tour{margin-top:32px;border:1px solid var(--rule-strong);border-radius:12px;overflow:hidden}
+.tour-bar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px 16px;background:var(--paper-3);border-bottom:1px solid var(--rule)}
+.tour-bar h3{font-size:15px}
+.tour-bar .meta{font-size:14px;color:var(--muted)}
+.ctrl{margin-left:auto;display:flex;align-items:center;gap:10px}
+.ticks{display:flex;gap:5px;margin-right:6px}
+.ticks i{width:8px;height:8px;background:var(--rule-strong)}
+.ticks i.done{background:var(--ink-2)}
+.ticks i.now{background:var(--accent)}
+.btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:1px solid var(--rule-strong);border-radius:8px;background:var(--paper);font-weight:500;font-size:15px}
+.btn:hover:not([disabled]){border-color:var(--accent);color:var(--accent)}
+.btn[disabled]{opacity:.4;cursor:default}
+.step-text{padding:14px 16px;font-size:17px;line-height:1.55;min-height:3.4em}
+
+/* architecture */
+.arch{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);column-gap:80px;margin-top:40px}
+.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.wires path{fill:none;stroke:var(--line);stroke-width:1.5}
+.wires text{font:500 13px "Geist",sans-serif;fill:var(--muted)}
+.wires .lblbg{fill:var(--paper)}
+.col{display:flex;flex-direction:column;gap:20px;position:relative;z-index:1}
+.zone{font-size:14px;font-weight:600;color:var(--muted);height:24px}
+.zone small{font-weight:400}
+.node{position:relative;display:grid;grid-template-columns:32px minmax(0,1fr) 20px;gap:14px;align-items:center;min-height:96px;padding:16px 16px 16px 18px;text-align:left;background:var(--paper);border:1px solid var(--rule-strong);border-radius:10px;transition:border-color .15s,background-color .15s,box-shadow .15s}
+.node .name{display:block;font-size:16px;font-weight:600;letter-spacing:-0.01em;line-height:1.3}
+.node .desc{display:block;font-size:14px;color:var(--muted);line-height:1.4;margin-top:3px}
+.node .open{color:var(--accent);width:20px;height:20px}
+.node:hover{border-color:var(--accent);background:var(--accent-tint)}
+.node[aria-expanded="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--accent-tint)}
+.node.step::after{content:attr(data-step);position:absolute;top:-11px;left:14px;background:var(--ink);color:#fff;font-size:12px;font-weight:600;padding:1px 8px;border-radius:4px}
+.legend{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:28px;font-size:14px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend .g{color:var(--accent);width:20px;height:20px}
+.legend .ln{width:28px;height:0;border-top:1.5px solid var(--line);position:relative}
+.legend .ln::after{content:"";position:absolute;right:-1px;top:-5px;border:4px solid transparent;border-left:6px solid var(--line)}
+.legend .chip{font-style:normal;background:var(--ink);color:#fff;font-size:12px;font-weight:600;padding:1px 8px;border-radius:4px}
+
+/* sizes */
+.two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:56px;margin-top:36px;align-items:start}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{text-align:left;font-size:14px;font-weight:600;color:var(--muted);padding:0 16px 12px 0;border-bottom:1px solid var(--rule-strong)}
+td{padding:14px 16px 14px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+td:first-child{font-weight:600;white-space:nowrap}
+.rules{list-style:none;display:grid;gap:18px}
+.rules li{display:grid;grid-template-columns:16px 1fr;gap:12px;color:var(--muted)}
+.rules li b{color:var(--ink);font-weight:600}
+.rules .g{color:var(--ink-2);margin-top:4px}
+
+/* progress */
+.bluf{font-size:19px;line-height:1.5;margin-top:20px;max-width:64ch}
+.bluf b{font-weight:600}
+.chart{margin-top:32px;display:grid;gap:4px;max-width:1000px}
+.chart-cap{display:grid;grid-template-columns:230px minmax(0,1fr) 250px 20px;gap:20px;font-size:14px;color:var(--muted);padding:0 14px 6px}
+.row{width:100%;display:grid;grid-template-columns:230px minmax(0,1fr) 250px 20px;gap:20px;align-items:center;padding:14px;border:1px solid transparent;border-radius:10px;background:transparent;text-align:left;transition:border-color .15s,background-color .15s}
+.row:hover{border-color:var(--accent);background:var(--accent-tint)}
+.row[aria-expanded="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--accent-tint)}
+.row .name{font-weight:600}
+.track{display:block;height:12px;position:relative}
+.track::before{content:"";position:absolute;left:0;top:5px;width:100%;border-top:1px dashed var(--rule-strong)}
+.fill{display:block;position:relative;height:12px;background:var(--ink-2);border-radius:0 4px 4px 0}
+.fill.live{background:repeating-linear-gradient(135deg,var(--ink-2) 0 3px,transparent 3px 7px);box-shadow:inset 0 0 0 1px var(--ink-2)}
+.val{font-size:15px}
+.val small{display:block;color:var(--muted);font-size:14px}
+.row .g{color:var(--accent);width:20px;height:20px}
+.chart-note{font-size:14px;color:var(--muted);margin-top:10px;display:flex;align-items:center;gap:8px}
+.chart-note .g{color:var(--accent);width:20px;height:20px}
+.self{margin-top:32px;max-width:70ch;padding:20px 24px;background:var(--paper-2);border-radius:10px}
+.self h3{font-size:16px;margin-bottom:6px}
+.self p{color:var(--ink-2)}
+
+/* answers vs optional comments */
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:4px;background:var(--tag-bg);color:var(--tag-fg)}
+.tag.req{background:var(--ink);color:#fff}
+.answer{margin:24px 0 0;padding:48px;border:0;border-radius:16px;background:var(--paper-2)}
+.answer + .sec{border-top:0}
+.decision{margin-top:28px;padding:28px;background:var(--paper);border-radius:12px;border:1px solid var(--rule-strong)}
+.decision h3{font-size:22px;margin-bottom:8px;letter-spacing:-0.02em}
+.reco{color:var(--muted);max-width:72ch}
+.reco b{color:var(--ink);font-weight:600}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt label{display:block;height:100%;cursor:pointer;border:1px solid var(--rule-strong);border-radius:10px;padding:16px 18px;background:var(--paper);transition:border-color .15s,background-color .15s}
+.opt label:hover{border-color:var(--accent)}
+.opt label b{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px}
+.opt label span{display:block;font-size:14px;color:var(--muted);margin-top:6px;line-height:1.45}
+.opt input:checked+label{border-color:var(--accent);background:var(--accent-tint);box-shadow:inset 0 0 0 1px var(--accent)}
+.opt input:focus-visible+label{outline:2px solid var(--accent);outline-offset:2px}
+.mark{font-style:normal;width:16px;height:16px;border:1.5px solid var(--rule-strong);border-radius:50%;flex:none;display:inline-flex;align-items:center;justify-content:center}
+.opt input:checked+label .mark{border-color:var(--accent)}
+.opt input:checked+label .mark::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.opt.chip label{padding:9px 16px;border-radius:999px}
+.opts.inline{display:flex;flex-wrap:wrap}
+.rec{font-style:normal;display:inline-block;font-size:11px;font-weight:600;padding:1px 6px;border-radius:4px;background:var(--tag-bg);color:var(--tag-fg)}
+.opt label .rec{margin-bottom:8px;background:var(--ink);color:#fff}
+.flash{animation:flash 1.4s ease-out}
+@keyframes flash{0%{box-shadow:0 0 0 4px var(--accent-tint)}100%{box-shadow:0 0 0 0 transparent}}
+.final{margin-top:28px;display:grid;gap:14px;max-width:760px}
+.final .q{font-weight:600}
+.warn{display:none;align-items:center;gap:12px;flex-wrap:wrap;font-size:15px;padding:12px 16px;border-radius:8px;background:var(--accent-tint);border:1px solid var(--accent)}
+.warn.on{display:flex}
+.sendrow{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:6px}
+.status{font-size:15px;color:var(--muted)}
+
+/* drawer */
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:60;width:min(var(--drawer),100vw);background:var(--paper);border-left:1px solid var(--rule);box-shadow:-16px 0 40px rgba(24,24,27,.10);transform:translateX(104%);transition:transform .32s cubic-bezier(.16,1,.3,1);display:flex;flex-direction:column}
+.drawer:not(.open){visibility:hidden;box-shadow:none;transition:transform .32s cubic-bezier(.16,1,.3,1),visibility 0s .32s}
+.drawer.open{transform:none}
+.dr-head{display:flex;align-items:center;gap:14px;padding:22px 24px 18px;border-bottom:1px solid var(--rule)}
+.dr-head h2{font-size:22px;letter-spacing:-0.02em;flex:1;outline:none}
+.x{width:40px;height:40px;border:1px solid var(--rule-strong);border-radius:8px;background:transparent;display:inline-flex;align-items:center;justify-content:center}
+.x:hover{border-color:var(--accent);color:var(--accent)}
+.dr-body{padding:24px;overflow:auto;display:grid;gap:20px;align-content:start}
+.dr-body p{color:var(--ink-2)}
+.where{font-size:14px;color:var(--muted)}
+.facts{display:grid;grid-template-columns:132px 1fr;gap:10px 16px;font-size:15px}
+.facts dt{color:var(--muted)}
+.limit{padding:14px 16px;background:var(--paper-2);border-radius:8px;font-size:15px}
+.terms{display:grid;gap:14px}
+.terms dt{font-weight:600}
+.terms dd{color:var(--muted);font-size:15px}
+.dr-note{padding-top:16px;border-top:1px dashed var(--rule-strong);display:grid;gap:10px}
+.role{font-size:17px;color:var(--ink)!important;line-height:1.5}
+.inner-h{font-size:14px;font-weight:600;color:var(--muted)!important;margin-bottom:-8px}
+.inner{list-style:none;display:grid;gap:0;border:1px solid var(--rule-strong);border-radius:10px;overflow:hidden}
+.inner li{display:grid;gap:2px;padding:12px 16px;border-top:1px solid var(--rule)}
+.inner li:first-child{border-top:0}
+.inner b{font-weight:600;font-size:15px}
+.inner span{font-size:15px;color:var(--ink-2)}
+.inner small{font-size:13px;color:var(--muted)}
+.inner.steps{counter-reset:s;border:0;border-left:1.5px solid var(--line);border-radius:0;margin-left:6px}
+.inner.steps li{border-top:0;padding:4px 0 14px 20px;position:relative}
+.inner.steps li::before{content:"";position:absolute;left:-6px;top:10px;width:10px;height:10px;background:var(--paper);border:1.5px solid var(--ink-2)}
+.inner.steps li:last-child::before{background:var(--ink-2)}
+
+::-webkit-scrollbar{width:12px;height:12px}
+::-webkit-scrollbar-thumb{background:var(--rule-strong);border-radius:6px;border:3px solid var(--paper)}
+::-webkit-scrollbar-track{background:transparent}
+
+@media (max-width:1180px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .toc{display:none}
+  .arch{grid-template-columns:minmax(0,1fr);row-gap:28px}
+  .wires{display:none}
+  .two{grid-template-columns:minmax(0,1fr);gap:40px}
+  .chart-cap{display:none}
+  .row{grid-template-columns:minmax(0,1fr) 20px;gap:8px 16px}
+  .row .name,.row .track,.row .val{grid-column:1}.row .g{grid-column:2;grid-row:1}
+  .opts{grid-template-columns:minmax(0,1fr)}
+  .answer{padding:28px}
+}
+@media (max-width:640px){
+  .bar{padding:0 16px;gap:12px}.brand span,#terms-btn .lbl{display:none}
+  .strip{padding:8px 16px}
+  .shell{padding:0 16px}
+  .ctrl{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="px-op" viewBox="0 0 16 16"><path fill="currentColor" d="M6 1h4v1h-4zM5 2h1v1h-1zM10 2h1v1h-1zM5 3h1v1h-1zM10 3h1v1h-1zM5 4h1v1h-1zM10 4h1v1h-1zM6 5h4v1h-4zM4 7h8v1h-8zM3 8h1v1h-1zM12 8h1v1h-1zM2 9h1v1h-1zM13 9h1v1h-1zM2 10h1v1h-1zM13 10h1v1h-1zM2 11h1v1h-1zM13 11h1v1h-1zM2 12h1v1h-1zM13 12h1v1h-1zM2 13h12v1h-12z"/></symbol>
+<symbol id="px-core" viewBox="0 0 16 16"><path fill="currentColor" d="M2 1h12v1h-12zM1 2h1v1h-1zM14 2h1v1h-1zM1 3h1v1h-1zM4 3h2v1h-2zM14 3h1v1h-1zM1 4h1v1h-1zM14 4h1v1h-1zM2 5h12v1h-12zM1 6h1v1h-1zM14 6h1v1h-1zM1 7h1v1h-1zM4 7h2v1h-2zM14 7h1v1h-1zM1 8h1v1h-1zM14 8h1v1h-1zM2 9h12v1h-12zM1 10h1v1h-1zM14 10h1v1h-1zM1 11h1v1h-1zM4 11h2v1h-2zM14 11h1v1h-1zM1 12h1v1h-1zM14 12h1v1h-1zM2 13h12v1h-12z"/></symbol>
+<symbol id="px-host" viewBox="0 0 16 16"><path fill="currentColor" d="M2 1h12v1h-12zM1 2h1v1h-1zM14 2h1v1h-1zM1 3h14v1h-14zM1 4h1v1h-1zM14 4h1v1h-1zM1 5h1v1h-1zM4 5h1v1h-1zM14 5h1v1h-1zM1 6h1v1h-1zM5 6h1v1h-1zM14 6h1v1h-1zM1 7h1v1h-1zM6 7h1v1h-1zM14 7h1v1h-1zM1 8h1v1h-1zM5 8h1v1h-1zM14 8h1v1h-1zM1 9h1v1h-1zM4 9h1v1h-1zM8 9h4v1h-4zM14 9h1v1h-1zM1 10h1v1h-1zM14 10h1v1h-1zM2 11h12v1h-12z"/></symbol>
+<symbol id="px-plan" viewBox="0 0 16 16"><path fill="currentColor" d="M5 1h6v1h-6zM2 2h3v1h-3zM11 2h3v1h-3zM2 3h1v1h-1zM5 3h6v1h-6zM13 3h1v1h-1zM2 4h1v1h-1zM13 4h1v1h-1zM2 5h1v1h-1zM4 5h1v1h-1zM7 5h5v1h-5zM13 5h1v1h-1zM2 6h1v1h-1zM13 6h1v1h-1zM2 7h1v1h-1zM4 7h1v1h-1zM7 7h5v1h-5zM13 7h1v1h-1zM2 8h1v1h-1zM13 8h1v1h-1zM2 9h1v1h-1zM4 9h1v1h-1zM7 9h3v1h-3zM13 9h1v1h-1zM2 10h1v1h-1zM13 10h1v1h-1zM2 11h1v1h-1zM13 11h1v1h-1zM3 12h10v1h-10z"/></symbol>
+<symbol id="px-write" viewBox="0 0 16 16"><path fill="currentColor" d="M11 1h2v1h-2zM10 2h1v1h-1zM13 2h1v1h-1zM9 3h1v1h-1zM12 3h1v1h-1zM8 4h1v1h-1zM11 4h1v1h-1zM7 5h1v1h-1zM10 5h1v1h-1zM6 6h1v1h-1zM9 6h1v1h-1zM5 7h1v1h-1zM8 7h1v1h-1zM4 8h1v1h-1zM7 8h1v1h-1zM3 9h1v1h-1zM6 9h1v1h-1zM2 10h2v1h-2zM5 10h1v1h-1zM2 11h1v1h-1zM4 11h1v1h-1zM2 12h2v1h-2zM8 12h6v1h-6z"/></symbol>
+<symbol id="px-accept" viewBox="0 0 16 16"><path fill="currentColor" d="M5 1h6v1h-6zM3 2h2v1h-2zM11 2h2v1h-2zM2 3h1v1h-1zM13 3h1v1h-1zM2 4h1v1h-1zM10 4h1v1h-1zM13 4h1v1h-1zM1 5h1v1h-1zM9 5h1v1h-1zM14 5h1v1h-1zM1 6h1v1h-1zM8 6h1v1h-1zM14 6h1v1h-1zM1 7h1v1h-1zM4 7h1v1h-1zM7 7h1v1h-1zM14 7h1v1h-1zM1 8h1v1h-1zM5 8h2v1h-2zM14 8h1v1h-1zM1 9h1v1h-1zM14 9h1v1h-1zM2 10h1v1h-1zM13 10h1v1h-1zM2 11h1v1h-1zM13 11h1v1h-1zM3 12h2v1h-2zM11 12h2v1h-2zM5 13h6v1h-6z"/></symbol>
+<symbol id="px-plus" viewBox="0 0 16 16"><path fill="currentColor" d="M7 4h2v1h-2zM7 5h2v1h-2zM7 6h2v1h-2zM4 7h8v1h-8zM4 8h8v1h-8zM7 9h2v1h-2zM7 10h2v1h-2zM7 11h2v1h-2z"/></symbol>
+<symbol id="px-close" viewBox="0 0 16 16"><path fill="currentColor" d="M4 3h2v1h-2zM10 3h2v1h-2zM5 4h2v1h-2zM9 4h2v1h-2zM6 5h4v1h-4zM7 6h2v1h-2zM6 7h4v1h-4zM5 8h2v1h-2zM9 8h2v1h-2zM4 9h2v1h-2zM10 9h2v1h-2z"/></symbol>
+<symbol id="px-right" viewBox="0 0 16 16"><path fill="currentColor" d="M6 3h2v1h-2zM7 4h2v1h-2zM8 5h2v1h-2zM9 6h2v1h-2zM8 7h2v1h-2zM7 8h2v1h-2zM6 9h2v1h-2z"/></symbol>
+<symbol id="px-left" viewBox="0 0 16 16"><path fill="currentColor" d="M9 3h2v1h-2zM8 4h2v1h-2zM7 5h2v1h-2zM6 6h2v1h-2zM7 7h2v1h-2zM8 8h2v1h-2zM9 9h2v1h-2z"/></symbol>
+<symbol id="px-check" viewBox="0 0 16 16"><path fill="currentColor" d="M12 4h2v1h-2zM11 5h2v1h-2zM10 6h2v1h-2zM3 7h2v1h-2zM9 7h2v1h-2zM4 8h2v1h-2zM8 8h2v1h-2zM5 9h4v1h-4zM6 10h2v1h-2z"/></symbol>
+<symbol id="px-send" viewBox="0 0 16 16"><path fill="currentColor" d="M9 4h1v1h-1zM9 5h2v1h-2zM9 6h3v1h-3zM2 7h11v1h-11zM2 8h11v1h-11zM9 9h3v1h-3zM9 10h2v1h-2zM9 11h1v1h-1z"/></symbol>
+<symbol id="px-note" viewBox="0 0 16 16"><path fill="currentColor" d="M2 2h10v1h-10zM2 3h1v1h-1zM11 3h1v1h-1zM2 4h1v1h-1zM5 4h4v1h-4zM11 4h1v1h-1zM2 5h1v1h-1zM11 5h1v1h-1zM2 6h1v1h-1zM5 6h5v1h-5zM11 6h1v1h-1zM2 7h1v1h-1zM11 7h1v1h-1zM2 8h1v1h-1zM5 8h3v1h-3zM11 8h1v1h-1zM2 9h1v1h-1zM11 9h1v1h-1zM2 10h10v1h-10z"/></symbol>
+<marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 8 4 0 8z" fill="#a1a1aa"/></marker>
+</svg>
+
+<header class="bar">
+  <div class="brand"><svg class="px" aria-hidden="true"><use href="#px-core"/></svg>Meridian <span>Cómo funciona y cómo vamos</span></div>
+  <div class="right">
+    <button class="ghost" type="button" id="terms-btn"><svg class="g" aria-hidden="true"><use href="#px-note"/></svg><span class="lbl">Términos</span></button>
+    <button class="send" type="button" data-send>Enviar respuestas<svg class="g" aria-hidden="true"><use href="#px-send"/></svg></button>
+  </div>
+</header>
+
+<div class="strip" id="strip" role="status">
+  <strong id="strip-title">Te toca responder 1 cosa para que pueda seguir:</strong>
+  <a href="#d-guardar" data-dec="guardar">Dónde guardo tus páginas <span class="st">Pendiente</span></a>
+</div>
+
+<div class="shell">
+  <nav class="toc" aria-label="Índice de la página">
+    <p class="toc-h">En esta página</p>
+    <ol id="toc">
+      <li data-sec="funciona"><a class="top" href="#funciona"><i class="m"></i><span><b>Arquitectura y recorrido</b><small>6 piezas y un pedido paso a paso</small></span></a>
+        <ul class="parts"><li><a href="#tour">Recorrido</a></li><li><a href="#arch">Diagrama</a></li></ul></li>
+      <li data-sec="tamanos"><a class="top" href="#tamanos"><i class="m"></i><span><b>Tamaños y reglas</b><small>Consulta, S, M, L y 4 reglas</small></span></a>
+        <ul class="parts"><li><a href="#t-tabla">Tamaños</a></li><li><a href="#t-reglas">Reglas</a></li></ul></li>
+      <li data-sec="avance"><a class="top" href="#avance"><i class="m"></i><span><b>En qué se fue el tiempo</b><small>76 min en 5 fases</small></span></a>
+        <ul class="parts"><li><a href="#t-fases">Fases</a></li><li><a href="#t-distinto">Qué haría distinto</a></li></ul></li>
+      <li data-sec="responder" class="need"><a class="top" href="#responder"><i class="m"></i><span><b>Te toca responder</b><small>Lo único que necesito de ti</small></span><span class="count" id="toc-count">1</span></a>
+        <ul class="subs"><li><a href="#d-guardar" data-dec="guardar">Dónde guardo tus páginas <span class="st">Pendiente</span></a></li></ul></li>
+      <li data-sec="comentarios"><a class="top" href="#comentarios"><i class="m"></i><span><b>Comentarios opcionales</b><small>Nivel y qué cambiarías</small></span></a></li>
+    </ol>
+    <p class="toc-foot" id="toc-foot">0 comentarios escritos</p>
+  </nav>
+
+  <main>
+    <header class="page-head">
+      <h1>Meridian: cómo funciona y cómo vamos</h1>
+      <p class="lede">Un orquestador que dimensiona cada pedido, lo planea y lanza workers de Claude Code, Codex y Pi en paralelo, cada uno en su propio worktree de Git. Acepta la misión solo cuando las pruebas pasan en sandbox sobre el árbol integrado y la revisa un modelo de otra familia.</p>
+    </header>
+
+    <section class="sec" id="funciona" data-sec="funciona">
+      <h2>Arquitectura y recorrido</h2>
+      <p class="sub">Tres capas: tú, el control de Meridian y los workers. Cada caja abre lo que tiene por dentro, con su ruta en el código.</p>
+
+      <div class="tour" id="tour" aria-live="polite">
+        <div class="tour-bar">
+          <h3>Recorrido de un pedido mediano</h3><span class="meta" id="step-meta"></span>
+          <div class="ctrl"><div class="ticks" id="ticks" aria-hidden="true"></div>
+            <button class="btn" type="button" id="prev"><svg class="g" aria-hidden="true"><use href="#px-left"/></svg>Anterior</button>
+            <button class="btn" type="button" id="next">Siguiente<svg class="g" aria-hidden="true"><use href="#px-right"/></svg></button></div>
+        </div>
+        <p class="step-text" id="step-text"></p>
+      </div>
+
+      <div class="arch" id="arch">
+        <svg class="wires" id="wires" aria-hidden="true"></svg>
+        <div class="col">
+          <p class="zone">Tú</p>
+          <button class="node" type="button" data-id="op" aria-expanded="false" aria-controls="drawer"><svg class="px" aria-hidden="true"><use href="#px-op"/></svg><span><span class="name">Operador</span><span class="desc">TUI y CLI de meridian: pedidos, aprobaciones, inbox</span></span><svg class="g open" aria-hidden="true"><use href="#px-plus"/></svg></button>
+        </div>
+        <div class="col">
+          <p class="zone">Control de Meridian</p>
+          <button class="node" type="button" data-id="core" aria-expanded="false" aria-controls="drawer"><svg class="px" aria-hidden="true"><use href="#px-core"/></svg><span><span class="name">Núcleo · meridian serve</span><span class="desc">Servicio por socket Unix: conversaciones, inbox, aprobaciones, guardas</span></span><svg class="g open" aria-hidden="true"><use href="#px-plus"/></svg></button>
+          <button class="node" type="button" data-id="host" aria-expanded="false" aria-controls="drawer"><svg class="px" aria-hidden="true"><use href="#px-host"/></svg><span><span class="name">Orquestador · host Pi</span><span class="desc">Un proceso por conversación; dentro corren los motores de planes y misiones</span></span><svg class="g open" aria-hidden="true"><use href="#px-plus"/></svg></button>
+        </div>
+        <div class="col">
+          <p class="zone">Workers <small>(los lanza el orquestador)</small></p>
+          <button class="node" type="button" data-id="plan" aria-expanded="false" aria-controls="drawer"><svg class="px" aria-hidden="true"><use href="#px-plan"/></svg><span><span class="name">Planeación</span><span class="desc">Explorador, investigador, planner y revisor; solo lectura</span></span><svg class="g open" aria-hidden="true"><use href="#px-plus"/></svg></button>
+          <button class="node" type="button" data-id="write" aria-expanded="false" aria-controls="drawer"><svg class="px" aria-hidden="true"><use href="#px-write"/></svg><span><span class="name">Escritores</span><span class="desc">Claude Code, Codex o Pi; un worktree por tarea</span></span><svg class="g open" aria-hidden="true"><use href="#px-plus"/></svg></button>
+          <button class="node" type="button" data-id="accept" aria-expanded="false" aria-controls="drawer"><svg class="px" aria-hidden="true"><use href="#px-accept"/></svg><span><span class="name">Aceptación</span><span class="desc">Pruebas en sandbox y juez de otra familia</span></span><svg class="g open" aria-hidden="true"><use href="#px-plus"/></svg></button>
+        </div>
+      </div>
+
+      <div class="legend" aria-label="Cómo leer el diagrama">
+        <span><svg class="g" aria-hidden="true"><use href="#px-plus"/></svg>Abre el detalle</span>
+        <span><i class="ln" aria-hidden="true"></i>Le pasa trabajo a</span>
+        <span><i class="chip">Paso 2</i>Dónde va el recorrido</span>
+      </div>
+
+      <div class="sec-foot"><button class="comment-btn" type="button" data-comment="funciona"><svg class="g" aria-hidden="true"><use href="#px-note"/></svg>Comentar esta sección <small>(opcional)</small></button>
+        <div class="comment" id="c-funciona"><textarea data-note="funciona" aria-label="Comentario sobre arquitectura y recorrido" placeholder="Qué no quedó claro o qué cambiarías."></textarea></div></div>
+    </section>
+
+    <section class="sec" id="tamanos" data-sec="tamanos">
+      <h2>Tamaños y reglas</h2>
+      <p class="sub">El orquestador elige el camino según el tamaño del pedido.</p>
+      <div class="two">
+        <table id="t-tabla">
+          <thead><tr><th>Tamaño</th><th>Camino</th><th>Quién lo acepta</th></tr></thead>
+          <tbody>
+            <tr><td>Consulta</td><td>Responde directo; investiga si hace falta</td><td>La respuesta, con fuentes</td></tr>
+            <tr><td>S</td><td>Un worker, luego pruebas</td><td>Las pruebas, y un juez de otra familia si el riesgo lo pide</td></tr>
+            <tr><td>M</td><td>Plan congelado, luego misión con tareas en paralelo</td><td>Aceptación final del árbol integrado</td></tr>
+            <tr><td>L</td><td>Como M, con alcance, entrevista y revisión del plan siempre</td><td>Aceptación final del árbol integrado</td></tr>
+          </tbody>
+        </table>
+        <ul class="rules" id="t-reglas">
+          <li><svg class="g" aria-hidden="true"><use href="#px-check"/></svg><span><b>Nada se acepta porque el worker dijo que terminó.</b> Se verifica el árbol integrado.</span></li>
+          <li><svg class="g" aria-hidden="true"><use href="#px-check"/></svg><span><b>Una reparación, nunca una tercera ronda</b> de revisión.</span></li>
+          <li><svg class="g" aria-hidden="true"><use href="#px-check"/></svg><span><b>Un escritor por worktree.</b> Nadie pisa los archivos de otro.</span></li>
+          <li><svg class="g" aria-hidden="true"><use href="#px-check"/></svg><span><b>El núcleo nunca corre modelos ni workers.</b> Si se cae un orquestador, lo reinicia y recupera su trabajo.</span></li>
+        </ul>
+      </div>
+      <div class="sec-foot"><button class="comment-btn" type="button" data-comment="tamanos"><svg class="g" aria-hidden="true"><use href="#px-note"/></svg>Comentar esta sección <small>(opcional)</small></button>
+        <div class="comment" id="c-tamanos"><textarea data-note="tamanos" aria-label="Comentario sobre tamaños y reglas" placeholder="Qué no quedó claro o qué cambiarías."></textarea></div></div>
+    </section>
+
+    <section class="sec" id="avance" data-sec="avance">
+      <h2>En qué se fue el tiempo</h2>
+      <p class="bluf"><b>76 minutos de trabajo mío en cinco fases, medidos de la transcripción, sin contar tus tiempos de respuesta.</b> Lo más caro fueron los subagentes: revisión, documentación y una investigación gastaron unos 876 mil tokens en dos estilos que después cambiaste.</p>
+      <div class="chart" id="t-fases" role="list" aria-label="Minutos de trabajo por fase">
+        <div class="chart-cap" aria-hidden="true"><span>Fase</span><span>Minutos de trabajo</span><span>Costo</span><span></span></div>
+        <div id="rows"></div>
+      </div>
+      <p class="chart-note"><svg class="g" aria-hidden="true"><use href="#px-plus"/></svg>Cada fila abre lo que pasó dentro de esa fase.</p>
+      <div class="self" id="t-distinto">
+        <h3>Qué haría distinto</h3>
+        <p>Pulí dos estilos completos, con revisor y documentador, antes de enseñarte opciones baratas. El muestrario costó 10 minutos sin subagentes y te sirvió más para decidir que esas rondas. Desde ahora: primero opciones baratas, y una sola revisión al final sobre lo que elijas.</p>
+      </div>
+      <div class="sec-foot"><button class="comment-btn" type="button" data-comment="avance"><svg class="g" aria-hidden="true"><use href="#px-note"/></svg>Comentar esta sección <small>(opcional)</small></button>
+        <div class="comment" id="c-avance"><textarea data-note="avance" aria-label="Comentario sobre el avance" placeholder="Qué no quedó claro o qué cambiarías."></textarea></div></div>
+    </section>
+
+    <section class="sec answer" id="responder" data-sec="responder">
+      <div class="sec-head"><h2>Te toca responder</h2><span class="tag req">Respuesta necesaria</span></div>
+      <p class="sub">Sin esto no puedo seguir. Todo lo demás en la página es opcional.</p>
+      <div class="decision" id="d-guardar" data-required="guardar">
+        <h3>¿Dónde guardo las páginas que te genero?</h3>
+        <p class="reco"><b>Te recomiendo temporales, y al vault solo las que me pidas.</b> La mayoría son de un solo uso; así tu vault queda limpio. Las que guardes van a 07-Outputs/explicaciones con su fecha.</p>
+        <div class="opts">
+          <div class="opt"><input type="radio" name="guardar" id="g-pedido" value="temporal-y-vault-a-pedido"><label for="g-pedido"><em class="rec">Recomendada</em><b><i class="mark"></i>Temporales; al vault si lo pides</b><span>Viven en una carpeta temporal que macOS limpia al reiniciar.</span></label></div>
+          <div class="opt"><input type="radio" name="guardar" id="g-vault" value="siempre-vault"><label for="g-vault"><b><i class="mark"></i>Siempre al vault</b><span>Cada página queda en 07-Outputs/explicaciones con fecha.</span></label></div>
+          <div class="opt"><input type="radio" name="guardar" id="g-tmp" value="solo-temporales"><label for="g-tmp"><b><i class="mark"></i>Solo temporales</b><span>No guardo nada; si la quieres otra vez, la regenero.</span></label></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="comentarios" data-sec="comentarios">
+      <div class="sec-head"><h2>Comentarios opcionales</h2><span class="tag">Opcional</span></div>
+      <p class="sub">Para afinar el estilo. También puedes comentar al final de cada sección o en el panel de cada pieza.</p>
+      <div class="final">
+        <span class="q" id="nivel-l">El nivel de detalle es…</span>
+        <div class="opts inline" role="radiogroup" aria-labelledby="nivel-l">
+          <div class="opt chip"><input type="radio" name="nivel" id="n-justo" value="justo"><label for="n-justo"><b>Justo</b></label></div>
+          <div class="opt chip"><input type="radio" name="nivel" id="n-tec" value="mas-tecnico"><label for="n-tec"><b>Más técnico</b></label></div>
+          <div class="opt chip"><input type="radio" name="nivel" id="n-simple" value="mas-simple"><label for="n-simple"><b>Más simple</b></label></div>
+        </div>
+        <label class="q" for="nota">¿Qué cambiarías?</label>
+        <textarea id="nota" placeholder="Lo que sobra, lo que falta o lo que no se entiende."></textarea>
+        <div class="warn" id="warn" role="alert"><span id="warn-text"></span><button class="ghost" type="button" id="go-first">Ir a responder</button><button class="ghost" type="button" id="send-anyway">Enviar así</button></div>
+        <div class="sendrow"><button class="send" type="button" data-send>Enviar respuestas<svg class="g" aria-hidden="true"><use href="#px-send"/></svg></button><span class="status" id="status" role="status"></span></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<aside class="drawer" id="drawer" aria-labelledby="dr-title" aria-hidden="true">
+  <div class="dr-head"><span id="dr-icon"></span><h2 id="dr-title" tabindex="-1">Detalle</h2><button class="x" type="button" id="dr-close" aria-label="Cerrar detalle"><svg class="g" aria-hidden="true"><use href="#px-close"/></svg></button></div>
+  <div class="dr-body" id="dr-body"></div>
+</aside>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const parts={
+  op:{t:"Operador",icon:"op",role:"Tú le pides cosas a Meridian y apruebas lo irreversible.",inner:[
+    ["TUI","Cliente de terminal: conversaciones y avisos en vivo.","extension/"],
+    ["CLI meridian","sessions, pending, health, usage, top: estado sin abrir la TUI.","bin/meridian"],
+    ["Inbox numerado","Lo que espera tu respuesta o tu aprobación, en orden.","src/core"]],
+    lim:"Push, publish, deploy, producción y credenciales siempre esperan tu sí."},
+  core:{t:"Núcleo · meridian serve",icon:"core",role:"Servicio de fondo que coordina y guarda; nunca corre modelos.",inner:[
+    ["Protocolo por socket Unix","Mensajes entre clientes y orquestadores.","src/core · PROTOCOL.md"],
+    ["Conversaciones e inbox","Historial, pendientes y aprobaciones.","src/core"],
+    ["Guardas y paros duros","Loop guard y watchdog; D1 a D4 nunca pasan sin ti.","src/guard"],
+    ["Salud y uso","health, usage y top: tokens, cuota y procesos.","src/core"],
+    ["Recuperación","Reinicia un orquestador caído y retoma su trabajo.","src/core"]],
+    lim:"No lanza workers ni avanza misiones."},
+  host:{t:"Orquestador · host Pi",icon:"host",role:"Un proceso por conversación que decide el camino y delega.",inner:[
+    ["Dimensionamiento","Clasifica el pedido: consulta, S, M o L.","meridian/PROMPT.md"],
+    ["Herramientas","Lanzar workers, planes y misiones; reportar.","extension/"],
+    ["Motor de planes","Investigación y grafo de tareas congelado.","src/plan"],
+    ["Motor de misiones","Tareas en paralelo, integración y aceptación final.","src/mission"],
+    ["Monitor","Supervisa la misión y te avisa.","src/monitor"]],
+    lim:"Nunca escribe el cambio él mismo."},
+  plan:{t:"Planeación",icon:"plan",role:"Entiende el problema antes de que algo escriba.",inner:[
+    ["Explorador","Lee el repositorio y mapea dónde cae el cambio.","src/plan"],
+    ["Investigador","Fuentes externas cuando falta evidencia.","src/research"],
+    ["Planner","Grafo de tareas con estimados y dependencias.","verticals/planning"],
+    ["Revisor del plan","Otro modelo lo cuestiona si el riesgo es alto.","src/plan"]],
+    lim:"Solo lectura: ningún rol de planeación escribe."},
+  write:{t:"Escritores",icon:"write",role:"Hacen el cambio, en paralelo y sin pisarse.",inner:[
+    ["Motores","Claude Code, Codex o Pi, según el rol.","src/engines"],
+    ["Ruteo y cuentas","Qué motor toma cada rol y con qué cuota.","src/routing · src/accounts"],
+    ["Worktree por tarea","Copia aislada de Git, en su propia rama.","src/mission"],
+    ["Integración","Cada tarea entra como un commit, una a la vez.","src/mission"]],
+    lim:"No hacen push ni tocan un remoto."},
+  accept:{t:"Aceptación",icon:"accept",role:"Decide si la misión está lista, con evidencia.",inner:[
+    ["Verificación","Pruebas deterministas sobre el árbol integrado.","src/verify"],
+    ["Sandbox","Las pruebas corren aisladas; sin sandbox, falla.","src/sandbox"],
+    ["Juez de otra familia","Un modelo distinto revisa lo que otro escribió.","src/judge"],
+    ["Identidad de aceptación","Lo aceptado es exactamente lo que se verificó.","src/acceptance"]],
+    lim:"Una reparación como máximo; nunca una tercera ronda."}
+};
+const phases=[
+  {id:"p1",t:"Entender tu estilo",min:14,cost:"1 subagente de investigación",steps:[
+    ["Busqué tus prompts","Las veces que pediste explicaciones simples y ejecutivas."],
+    ["8 rondas de preguntas","Nivel, reporte, formato, tono, avisos y decisiones."],
+    ["Investigación de presentación","Qué ayuda a entender y recordar: señalización, segmentar, glosario previo."],
+    ["Resultado","Técnico-ejecutivo, reporte con tiempo y página con Enviar."]]},
+  {id:"p2",t:"Página estilo planos",min:22,cost:"2 subagentes · 604 mil tokens",steps:[
+    ["Construcción","La página con plano, recorrido, tabla y Enviar."],
+    ["Revisión 1","8 hallazgos: clics poco claros, celular desbordado."],
+    ["Revisión 2","5 pendientes; 3 eran regresiones mías."],
+    ["Revisión 3 y documentación","Aprobada; el documentador escribió su sistema."],
+    ["Lo que pasó después","Cambiaste de estilo: esas rondas no se reutilizaron."]],cara:true},
+  {id:"p3",t:"Página estilo Claude Ship",min:18,cost:"3 subagentes · 272 mil tokens",steps:[
+    ["Mapa de diagram-design","Qué reglas y tipos valía la pena copiar."],
+    ["Reconstrucción","Papel cálido, terracota, íconos de 8 bits, decisiones fijas arriba."],
+    ["Revisión final y documentación","8 puntos corregidos; sistema documentado."],
+    ["Tu veredicto","Amontonada y antigua."]],cara:true},
+  {id:"p4",t:"Muestrario de diagramas",min:10,cost:"Sin subagentes",steps:[
+    ["Re-pintado por script","8 ejemplos del repo en 3 estilos, sin escribirlos a mano."],
+    ["Íconos en 16×16","Más finos y limpios."],
+    ["Tu elección","Neutro moderno, más tus notas sobre letra, tamaño, íconos y clics."]]},
+  {id:"p5",t:"Esta página, tu skill y la activación",min:null,cost:"Sin subagentes",steps:[
+    ["Página en Neutro","Con tus notas de diagramas."],
+    ["Skill explicar","Plantilla, reglas, medidor de tiempo y servidor de Enviar."],
+    ["Output style Ejecutivo-Técnico","Activado con respaldo; corregí un efecto de gentle-ai."],
+    ["Esta versión","Índice, respuestas aparte y panel que baja un nivel."]]}
+];
+const terms=[
+  ["Núcleo","Servicio de fondo (meridian serve). Guarda conversaciones, inbox y aprobaciones; nunca corre modelos."],
+  ["Orquestador","Un proceso Pi por conversación. Dimensiona, decide y reporta; nunca escribe el cambio."],
+  ["Worker","Una corrida de Claude Code, Codex o Pi lanzada para un solo rol."],
+  ["Plan congelado","Investigación más grafo de tareas con estimados; no cambia una vez que algo empieza a escribir."],
+  ["Misión","Un entregable en un repositorio: su grafo de tareas, su integración y su aceptación."],
+  ["Worktree","Copia de trabajo de Git aislada, en su propia rama. Un escritor por worktree."],
+  ["Juez de otra familia","Un modelo distinto al que escribió; por ejemplo, Claude revisa a Codex. Solo lee."],
+  ["Sandbox","Entorno aislado donde corren las pruebas; sin él, la verificación falla."],
+  ["Subagente","Otra instancia de Claude que lanzo para una tarea acotada, como revisar o documentar. Gasta sus propios tokens."]
+];
+const steps=[
+  {on:"op",t:"Pides algo, por ejemplo: agrega exportar a CSV."},
+  {on:"core",t:"El núcleo recibe el pedido por su socket y lo entrega al orquestador de esa conversación."},
+  {on:"host",t:"El orquestador lo dimensiona: consulta, S, M o L. Este pedido es M."},
+  {on:"plan",t:"Planeación investiga lo que no sabe y arma un grafo de tareas con estimados. Si el riesgo es alto, otro modelo revisa el plan. Luego se congela."},
+  {on:"write",t:"La misión lanza hasta seis tareas en paralelo, cada una en su propio worktree. Cada tarea terminada entra como un commit, una a la vez."},
+  {on:"accept",t:"Aceptación final: pruebas en sandbox sobre todo lo integrado y un juez de otra familia. Una reparación como máximo."},
+  {on:"core",t:"A tu inbox llega solo lo irreversible para aprobar y lo que el repositorio no puede contestar."}
+];
+
+function wire(){
+  const box=$("#arch"),svg=$("#wires");if(getComputedStyle(svg).display==="none")return;
+  const R=box.getBoundingClientRect(),g=id=>{const r=$(`.node[data-id="${id}"]`).getBoundingClientRect();return{l:r.left-R.left,r:r.right-R.left,t:r.top-R.top,b:r.bottom-R.top,y:(r.top+r.bottom)/2-R.top,x:(r.left+r.right)/2-R.left}};
+  const op=g("op"),core=g("core"),host=g("host"),ws=["plan","write","accept"].map(g);
+  const bus=(host.r+ws[0].l)/2;
+  const label=(x,y,t)=>{const w=t.length*7.2+12;return `<rect class="lblbg" x="${x-w/2}" y="${y-11}" width="${w}" height="20" rx="4"/><text x="${x}" y="${y+4}" text-anchor="middle">${t}</text>`};
+  let d=`<path d="M${op.r} ${core.y} H${core.l-2}" marker-end="url(#arr)"/>`;
+  d+=`<path d="M${core.x} ${core.b} V${host.t-2}" marker-end="url(#arr)"/>`;
+  d+=`<path d="M${host.r} ${host.y} H${bus}"/><path d="M${bus} ${ws[0].y} V${ws[2].y}"/>`;
+  ws.forEach(w=>{d+=`<path d="M${bus} ${w.y} H${w.l-2}" marker-end="url(#arr)"/>`});
+  d+=label((op.r+core.l)/2,core.y-16,"pide");
+  d+=label(core.x+34,(core.b+host.t)/2,"abre");
+  svg.innerHTML=d;
+}
+
+const drawer=$("#drawer");let opener=null,openId=null;const notesPieces={};
+function openDrawer(id,html,title,icon,from){
+  $$('[aria-expanded="true"]').forEach(b=>b.setAttribute("aria-expanded","false"));
+  if(from){from.setAttribute("aria-expanded","true");opener=from}else opener=document.activeElement;
+  openId=id;$("#dr-title").textContent=title;$("#dr-icon").innerHTML=icon?`<svg class="px" aria-hidden="true"><use href="#px-${icon}"/></svg>`:"";
+  $("#dr-body").innerHTML=html;drawer.classList.add("open");drawer.setAttribute("aria-hidden","false");
+  const ta=$("#dr-body textarea");if(ta){ta.value=notesPieces[id]||"";ta.hidden=!ta.value;ta.addEventListener("input",()=>{notesPieces[id]=ta.value;countNotes()});$("#dn-btn").addEventListener("click",()=>{ta.hidden=!ta.hidden;if(!ta.hidden)ta.focus()})}
+  $("#dr-title").focus({preventScroll:true});
+}
+function closeDrawer(){drawer.classList.remove("open");drawer.setAttribute("aria-hidden","true");$$('[aria-expanded="true"]').forEach(b=>b.setAttribute("aria-expanded","false"));openId=null;if(opener&&opener.focus)opener.focus({preventScroll:true})}
+const noteBox=()=>`<div class="dr-note"><button class="comment-btn" type="button" id="dn-btn"><svg class="g" aria-hidden="true"><use href="#px-note"/></svg>Comentar esta pieza <small>(opcional)</small></button><textarea id="dn" hidden aria-label="Comentario" placeholder="Qué no quedó claro o qué cambiarías."></textarea></div>`;
+function showPart(id,btn){const d=parts[id];openDrawer(id,`<p class="role">${d.role}</p><p class="inner-h">Por dentro</p><ol class="inner">${d.inner.map(([n,t,w])=>`<li><b>${n}</b><span>${t}</span><small>${w}</small></li>`).join("")}</ol><div class="limit"><b>Límite.</b> ${d.lim}</div>${noteBox()}`,d.t,d.icon,btn)}
+function showPhase(id,btn){const d=phases.find(p=>p.id===id);openDrawer(id,`<p class="role">${d.min?d.min+" minutos":"En curso"} · ${d.cost}</p><p class="inner-h">Qué pasó adentro</p><ol class="inner steps">${d.steps.map(([n,t])=>`<li><b>${n}</b><span>${t}</span></li>`).join("")}</ol>${noteBox()}`,d.t,null,btn)}
+function showTerms(btn){openDrawer("terms",`<dl class="terms">${terms.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl>`,"Términos",null,btn)}
+
+let si=+(localStorage.getItem("meridian-paso")||0);if(!(si>=0&&si<steps.length))si=0;
+$("#ticks").innerHTML=steps.map(()=>"<i></i>").join("");
+function renderStep(){
+  const s=steps[si];$("#step-meta").textContent=`Paso ${si+1} de ${steps.length}`;$("#step-text").textContent=s.t;
+  [...$("#ticks").children].forEach((t,k)=>t.className=k<si?"done":k===si?"now":"");
+  $$(".node").forEach(n=>{const on=n.dataset.id===s.on;n.classList.toggle("step",on);if(on)n.dataset.step=`Paso ${si+1}`});
+  $("#prev").disabled=si===0;$("#next").disabled=si===steps.length-1;localStorage.setItem("meridian-paso",si);
+}
+
+const max=Math.max(...phases.map(p=>p.min||0));
+$("#rows").innerHTML=phases.map(p=>`<button class="row" type="button" role="listitem" data-phase="${p.id}" aria-expanded="false" aria-controls="drawer" title="Ver desglose: ${p.t}">
+  <span class="name">${p.t}</span>
+  <span class="track"><span class="fill${p.min?"":" live"}" style="width:${p.min?Math.round(p.min/max*100):Math.round(14/max*100)}%"></span></span>
+  <span class="val">${p.min?`${p.min} min`:"En curso · 14 min"}<small>${p.cost}</small></span>
+  <svg class="g" aria-hidden="true"><use href="#px-plus"/></svg></button>`).join("");
+
+function pending(){return $$("[data-required]").filter(d=>!d.querySelector("input:checked")).map(d=>d.dataset.required)}
+function updateDecisions(){
+  const p=pending();
+  $$("a[data-dec]").forEach(a=>{const done=!p.includes(a.dataset.dec);const st=a.querySelector(".st");st.textContent=done?"Lista":"Pendiente";st.classList.toggle("ok",done)});
+  $("#strip").classList.toggle("done",p.length===0);
+  $("#strip-title").textContent=p.length?`Te toca responder ${p.length} cosa${p.length===1?"":"s"} para que pueda seguir:`:"Ya tengo tu respuesta. Solo falta enviar.";
+  const c=$("#toc-count");c.textContent=p.length;c.hidden=p.length===0;
+  if(!p.length)$("#warn").classList.remove("on");
+}
+function countNotes(){const n=$$("[data-note]").filter(t=>t.value.trim()).length+Object.values(notesPieces).filter(v=>v.trim()).length+($("#nota").value.trim()?1:0);$("#toc-foot").textContent=`${n} comentario${n===1?"":"s"} escrito${n===1?"":"s"}`}
+function collect(){
+  const sec={};$$("[data-note]").forEach(t=>{if(t.value.trim())sec[t.dataset.note]=t.value.trim()});
+  const piezas={};Object.entries(notesPieces).forEach(([k,v])=>{if(v.trim())piezas[k]=v.trim()});
+  const resp={};$$("[data-required]").forEach(d=>{const c=d.querySelector("input:checked");resp[d.dataset.required]=c?c.value:null});
+  const nivel=$('input[name="nivel"]:checked');
+  return {pagina:"meridian-explicacion",version:5,enviado:new Date().toISOString(),respuestas:resp,respuestas_pendientes:pending(),
+    comentarios:{nivel:nivel?nivel.value:null,cambiarias:$("#nota").value.trim()||null,por_seccion:sec,por_pieza:piezas},recorrido_paso:si+1};
+}
+async function send(force){
+  const p=pending();
+  if(p.length&&!force){$("#warn-text").textContent="Te falta responder dónde guardo tus páginas. ¿La contestas o envío así?";$("#warn").classList.add("on");$("#warn").scrollIntoView({block:"center"});return}
+  $("#warn").classList.remove("on");
+  const body=JSON.stringify(collect(),null,2);$("#status").textContent="Enviando…";
+  try{const r=await fetch("/enviar",{method:"POST",headers:{"Content-Type":"application/json"},body});if(!r.ok)throw new Error(r.status);
+    $("#status").textContent="Recibido. Ya me llegó tu respuesta.";$$("[data-send]").forEach(b=>b.disabled=true)}
+  catch(e){try{await navigator.clipboard.writeText(body);$("#status").textContent="No pude enviarlo directo. Lo copié al portapapeles: pégalo en el chat."}catch(_){$("#status").textContent="No pude enviarlo ni copiarlo. Avísame en el chat y lo levanto de nuevo."}}
+}
+
+$$(".node").forEach(b=>b.addEventListener("click",()=>openId===b.dataset.id&&drawer.classList.contains("open")?closeDrawer():showPart(b.dataset.id,b)));
+$("#rows").addEventListener("click",e=>{const b=e.target.closest(".row");if(!b)return;openId===b.dataset.phase&&drawer.classList.contains("open")?closeDrawer():showPhase(b.dataset.phase,b)});
+$("#terms-btn").addEventListener("click",e=>openId==="terms"&&drawer.classList.contains("open")?closeDrawer():showTerms(e.currentTarget));
+$("#dr-close").addEventListener("click",closeDrawer);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&drawer.classList.contains("open"))closeDrawer()});
+$("#prev").addEventListener("click",()=>{if(si>0){si--;renderStep()}});
+$("#next").addEventListener("click",()=>{if(si<steps.length-1){si++;renderStep()}});
+$$("[data-comment]").forEach(b=>b.addEventListener("click",()=>{const c=$(`#c-${b.dataset.comment}`);c.classList.toggle("on");if(c.classList.contains("on"))c.querySelector("textarea").focus()}));
+$$("textarea").forEach(t=>t.addEventListener("input",countNotes));
+$$("[data-required] input").forEach(i=>i.addEventListener("change",updateDecisions));
+$$("[data-send]").forEach(b=>b.addEventListener("click",()=>send(false)));
+$("#send-anyway").addEventListener("click",()=>send(true));
+$("#go-first").addEventListener("click",()=>{const el=$("#d-guardar");el.scrollIntoView({block:"center"});el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")});
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)$$("#toc > li").forEach(li=>li.classList.toggle("on",li.dataset.sec===en.target.dataset.sec))}),{rootMargin:"-40% 0px -55% 0px"});
+$$("section[data-sec]").forEach(s=>io.observe(s));
+const io2=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)$$("#toc .parts a").forEach(a=>a.classList.toggle("here",a.getAttribute("href")==="#"+en.target.id))}),{rootMargin:"-40% 0px -55% 0px"});
+["tour","arch","t-tabla","t-reglas","t-fases","t-distinto"].forEach(id=>io2.observe(document.getElementById(id)));
+new ResizeObserver(wire).observe($("#arch"));
+document.fonts.ready.then(wire);
+renderStep();updateDecisions();countNotes();
+</script>
+</body>
+</html>

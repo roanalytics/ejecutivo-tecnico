@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¿Qué pasa después de que los agentes terminan de escribir? · explicar</title>
+<link rel="stylesheet" href="assets/figuras.css">
+<link rel="stylesheet" href="assets/complementos.css">
+</head>
+<body class="ex" data-pagina="flujo-comprobacion">
+<svg class="pilot-symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><symbol id="px-plus" viewBox="0 0 16 16"><path fill="currentColor" d="M7 4h2v1h-2zM7 5h2v1h-2zM7 6h2v1h-2zM4 7h8v1h-8zM4 8h8v1h-8zM7 9h2v1h-2zM7 10h2v1h-2zM7 11h2v1h-2z"/></symbol><symbol id="px-close" viewBox="0 0 16 16"><path fill="currentColor" d="M4 3h2v1h-2zM10 3h2v1h-2zM5 4h2v1h-2zM9 4h2v1h-2zM6 5h4v1h-4zM7 6h2v1h-2zM6 7h4v1h-4zM5 8h2v1h-2zM9 8h2v1h-2zM4 9h2v1h-2zM10 9h2v1h-2z"/></symbol><symbol id="px-note" viewBox="0 0 16 16"><path fill="currentColor" d="M2 2h10v1h-10zM2 3h1v1h-1zM11 3h1v1h-1zM2 4h1v1h-1zM5 4h4v1h-4zM11 4h1v1h-1zM2 5h1v1h-1zM11 5h1v1h-1zM2 6h1v1h-1zM5 6h5v1h-5zM11 6h1v1h-1zM2 7h1v1h-1zM11 7h1v1h-1zM2 8h1v1h-1zM5 8h3v1h-3zM11 8h1v1h-1zM2 9h1v1h-1zM11 9h1v1h-1zM2 10h10v1h-10z"/></symbol><symbol id="px-send" viewBox="0 0 16 16"><path fill="currentColor" d="M9 4h1v1h-1zM9 5h2v1h-2zM9 6h3v1h-3zM2 7h11v1h-11zM2 8h11v1h-11zM9 9h3v1h-3zM9 10h2v1h-2zM9 11h1v1h-1z"/></symbol><symbol id="px-question" viewBox="0 0 16 16"><path fill="currentColor" d="M5 1h6v2H5zM3 3h2v3H3zM11 3h2v4h-2zM9 7h2v2H9zM7 9h2v2H7zM7 13h2v2H7z"/></symbol><symbol id="px-flag" viewBox="0 0 16 16"><path fill="currentColor" d="M2 1h11v1h-11zM2 2h1v1h-1zM12 2h1v1h-1zM2 3h1v1h-1zM12 3h1v1h-1zM2 4h1v1h-1zM12 4h1v1h-1zM2 5h11v1h-11zM2 6h1v1h-1zM2 7h1v1h-1zM2 8h1v1h-1zM2 9h1v1h-1zM2 10h1v1h-1zM2 11h1v1h-1zM2 12h1v1h-1zM1 13h3v1h-3z"/></symbol><symbol id="px-search" viewBox="0 0 16 16"><path fill="currentColor" d="M3 1h6v1H3zM2 2h1v1H2zM9 2h1v1H9zM1 3h1v6H1zM10 3h1v6h-1zM2 9h1v1H2zM9 9h1v1H9zM3 10h6v1H3zM10 10h2v2h-2zM12 12h2v2h-2z"/></symbol><symbol id="px-layers" viewBox="0 0 16 16"><path fill="currentColor" d="M7 1h2v1h-2zM5 2h2v1h-2zM9 2h2v1h-2zM3 3h2v1h-2zM11 3h2v1h-2zM1 4h2v1h-2zM13 4h2v1h-2zM3 5h2v1h-2zM11 5h2v1h-2zM5 6h2v1h-2zM9 6h2v1h-2zM1 7h2v1h-2zM7 7h2v1h-2zM13 7h2v1h-2zM3 8h2v1h-2zM11 8h2v1h-2zM5 9h2v1h-2zM9 9h2v1h-2zM1 10h2v1h-2zM7 10h2v1h-2zM13 10h2v1h-2zM3 11h2v1h-2zM11 11h2v1h-2zM5 12h2v1h-2zM9 12h2v1h-2zM7 13h2v1h-2z"/></symbol><symbol id="px-check" viewBox="0 0 16 16"><path fill="currentColor" d="M12 4h2v1h-2zM11 5h2v1h-2zM10 6h2v1h-2zM3 7h2v1h-2zM9 7h2v1h-2zM4 8h2v1h-2zM8 8h2v1h-2zM5 9h4v1h-4zM6 10h2v1h-2z"/></symbol><symbol id="px-clock" viewBox="0 0 16 16"><path fill="currentColor" d="M3 1h10v2h2v10h-2v2H3v-2H1V3h2zm1 3v8h8V4zm3 1h2v3h2v2H7z"/></symbol><symbol id="px-lock" viewBox="0 0 16 16"><path fill="currentColor" d="M5 1h6v1h-6zM4 2h1v1h-1zM11 2h1v1h-1zM4 3h1v1h-1zM11 3h1v1h-1zM4 4h1v1h-1zM11 4h1v1h-1zM2 5h12v1h-12zM2 6h1v1h-1zM13 6h1v1h-1zM2 7h1v1h-1zM7 7h2v1h-2zM13 7h1v1h-1zM2 8h1v1h-1zM7 8h2v1h-2zM13 8h1v1h-1zM2 9h1v1h-1zM8 9h1v1h-1zM13 9h1v1h-1zM2 10h1v1h-1zM13 10h1v1h-1zM2 11h1v1h-1zM13 11h1v1h-1zM2 12h12v1h-12z"/></symbol><symbol id="px-shield" viewBox="0 0 16 16"><path fill="currentColor" d="M7 1h2v1h-2zM5 2h2v1h-2zM9 2h2v1h-2zM3 3h2v1h-2zM11 3h2v1h-2zM2 4h1v1h-1zM13 4h1v1h-1zM2 5h1v1h-1zM13 5h1v1h-1zM2 6h1v1h-1zM10 6h1v1h-1zM13 6h1v1h-1zM2 7h1v1h-1zM9 7h1v1h-1zM13 7h1v1h-1zM2 8h1v1h-1zM4 8h1v1h-1zM8 8h1v1h-1zM13 8h1v1h-1zM2 9h1v1h-1zM5 9h1v1h-1zM7 9h1v1h-1zM13 9h1v1h-1zM3 10h1v1h-1zM6 10h1v1h-1zM12 10h1v1h-1zM4 11h1v1h-1zM11 11h1v1h-1zM5 12h2v1h-2zM9 12h2v1h-2zM7 13h2v1h-2z"/></symbol><symbol id="px-core" viewBox="0 0 16 16"><path fill="currentColor" d="M5 1h6v2h3v3h2v4h-2v3h-3v2H5v-2H2v-3H0V6h2V3h3zm0 4v6h6V5z"/></symbol><symbol id="px-plan" viewBox="0 0 16 16"><path fill="currentColor" d="M5 1h6v1h-6zM2 2h3v1h-3zM11 2h3v1h-3zM2 3h1v1h-1zM5 3h6v1h-6zM13 3h1v1h-1zM2 4h1v1h-1zM13 4h1v1h-1zM2 5h1v1h-1zM4 5h1v1h-1zM7 5h5v1h-5zM13 5h1v1h-1zM2 6h1v1h-1zM13 6h1v1h-1zM2 7h1v1h-1zM4 7h1v1h-1zM7 7h5v1h-5zM13 7h1v1h-1zM2 8h1v1h-1zM13 8h1v1h-1zM2 9h1v1h-1zM4 9h1v1h-1zM7 9h3v1h-3zM13 9h1v1h-1zM2 10h1v1h-1zM13 10h1v1h-1zM2 11h1v1h-1zM13 11h1v1h-1zM3 12h10v1h-10z"/></symbol><symbol id="px-write" viewBox="0 0 16 16"><path fill="currentColor" d="M11 1h2v1h-2zM10 2h1v1h-1zM13 2h1v1h-1zM9 3h1v1h-1zM12 3h1v1h-1zM8 4h1v1h-1zM11 4h1v1h-1zM7 5h1v1h-1zM10 5h1v1h-1zM6 6h1v1h-1zM9 6h1v1h-1zM5 7h1v1h-1zM8 7h1v1h-1zM4 8h1v1h-1zM7 8h1v1h-1zM3 9h1v1h-1zM6 9h1v1h-1zM2 10h2v1h-2zM5 10h1v1h-1zM2 11h1v1h-1zM4 11h1v1h-1zM2 12h2v1h-2zM8 12h6v1h-6z"/></symbol><symbol id="px-accept" viewBox="0 0 16 16"><path fill="currentColor" d="M5 1h6v1h-6zM3 2h2v1h-2zM11 2h2v1h-2zM2 3h1v1h-1zM13 3h1v1h-1zM2 4h1v1h-1zM10 4h1v1h-1zM13 4h1v1h-1zM1 5h1v1h-1zM9 5h1v1h-1zM14 5h1v1h-1zM1 6h1v1h-1zM8 6h1v1h-1zM14 6h1v1h-1zM1 7h1v1h-1zM4 7h1v1h-1zM7 7h1v1h-1zM14 7h1v1h-1zM1 8h1v1h-1zM5 8h2v1h-2zM14 8h1v1h-1zM1 9h1v1h-1zM14 9h1v1h-1zM2 10h1v1h-1zM13 10h1v1h-1zM2 11h1v1h-1zM13 11h1v1h-1zM3 12h2v1h-2zM11 12h2v1h-2zM5 13h6v1h-6z"/></symbol><symbol id="px-engine" viewBox="0 0 16 16"><path fill="currentColor" d="M4 1h1v1h-1zM7 1h1v1h-1zM10 1h1v1h-1zM4 2h1v1h-1zM7 2h1v1h-1zM10 2h1v1h-1zM2 3h11v1h-11zM2 4h1v1h-1zM12 4h1v1h-1zM0 5h3v1h-3zM5 5h5v1h-5zM12 5h3v1h-3zM2 6h1v1h-1zM5 6h1v1h-1zM9 6h1v1h-1zM12 6h1v1h-1zM2 7h1v1h-1zM5 7h1v1h-1zM9 7h1v1h-1zM12 7h1v1h-1zM0 8h3v1h-3zM5 8h1v1h-1zM9 8h1v1h-1zM12 8h3v1h-3zM2 9h1v1h-1zM5 9h5v1h-5zM12 9h1v1h-1zM2 10h1v1h-1zM12 10h1v1h-1zM2 11h11v1h-11zM4 12h1v1h-1zM7 12h1v1h-1zM10 12h1v1h-1zM4 13h1v1h-1zM7 13h1v1h-1zM10 13h1v1h-1z"/></symbol><symbol id="px-person" viewBox="0 0 16 16"><path fill="currentColor" d="M5 1h6v6H5zm-2 8h10v6h-3v-4H6v4H3z"/></symbol><symbol id="px-node" viewBox="0 0 16 16"><path fill="currentColor" d="M2 2h12v12H2zm2 2v8h8V4z"/></symbol><symbol id="px-right" viewBox="0 0 16 16"><path fill="currentColor" d="M6 3h2v1h-2zM7 4h2v1h-2zM8 5h2v1h-2zM9 6h2v1h-2zM8 7h2v1h-2zM7 8h2v1h-2zM6 9h2v1h-2z"/></symbol><symbol id="px-left" viewBox="0 0 16 16"><path fill="currentColor" d="M9 3h2v1h-2zM8 4h2v1h-2zM7 5h2v1h-2zM6 6h2v1h-2zM7 7h2v1h-2zM8 8h2v1h-2zM9 9h2v1h-2z"/></symbol><symbol id="px-folder" viewBox="0 0 16 16"><path fill="currentColor" d="M1 2h6v1h-6zM1 3h1v1h-1zM6 3h1v1h-1zM1 4h1v1h-1zM7 4h8v1h-8zM1 5h1v1h-1zM14 5h1v1h-1zM1 6h14v1h-14zM1 7h1v1h-1zM14 7h1v1h-1zM1 8h1v1h-1zM14 8h1v1h-1zM1 9h1v1h-1zM14 9h1v1h-1zM1 10h1v1h-1zM14 10h1v1h-1zM1 11h1v1h-1zM14 11h1v1h-1zM1 12h14v1h-14z"/></symbol><symbol id="px-branch" viewBox="0 0 16 16"><path fill="currentColor" d="M1 1h3v1h-3zM11 1h3v1h-3zM1 2h1v1h-1zM3 2h1v1h-1zM11 2h1v1h-1zM13 2h1v1h-1zM1 3h3v1h-3zM11 3h3v1h-3zM2 4h1v1h-1zM12 4h1v1h-1zM2 5h1v1h-1zM12 5h1v1h-1zM2 6h1v1h-1zM11 6h1v1h-1zM2 7h1v1h-1zM10 7h1v1h-1zM2 8h1v1h-1zM8 8h2v1h-2zM2 9h1v1h-1zM6 9h2v1h-2zM2 10h1v1h-1zM5 10h1v1h-1zM2 11h1v1h-1zM4 11h1v1h-1zM1 12h3v1h-3zM1 13h1v1h-1zM3 13h1v1h-1zM1 14h3v1h-3z"/></symbol></svg>
+<a class="ex-skip" href="#contenido">Saltar al contenido</a>
+
+<header class="ex-bar">
+<a class="ex-brand" href="#inicio"><svg class="ic" aria-hidden="true"><use href="#px-shield"/></svg><span>Cómo se comprueba una misión</span></a>
+<div class="ex-depth"><span class="ex-depth-label" id="nivel-t">Nivel de detalle</span>
+<div class="ex-seg" role="radiogroup" aria-labelledby="nivel-t">
+<button type="button" data-nivel-set="1">Resumen <kbd>1</kbd></button>
+<button type="button" data-nivel-set="2">Cómo funciona <kbd>2</kbd></button>
+<button type="button" data-nivel-set="3">Técnico <kbd>3</kbd></button>
+</div></div>
+<button type="button" class="ex-btn" data-ex-open="buscar"><svg class="ic" aria-hidden="true"><use href="#px-search"/></svg><span class="ex-lbl">Ir a</span><kbd>/</kbd></button>
+<button type="button" class="ex-btn" data-ex-open="terminos">Términos</button>
+<button type="button" class="ex-btn" data-ex-open="comentarios"><svg class="ic" aria-hidden="true"><use href="#px-note"/></svg><span class="ex-count" data-ex-count>0</span><span class="ex-lbl">comentarios</span></button>
+<button type="button" class="ex-btn primary" data-ex-send>Enviar</button>
+</header>
+
+<div class="ex-shell">
+<nav class="ex-index" aria-label="Preguntas de esta página">
+<p class="ex-index-h"><span>Preguntas</span><span data-ex-pos></span></p>
+<ol></ol>
+<div class="ex-index-foot">
+<div><i class="ex-mouse l"><i></i><i></i></i>Clic en <svg class="ic" style="color:var(--accent)" aria-hidden="true"><use href="#px-plus"/></svg>: ver más</div>
+<div><i class="ex-mouse r"><i></i><i></i></i>Clic derecho en cualquier cosa: comentarla</div>
+<div><kbd>J</kbd><kbd>K</kbd> preguntas <kbd>/</kbd> ir a <button type="button" class="ex-btn quiet" data-ex-open="atajos">Atajos <kbd>?</kbd></button></div>
+</div>
+</nav>
+
+<main id="contenido" class="ex-main">
+<header class="ex-head" id="inicio">
+<h1>¿Qué pasa después de que los agentes terminan de escribir?</h1>
+<p class="lede">Meridian no acepta la palabra de los agentes: comprueba el resultado completo, lo hace revisar por otro modelo y, si hay bloqueos, permite una sola reparación. Si aun así no pasa, decides tú.</p>
+<p class="ex-meta"><span><svg class="ic" aria-hidden="true"><use href="#px-flag"/></svg>Caso real: una misión de prueba de Meridian, 1 h 30 min de reloj</span><span><svg class="ic" aria-hidden="true"><use href="#px-layers"/></svg>5 preguntas, 3 niveles de detalle</span></p>
+</header>
+
+<section class="ex-key" aria-labelledby="clave-t" style="--keys:5">
+<h2 id="clave-t"><svg class="ic" aria-hidden="true"><use href="#px-flag"/></svg>Lo importante</h2>
+<ol>
+<li>Se comprueba todo el resultado junto, no tarea por tarea: primero las pruebas y luego un revisor. <a class="ex-see" href="#k-junto">Ver dónde</a></li>
+<li>Quien revisa es otro modelo, de preferencia de otra familia que el que escribió. <a class="ex-see" href="#k-familia">Ver dónde</a></li>
+<li>Hay una sola reparación, y después de ella todo se vuelve a comprobar. <a class="ex-see" href="#k-reparacion">Ver dónde</a></li>
+<li>Si la revisión rechaza aun después de reparar, la misión no falla sola: te espera. <a class="ex-see" href="#k-rescate">Ver dónde</a></li>
+<li>En la misión de ejemplo, comprobar tardó 39 minutos de reloj y escribir 5. <a class="ex-see" href="#k-tiempo">Ver dónde</a></li>
+</ol>
+</section>
+
+<section class="ex-q" id="camino" data-resumen="Probar, revisar, una reparación, entregar" aria-labelledby="camino-t">
+<h2 id="camino-t">¿Cuál es el camino completo?</h2>
+<p class="ex-a">Cuando los agentes terminan, Meridian <span class="ex-mark" id="k-junto">comprueba el resultado completo junto<sup>1</sup></span>: pruebas en el sandbox, pruebas en la máquina y la revisión de otro modelo. Si la revisión encuentra bloqueos, hay una reparación y todo vuelve a pasar.</p>
+<figure class="pilot ex-fig" aria-label="El camino de la comprobación, con el desvío de la reparación">
+<div class="atlas-graph atlas-flow" id="flujo-camino" style="--columns:4" data-edges='[["f-comp","f-host","pasa"],["f-host","f-rev","pasa"],["f-rev","f-ent","aprueba"],["f-rev","f-rep","rechaza","up"],["f-rep","f-recomp","repara","left"],["f-recomp","f-comp","otra vuelta","down"]]'>
+<svg class="pilot-wires" aria-hidden="true"></svg>
+<button type="button" class="pilot-node" id="f-comp" data-info="i-comp" style="grid-column:1;grid-row:2"><svg class="px" aria-hidden="true"><use href="#px-shield"/></svg><span><strong>Comprobación</strong><span class="sub">Pruebas sobre todo el resultado, en un sandbox</span></span><svg class="plus" aria-hidden="true"><use href="#px-plus"/></svg></button>
+<button type="button" class="pilot-node" id="f-host" data-info="i-host" style="grid-column:2;grid-row:2"><svg class="px" aria-hidden="true"><use href="#px-core"/></svg><span><strong>Pruebas en la máquina</strong><span class="sub">Las que no caben en el sandbox</span></span><svg class="plus" aria-hidden="true"><use href="#px-plus"/></svg></button>
+<button type="button" class="pilot-node" id="f-rev" data-info="i-rev" style="grid-column:3;grid-row:2"><svg class="px" aria-hidden="true"><use href="#px-engine"/></svg><span><strong>Otro modelo revisa</strong><span class="sub">Contra el pedido y el plan</span></span><svg class="plus" aria-hidden="true"><use href="#px-plus"/></svg></button>
+<button type="button" class="pilot-node focal" id="f-ent" data-info="i-ent" style="grid-column:4;grid-row:2"><svg class="px" aria-hidden="true"><use href="#px-accept"/></svg><span><strong>Entrega</strong><span class="sub">Un commit por tarea</span></span><svg class="plus" aria-hidden="true"><use href="#px-plus"/></svg></button>
+<button type="button" class="pilot-node" id="f-rep" data-info="i-rep" style="grid-column:3;grid-row:1"><svg class="px" aria-hidden="true"><use href="#px-write"/></svg><span><strong>Una reparación</strong><span class="sub">Un agente corrige los bloqueos</span></span><svg class="plus" aria-hidden="true"><use href="#px-plus"/></svg></button>
+<button type="button" class="pilot-node" id="f-recomp" data-info="i-recomp" style="grid-column:1;grid-row:1"><svg class="px" aria-hidden="true"><use href="#px-shield"/></svg><span><strong>Recomprobación</strong><span class="sub">Todo vuelve a pasar por los pasos</span></span><svg class="plus" aria-hidden="true"><use href="#px-plus"/></svg></button>
+</div>
+<p class="legend">Línea continua: el camino normal. Línea punteada: el desvío cuando la revisión rechaza.</p>
+<figcaption><b>Un solo camino y un solo desvío.</b> La reparación ocurre una vez y el resultado reparado vuelve a pasar por las pruebas y la revisión antes de entregarse.</figcaption>
+</figure>
+<p data-nivel="2"><span class="ex-lv" data-l="2"><i></i>Cómo funciona</span>El orden va de lo barato a lo caro: primero pruebas mecánicas, después un modelo que lee el cambio. Cada paso mira el árbol exacto de archivos que se verificó; si ese árbol cambia, se verifica otra vez antes de revisar o aceptar.</p>
+<p data-nivel="3"><span class="ex-lv" data-l="3"><i></i>Técnico</span>Las reglas viven en <code>docs/VERIFICATION.md</code> y en <code>docs/MISSIONS.md</code> (sección Final acceptance). El código está en <code>src/mission/runner.ts</code>, <code>src/mission/recovery.ts</code>, <code>src/mission/host-accept.ts</code> y <code>src/judge/</code>.</p>
+</section>
+
+<section class="ex-q" id="pasos" data-resumen="Seis pasos, cada uno enciende su pieza" aria-labelledby="pasos-t">
+<h2 id="pasos-t">¿Qué pasa en cada paso?</h2>
+<p class="ex-a">Cada paso es un filtro distinto: pruebas aisladas, pruebas en la máquina y un revisor que <span class="ex-mark" id="k-familia">prefiere ser de otra familia de modelos<sup>2</sup></span> que el que escribió. Baja por la lista y la figura enciende la pieza de cada paso.</p>
+<div class="ex-scrolly">
+<div class="ex-scrolly-fig">
+<figure class="pilot ex-fig" aria-label="Los seis pasos de la comprobación">
+<div class="atlas-graph compact" id="flujo-pasos" style="--columns:2" data-edges='[["s-comp","s-host","pasa"],["s-host","s-rev","pasa","down"],["s-rev","s-rep","rechaza","left"],["s-rep","s-recomp","repara","down"],["s-recomp","s-ent","pasa"]]'>
+<svg class="pilot-wires" aria-hidden="true"></svg>
+<button type="button" class="pilot-node" id="s-comp" data-info="i-comp" style="grid-column:1;grid-row:1"><svg class="px" aria-hidden="true"><use href="#px-shield"/></svg><span><strong>Comprobación</strong><span class="sub">Sandbox, sin red</span></span><svg class="plus" aria-hidden="true"><use href="#px-plus"/></svg></button>
+<button type="button" class="pilot-node" id="s-host" data-info="i-host" style="grid-column:2;grid-row:1"><svg class="px" aria-hidden="true"><use href="#px-core"/></svg><span><strong>En la máquina</strong><span class="sub">Fuera del sandbox</span></span><svg class="plus" aria-hidden="true"><use href="#px-plus"/></svg></button>
+<button type="button" class="pilot-node" id="s-rev" data-info="i-rev" style="grid-column:2;grid-row:2"><svg class="px" aria-hidden="true"><use href="#px-engine"/></svg><span><strong>Otro modelo</strong><span class="sub">Revisa el cambio</span></span><svg class="plus" aria-hidden="true"><use href="#px-plus"/></svg></button>
+<button type="button" class="pilot-node" id="s-rep" data-info="i-rep" style="grid-column:1;grid-row:2"><svg class="px" aria-hidden="true"><use href="#px-write"/></svg><span><strong>Reparación</strong><span class="sub">Solo una</span></span><svg class="plus" aria-hidden="true"><use href="#px-plus"/></svg></button>
+<button type="button" class="pilot-node" id="s-recomp" data-info="i-recomp" style="grid-column:1;grid-row:3"><svg class="px" aria-hidden="true"><use href="#px-shield"/></svg><span><strong>Recomprobación</strong><span class="sub">Y se revisa de nuevo</span></span><svg class="plus" aria-hidden="true"><use href="#px-plus"/></svg></button>
+<button type="button" class="pilot-node focal" id="s-ent" data-info="i-ent" style="grid-column:2;grid-row:3"><svg class="px" aria-hidden="true"><use href="#px-accept"/></svg><span><strong>Entrega</strong><span class="sub">Commits, sin subir</span></span><svg class="plus" aria-hidden="true"><use href="#px-plus"/></svg></button>
+</div>
+<figcaption><b>Seis pasos, uno tras otro.</b> La reparación solo aparece si la revisión rechaza.</figcaption>
+</figure>
+</div>
+<ol>
+<li data-nodes="s-comp"><b>Comprobación</b>Meridian corre las pruebas del repositorio y los comandos del plan sobre todo el resultado junto, en un sandbox sin red.
+<p data-nivel="3"><span class="ex-lv" data-l="3"><i></i>Técnico</span>Si un comando del plan es igual a una comprobación declarada, corre una sola vez.</p></li>
+<li data-nodes="s-host"><b>Pruebas en la máquina</b>Las que no caben en el sandbox corren después, fuera de él. Una prueba omitida nunca cuenta como pasada.
+<p data-nivel="3"><span class="ex-lv" data-l="3"><i></i>Técnico</span>Corre <code>npm run test:host</code> si el <code>package.json</code> del repositorio lo define; si no, se omite. Al terminar, el árbol debe seguir igual.</p></li>
+<li data-nodes="s-rev"><b>Otro modelo revisa</b>Un modelo lee el cambio completo contra el pedido y el plan. En la misión de ejemplo, Claude Opus revisó lo que escribió Codex y encontró 1 problema serio y 1 menor.
+<p data-nivel="3"><span class="ex-lv" data-l="3"><i></i>Técnico</span>Responde en formato fijo: <code>VERDICT: pass</code> o <code>VERDICT: fail</code>, un <code>FINDING: P0|P1|P2</code> por problema y <code>R&lt;n&gt;: met</code>, <code>unmet</code> o <code>unverified</code> por requisito.</p></li>
+<li data-nodes="s-rep"><b>Una reparación</b>Si hay bloqueos, un agente los corrige una sola vez. En la misión de ejemplo, Codex tardó unos 5 minutos.</li>
+<li data-nodes="s-recomp"><b>Recomprobación</b>Todo vuelve a probarse y el revisor confirma, bloqueo por bloqueo, si quedó resuelto. En la misión de ejemplo las pruebas pasaron y la segunda revisión aprobó en 46 segundos.
+<p data-nivel="3"><span class="ex-lv" data-l="3"><i></i>Técnico</span>Por cada bloqueo original el revisor escribe <code>RESOLVED n</code> o <code>UNRESOLVED n</code> con su razón.</p></li>
+<li data-nodes="s-ent"><b>Entrega</b>Quedan commits en la rama de la misión, uno por tarea y uno de la reparación. Subirlos siempre es decisión tuya.</li>
+</ol>
+</div>
+<p data-nivel="2"><span class="ex-lv" data-l="2"><i></i>Cómo funciona</span>El plan declara solo comprobaciones de sandbox. Las pruebas en la máquina las corre Meridian al final por su cuenta, sin que el plan las declare, porque necesitan la máquina real y no caben en el sandbox.</p>
+<p data-nivel="3"><span class="ex-lv" data-l="3"><i></i>Técnico</span>La selección del revisor prefiere una familia distinta a la de quien escribió, pero cae a la misma familia cuando no hay otra; el estado de la misión registra ese fallback. Si el revisor congelado es el operador, no se lanza un modelo.</p>
+</section>
+
+<section class="ex-q" id="quien" data-resumen="Meridian prueba, los agentes escriben, otro revisa, tú recibes" aria-labelledby="quien-t">
+<h2 id="quien-t">¿Quién hace qué?</h2>
+<p class="ex-a">Meridian corre las pruebas y decide el siguiente paso; los agentes escriben y reparan; otro modelo revisa. Tú apareces al final, o antes si la revisión rechaza después de la reparación.</p>
+<figure class="pilot ex-fig" aria-label="Qué hace cada responsable, en orden de arriba hacia abajo">
+<div class="atlas-graph vlanes" id="carriles" style="--columns:4" data-edges='[["l-esc","l-comp","","down"],["l-comp","l-rev","","down"],["l-rev","l-rep","","down"],["l-rep","l-recomp","","down"],["l-recomp","l-rev2","","down"],["l-rev2","l-tu","","down"]]'>
+<svg class="pilot-wires" aria-hidden="true"></svg>
+<div class="vl-head" style="grid-column:1;grid-row:1">Meridian</div><div class="vl-head" style="grid-column:2;grid-row:1">Los agentes que escriben</div><div class="vl-head" style="grid-column:3;grid-row:1">El modelo revisor</div><div class="vl-head" style="grid-column:4;grid-row:1">Tú</div>
+<button type="button" class="pilot-node" id="l-esc" data-info="i-esc" style="grid-column:2;grid-row:2"><svg class="px" aria-hidden="true"><use href="#px-write"/></svg><span><strong>Escriben</strong><span class="sub">2 tareas en paralelo</span></span><svg class="plus" aria-hidden="true"><use href="#px-plus"/></svg></button>
+<button type="button" class="pilot-node" id="l-comp" data-info="i-comp" style="grid-column:1;grid-row:3"><svg class="px" aria-hidden="true"><use href="#px-shield"/></svg><span><strong>Comprueba</strong><span class="sub">Sandbox y pruebas en la máquina</span></span><svg class="plus" aria-hidden="true"><use href="#px-plus"/></svg></button>
+<button type="button" class="pilot-node" id="l-rev" data-info="i-rev" style="grid-column:3;grid-row:4"><svg class="px" aria-hidden="true"><use href="#px-engine"/></svg><span><strong>Revisa el cambio</strong><span class="sub">Lee el cambio completo</span></span><svg class="plus" aria-hidden="true"><use href="#px-plus"/></svg></button>
+<button type="button" class="pilot-node" id="l-rep" data-info="i-rep" style="grid-column:2;grid-row:5"><svg class="px" aria-hidden="true"><use href="#px-write"/></svg><span><strong>Repara una vez</strong><span class="sub">Solo los bloqueos</span></span><svg class="plus" aria-hidden="true"><use href="#px-plus"/></svg></button>
+<button type="button" class="pilot-node" id="l-recomp" data-info="i-recomp" style="grid-column:1;grid-row:6"><svg class="px" aria-hidden="true"><use href="#px-shield"/></svg><span><strong>Recomprueba</strong><span class="sub">Todo otra vez</span></span><svg class="plus" aria-hidden="true"><use href="#px-plus"/></svg></button>
+<button type="button" class="pilot-node" id="l-rev2" data-info="i-rev" style="grid-column:3;grid-row:7"><svg class="px" aria-hidden="true"><use href="#px-engine"/></svg><span><strong>Revisa de nuevo</strong><span class="sub">Cada bloqueo original</span></span><svg class="plus" aria-hidden="true"><use href="#px-plus"/></svg></button>
+<button type="button" class="pilot-node focal" id="l-tu" data-info="i-tu" style="grid-column:4;grid-row:8"><svg class="px" aria-hidden="true"><use href="#px-person"/></svg><span><strong>Recibes los commits</strong><span class="sub">Subirlos es decisión tuya</span></span><svg class="plus" aria-hidden="true"><use href="#px-plus"/></svg></button>
+</div>
+<p class="legend">Cada columna es un responsable y el tiempo corre hacia abajo.</p>
+<figcaption><b>Quien escribe no es quien comprueba.</b> En la misión de ejemplo, Codex escribió y reparó, Meridian probó y Claude Opus revisó dos veces.</figcaption>
+</figure>
+<p data-nivel="2"><span class="ex-lv" data-l="2"><i></i>Cómo funciona</span>Meridian no opina sobre el código: ejecuta las pruebas, compara contra la base y aplica las reglas. El juicio sobre si el cambio cumple lo pedido es del revisor, y la decisión de entregar o rescatar es tuya.</p>
+<p data-nivel="3"><span class="ex-lv" data-l="3"><i></i>Técnico</span>El resultado mecánico y el veredicto del revisor son hechos separados: una prueba que pasa no sustituye a la revisión, ni al revés. El revisor solo cuenta los defectos que causó el cambio o los requisitos sin cumplir; lo que ya estaba mal en la base es un aviso.</p>
+</section>
+
+<section class="ex-q" id="falla" data-resumen="Repetir si fue la carga, una reparación, o decides tú" aria-labelledby="falla-t">
+<h2 id="falla-t">¿Qué pasa si algo falla?</h2>
+<p class="ex-a">Hay tres salidas. Si la prueba falló porque la máquina estaba ocupada, se pausa y se repite. Si la revisión encuentra bloqueos, <span class="ex-mark" id="k-reparacion">hay una sola reparación<sup>3</sup></span>. Si aun así se rechaza, <span class="ex-mark" id="k-rescate">la misión te espera a ti<sup>4</sup></span>.</p>
+<figure class="pilot ex-fig" aria-label="Las salidas cuando algo falla">
+<div class="atlas-graph atlas-flow" id="flujo-falla" style="--columns:4" data-edges='[["d-prueba","d-rev","sí"],["d-prueba","d-retry","falla por carga","down"],["d-retry","d-rev","pasa al repetir"],["d-rev","d-bloq",""],["d-bloq","d-ent","no"],["d-bloq","d-rep","sí","down"],["d-rep","d-recheck",""],["d-recheck","d-ent","sí","up"],["d-recheck","d-resc","no","down"]]'>
+<svg class="pilot-wires" aria-hidden="true"></svg>
+<button type="button" class="pilot-node decision" id="d-prueba" data-info="i-comp" style="grid-column:1;grid-row:1"><svg class="px" aria-hidden="true"><use href="#px-question"/></svg><span><strong>¿Pasan las pruebas?</strong><span class="sub">Sandbox y máquina</span></span><svg class="plus" aria-hidden="true"><use href="#px-plus"/></svg></button>
+<button type="button" class="pilot-node" id="d-retry" data-info="i-pausa" style="grid-column:1;grid-row:2"><svg class="px" aria-hidden="true"><use href="#px-clock"/></svg><span><strong>Se pausa y se repite</strong><span class="sub">Con la máquina más libre</span></span><svg class="plus" aria-hidden="true"><use href="#px-plus"/></svg></button>
+<button type="button" class="pilot-node" id="d-rev" data-info="i-rev" style="grid-column:2;grid-row:1"><svg class="px" aria-hidden="true"><use href="#px-engine"/></svg><span><strong>Otro modelo revisa</strong><span class="sub">Veredicto y hallazgos</span></span><svg class="plus" aria-hidden="true"><use href="#px-plus"/></svg></button>
+<button type="button" class="pilot-node decision" id="d-bloq" data-info="i-bloq" style="grid-column:3;grid-row:1"><svg class="px" aria-hidden="true"><use href="#px-question"/></svg><span><strong>¿Hay bloqueos?</strong><span class="sub">Defectos del cambio</span></span><svg class="plus" aria-hidden="true"><use href="#px-plus"/></svg></button>
+<button type="button" class="pilot-node terminal" id="d-ent" data-info="i-ent" style="grid-column:4;grid-row:1"><svg class="px" aria-hidden="true"><use href="#px-accept"/></svg><span><strong>Entrega</strong><span class="sub">La misión termina aceptada</span></span><svg class="plus" aria-hidden="true"><use href="#px-plus"/></svg></button>
+<button type="button" class="pilot-node" id="d-rep" data-info="i-rep" style="grid-column:3;grid-row:2"><svg class="px" aria-hidden="true"><use href="#px-write"/></svg><span><strong>Una reparación</strong><span class="sub">Y se comprueba de nuevo</span></span><svg class="plus" aria-hidden="true"><use href="#px-plus"/></svg></button>
+<button type="button" class="pilot-node decision" id="d-recheck" data-info="i-recomp" style="grid-column:4;grid-row:2"><svg class="px" aria-hidden="true"><use href="#px-question"/></svg><span><strong>¿Pasa otra vez?</strong><span class="sub">Cada bloqueo original</span></span><svg class="plus" aria-hidden="true"><use href="#px-plus"/></svg></button>
+<button type="button" class="pilot-node terminal" id="d-resc" data-info="i-resc" style="grid-column:4;grid-row:3"><svg class="px" aria-hidden="true"><use href="#px-person"/></svg><span><strong>Decides tú</strong><span class="sub">Aceptar, seguimiento o cerrar</span></span><svg class="plus" aria-hidden="true"><use href="#px-plus"/></svg></button>
+</div>
+<p class="legend">Rombo: una pregunta. Línea punteada: la reparación ya pasó.</p>
+<figcaption><b>Hay un máximo de una reparación antes de llegar a ti.</b> En la misión de ejemplo las pruebas fallaron dos veces por la máquina ocupada y se resolvieron sin gastar la reparación; la revisión sí bloqueó y la reparación la resolvió.</figcaption>
+</figure>
+<p data-nivel="2"><span class="ex-lv" data-l="2"><i></i>Cómo funciona</span>Una comprobación que no se puede correr aquí no cuenta como pasada ni gasta reparación o revisión: se te propone reintentarla, omitirla o enmendar el plan, y mientras no corra queda como «sin probar». Cuando te toca decidir tras la reparación, puedes aceptar así, autorizar un seguimiento o cerrar la misión.</p>
+<p data-nivel="3"><span class="ex-lv" data-l="3"><i></i>Técnico</span>Una falla real del cambio sigue la ruta ordinaria de recuperación y reparación. Excepción documentada: si el recheck deja solo bloqueos conocidos sin resolver, el núcleo puede hacer un seguimiento por su cuenta, una segunda reparación y una revisión más (el estado muestra <code>finalFollowUp</code>); el orquestador solo abre uno si la misión no usó el suyo, nunca los dos.</p>
+</section>
+
+<section class="ex-q" id="tiempo" data-resumen="Escribir 5 minutos, comprobar 39" aria-labelledby="tiempo-t">
+<h2 id="tiempo-t">¿Cuánto tardó cada parte?</h2>
+<p class="ex-a">De 1 h 30 min de reloj, escribir ocupó 5 minutos y comprobar 39. <span class="ex-mark" id="k-tiempo">Casi 22 de esos 39 minutos se fueron, sobre todo, en dos intentos fallidos y una pausa<sup>5</sup></span>.</p>
+<figure class="pilot ex-fig" aria-label="Cronograma de la comprobación de la misión de ejemplo">
+<div class="gantt" style="--span:45" role="img" aria-label="Cronograma de la comprobación en minutos desde el pedido, del minuto 45 al 90"><div class="gantt-axis"><span style="--at:0">45</span><span style="--at:5">50</span><span style="--at:10">55</span><span style="--at:15">60</span><span style="--at:20">65</span><span style="--at:25">70</span><span style="--at:30">75</span><span style="--at:35">80</span><span style="--at:40">85</span><span style="--at:45">90 min</span></div><div class="gantt-row"><div class="gantt-label"><strong>Escribir código</strong><span>Codex</span></div><div class="gantt-track"><span class="gantt-bar after" style="--from:1.4;--to:6.2" data-label="código"></span><span class="gantt-bar " style="--from:35.3;--to:40.2" data-label="repara">repara</span></div></div><div class="gantt-row"><div class="gantt-label"><strong>Documentar</strong><span>Codex</span></div><div class="gantt-track"><span class="gantt-bar after" style="--from:1.6;--to:4.6" data-label="docs"></span></div></div><div class="gantt-row"><div class="gantt-label"><strong>Probar</strong><span>sandbox y la máquina</span></div><div class="gantt-track"><span class="gantt-bar fail" style="--from:6.3;--to:11.0" data-label="falla">falla</span><span class="gantt-bar fail" style="--from:12.4;--to:17.2" data-label="falla">falla</span><span class="gantt-bar meridian" style="--from:17.2;--to:21.7" data-label="pasa">pasa</span><span class="gantt-bar meridian after" style="--from:27.8;--to:31.3" data-label="pasa"></span><span class="gantt-bar meridian after" style="--from:40.2;--to:44.0" data-label="pasa"></span></div></div><div class="gantt-row"><div class="gantt-label"><strong>Pausa</strong><span>desde la terminal</span></div><div class="gantt-track"><span class="gantt-bar wait" style="--from:19.6;--to:27.8" data-label="pausa">pausa</span></div></div><div class="gantt-row"><div class="gantt-label"><strong>Revisar el cambio</strong><span>Claude Opus</span></div><div class="gantt-track"><span class="gantt-bar after" style="--from:31.4;--to:35.1" data-label="rechaza"></span><span class="gantt-bar after" style="--from:44.1;--to:44.9" data-label="aprueba"></span></div></div></div>
+<p class="legend">Barras negras: un modelo trabajando. Grises: pruebas que corre Meridian. Rayadas: pruebas que fallaron. Punteada: pausa. El eje cuenta minutos desde el pedido.</p>
+<figcaption><b>Las pruebas fallidas y la pausa pesaron más que escribir.</b> Las dos tareas de escribir (4 min 48 s y 3 min) corrieron en paralelo; la pausa duró unos 8 minutos y la reparación, unos 5.</figcaption>
+</figure>
+<p data-nivel="2"><span class="ex-lv" data-l="2"><i></i>Cómo funciona</span>En trabajo sumado la misión fueron 68.0 minutos: planear 28.1, probar 21.2, escribir 9.1, orquestar 5.1 y revisar 4.5. Esa suma cuenta lo que corrió cada etapa aunque fuera en paralelo, por eso no coincide con el reloj de pared.</p>
+<p data-nivel="3"><span class="ex-lv" data-l="3"><i></i>Técnico</span>Los presupuestos de tiempo de las pruebas normalizan el tiempo medido por la carga de la máquina: toman el mayor de los muestreos antes y después de la corrida, y la carga de un minuto sobre los núcleos nunca cuenta como menos de uno.</p>
+</section>
+
+<section class="ex-q" id="comprueba" data-resumen="Tres preguntas rápidas" aria-labelledby="comprueba-t">
+<h2 id="comprueba-t">¿Lo entendí?</h2>
+<p class="ex-a">Tres preguntas rápidas. Tus respuestas viajan con tus comentarios, así sé qué explicar mejor.</p>
+<div class="ex-check">
+<fieldset id="p-carga"><legend>Las pruebas fallaron dos veces con la máquina ocupada por otras misiones. ¿Qué se hizo?</legend>
+<label><input type="radio" name="p-carga" value="reparar">Se gastó la reparación para arreglar el código</label>
+<label><input type="radio" name="p-carga" value="repetir" data-ok>Se pausó y se repitieron con la máquina más libre</label>
+<label><input type="radio" name="p-carga" value="aceptar">Se aceptó el resultado sin probarlo</label>
+<div class="ex-why"><span class="ex-verdict"></span>Las pruebas pasaron al repetirse, sin tocar el código: la falla venía de la carga de la máquina, no del cambio. La reparación se reservó para el bloqueo que encontró la revisión.</div>
+</fieldset>
+<fieldset id="p-reparacion"><legend>La revisión encuentra un bloqueo. ¿Cuántas reparaciones hay antes de que te toque decidir?</legend>
+<label><input type="radio" name="p-reparacion" value="una" data-ok>Una, y después todo se vuelve a comprobar</label>
+<label><input type="radio" name="p-reparacion" value="hasta-pasar">Las que hagan falta hasta que pase</label>
+<label><input type="radio" name="p-reparacion" value="ninguna">Ninguna: te toca decidir de inmediato</label>
+<div class="ex-why"><span class="ex-verdict"></span>Hay una reparación incluida. Después, las pruebas y la revisión confirman cada bloqueo; si siguen rechazando, la misión se detiene y decides tú.</div>
+</fieldset>
+<fieldset id="p-rescate"><legend>Si la revisión rechaza otra vez tras la reparación, ¿qué pasa?</legend>
+<label><input type="radio" name="p-rescate" value="falla">La misión falla y se borra el trabajo</label>
+<label><input type="radio" name="p-rescate" value="decides" data-ok>La misión espera: aceptas así, autorizas un seguimiento o cierras</label>
+<label><input type="radio" name="p-rescate" value="entrega">Se entrega igual, y los commits se suben solos</label>
+<div class="ex-why"><span class="ex-verdict"></span>La misión no falla sola ni sube nada por su cuenta. Subir, publicar o desplegar siempre necesita tu sí, cada vez.</div>
+</fieldset>
+</div>
+</section>
+
+<section class="ex-end" aria-labelledby="fin-t">
+<h2 id="fin-t">¿Te sirvió?</h2>
+<fieldset><legend>¿Cómo estuvo el nivel?</legend>
+<div class="ex-chips">
+<label class="ex-chip"><input type="radio" name="ex-nivel-lectura" value="justo">Justo</label>
+<label class="ex-chip"><input type="radio" name="ex-nivel-lectura" value="mas-tecnico">Más técnico</label>
+<label class="ex-chip"><input type="radio" name="ex-nivel-lectura" value="mas-simple">Más simple</label>
+</div></fieldset>
+<div><label class="ex-l" for="ex-cambiarias">¿Qué cambiarías? (opcional)</label><textarea id="ex-cambiarias" placeholder="Lo que sobra, lo que falta o lo que no quedó claro"></textarea></div>
+<div class="ex-end-send"><p>Tienes <b data-ex-count>0</b> comentarios. Se envían al chat con el nombre de lo que comentaste y la pregunta donde está.</p><button type="button" class="ex-btn" data-ex-open="comentarios">Revisar</button><button type="button" class="ex-btn primary" data-ex-send><svg class="ic" aria-hidden="true"><use href="#px-send"/></svg>Enviar</button></div>
+</section>
+</main>
+</div>
+
+<template id="i-comp" data-title="Comprobación en el sandbox" data-more="pasos">
+<p class="ex-role">Corre las pruebas sobre todo el resultado junto, aislado y sin red.</p>
+<p class="ex-in">Por dentro</p>
+<ul><li><b>Pruebas del repositorio</b>Las comprobaciones que el repositorio declara.</li><li><b>Comandos del plan</b>Las condiciones de aceptación que se congelaron al aprobar (14 en la misión de ejemplo).</li><li><b>Resultado</b>Pasa o falla; una falla por la máquina ocupada se pausa y se repite.</li></ul>
+<p class="ex-limit"><b>Límite.</b> Si los archivos cambian después de verificarse, se verifica otra vez antes de revisar o aceptar.</p>
+</template>
+<template id="i-host" data-title="Pruebas en la máquina" data-more="pasos">
+<p class="ex-role">Las pruebas que necesitan la máquina real corren después del sandbox, sobre el mismo resultado.</p>
+<p class="ex-in">Por dentro</p>
+<ul><li><b>Solo si existen</b>Corren si el repositorio define el script; si no, se omiten.</li><li><b>Sin sandbox</b>Corren fuera de cualquier sandbox, con red y procesos reales.</li><li><b>Un fallo</b>Sigue la misma clasificación de recuperación que cualquier prueba.</li></ul>
+<p class="ex-limit"><b>Límite.</b> Una prueba omitida nunca cuenta como pasada.</p>
+</template>
+<template id="i-rev" data-title="Otro modelo revisa" data-more="pasos">
+<p class="ex-role">Un modelo lee el cambio completo contra el pedido y el plan, y emite un veredicto.</p>
+<p class="ex-in">Por dentro</p>
+<ul><li><b>Veredicto</b>Pasa o falla, con cada problema y su gravedad.</li><li><b>Requisitos</b>Una línea por requisito: cumplido, no cumplido o sin verificar.</li><li><b>Quién</b>De preferencia otra familia que la de quien escribió; Claude Opus en la misión de ejemplo.</li></ul>
+<p class="ex-limit"><b>Límite.</b> Solo bloquean los defectos que causó el cambio o los requisitos sin cumplir; lo que ya estaba mal en la base es un aviso.</p>
+</template>
+<template id="i-rep" data-title="Una reparación" data-more="falla">
+<p class="ex-role">Un agente corrige los bloqueos que encontró la revisión, una sola vez.</p>
+<p class="ex-in">Por dentro</p>
+<ul><li><b>El encargo</b>Lista cada bloqueo completo, con su lugar, escenario y arreglo.</li><li><b>Quién</b>Codex, en unos 5 minutos en la misión de ejemplo.</li><li><b>Después</b>Todo se vuelve a comprobar.</li></ul>
+<p class="ex-limit"><b>Límite.</b> Si tras reparar sigue el rechazo, la misión se detiene y decides tú.</p>
+</template>
+<template id="i-recomp" data-title="Recomprobación" data-more="pasos">
+<p class="ex-role">Las pruebas corren de nuevo y el revisor confirma, bloqueo por bloqueo, si quedó resuelto.</p>
+<p class="ex-in">Por dentro</p>
+<ul><li><b>Pruebas</b>Verificación fresca sobre el resultado reparado.</li><li><b>Revisión</b>Resuelto o sin resolver, con su razón, por cada bloqueo original.</li><li><b>En la misión de ejemplo</b>Las pruebas pasaron y la revisión aprobó en 46 segundos.</li></ul>
+</template>
+<template id="i-ent" data-title="Entrega" data-more="pasos">
+<p class="ex-role">Los cambios quedan como commits en la rama de la misión, listos para que los revises.</p>
+<p class="ex-in">Por dentro</p>
+<ul><li><b>Commits</b>Uno por tarea y uno de la reparación: 3 en la misión de ejemplo.</li><li><b>Ficha de la misión</b>Resultado, tiempos y costos por etapa.</li></ul>
+<p class="ex-limit"><b>Límite.</b> Meridian no sube nada: subir, publicar o desplegar necesita tu sí cada vez.</p>
+</template>
+<template id="i-esc" data-title="Los agentes escriben" data-more="quien">
+<p class="ex-role">Cada tarea la escribe un agente en su propia copia del repositorio.</p>
+<p class="ex-in">Por dentro</p>
+<ul><li><b>Código</b>Codex, 4 min 48 s.</li><li><b>Documentación</b>Codex, 3 min, al mismo tiempo.</li></ul>
+<p class="ex-limit"><b>Límite.</b> Los agentes no comprueban su propio trabajo para aceptarlo: eso lo hace Meridian.</p>
+</template>
+<template id="i-tu" data-title="Tú: recibes los commits" data-more="falla">
+<p class="ex-role">Revisas lo entregado y decides si se sube.</p>
+<p class="ex-in">Por dentro</p>
+<ul><li><b>Si todo pasó</b>Recibes los commits de la misión aceptada.</li><li><b>Si la revisión sigue rechazando</b>Decides: aceptar así, autorizar un seguimiento o cerrar.</li></ul>
+<p class="ex-limit"><b>Límite.</b> Subir, publicar o desplegar siempre es decisión tuya.</p>
+</template>
+<template id="i-pausa" data-title="Se pausa y se repite" data-more="falla">
+<p class="ex-role">Cuando las pruebas fallan porque la máquina está ocupada, se esperan y se repiten.</p>
+<p class="ex-in">Por dentro</p>
+<ul><li><b>Qué pasó en la misión de ejemplo</b>Fallaron dos veces mientras otras misiones probaban en la misma máquina.</li><li><b>La pausa</b>Unos 8 minutos, desde la terminal.</li><li><b>Resultado</b>Con la máquina más libre pasaron.</li></ul>
+<p class="ex-limit"><b>Límite.</b> No gasta la reparación ni la revisión.</p>
+</template>
+<template id="i-bloq" data-title="¿Hay bloqueos?" data-more="falla">
+<p class="ex-role">La pregunta que decide si hace falta reparar.</p>
+<p class="ex-in">Por dentro</p>
+<ul><li><b>No</b>La misión termina aceptada.</li><li><b>Sí</b>Una reparación y otra comprobación.</li></ul>
+<p class="ex-limit"><b>Límite.</b> Un bloqueo es un defecto que causó el cambio o un requisito sin cumplir; lo demás es aviso.</p>
+</template>
+<template id="i-resc" data-title="Decides tú" data-more="falla">
+<p class="ex-role">Si la revisión rechaza aun después de reparar, la misión se queda esperando.</p>
+<p class="ex-in">Por dentro</p>
+<ul><li><b>Aceptar así</b>Entregas lo que hay.</li><li><b>Un seguimiento</b>Autorizas más trabajo acotado.</li><li><b>Cerrar</b>Das la misión por terminada.</li></ul>
+<p class="ex-limit"><b>Límite.</b> La misión no falla sola: espera tu respuesta.</p>
+</template>
+<template id="ex-terminos">
+<dl>
+<div><dt>Comprobación</dt><dd>Correr las pruebas sobre todo el resultado y revisarlo, antes de aceptarlo.</dd></div>
+<div><dt>Sandbox</dt><dd>Un entorno aislado y sin red donde corren las pruebas.</dd></div>
+<div><dt>Pruebas en la máquina</dt><dd>Las que necesitan la máquina real; corren fuera del sandbox con el script <code>test:host</code>.</dd></div>
+<div><dt>Revisor</dt><dd>El modelo que lee el cambio contra el pedido y el plan; de preferencia es de otra familia que el que escribió.</dd></div>
+<div><dt>Bloqueo</dt><dd>Un defecto que causó el cambio o un requisito sin cumplir.</dd></div>
+<div><dt>Reparación</dt><dd>La corrección única que un agente hace de los bloqueos.</dd></div>
+<div><dt>Recomprobación</dt><dd>Volver a probar y revisar después de reparar.</dd></div>
+<div><dt>Rescate</dt><dd>Cuando la revisión rechaza tras la reparación y la decisión pasa a ti.</dd></div>
+<div><dt>Reloj y trabajo</dt><dd>El reloj es el tiempo de pared; el trabajo suma lo que corrió cada etapa, aunque fuera en paralelo.</dd></div>
+</dl>
+</template>
+
+<script src="assets/figuras.js"></script>
+<script src="assets/complementos.js"></script>
+</body>
+</html>
